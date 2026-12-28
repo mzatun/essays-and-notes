@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>基于本体论的个人知识库构建指导书（含空间数据库示范）</title>
+<style>
+  :root{ --sky:#0EA5E9; --teal:#14B8A6; --deep:#0F3B57; --ink:#1E293B;
+         --mist:#F0F9FF; --line:#E2E8F0; --amber:#F59E0B; }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;
+       color:var(--ink);background:linear-gradient(180deg,#F0F9FF 0%,#FFFFFF 30%);line-height:1.75}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+  header{background:linear-gradient(135deg,#0F3B57 0%,#14B8A6 60%,#0EA5E9 100%);
+         color:#fff;padding:72px 0 88px;position:relative;overflow:hidden}
+  header::after{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;
+         border-radius:50%;background:rgba(255,255,255,.08)}
+  .tag{display:inline-block;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.4);
+       padding:4px 14px;border-radius:999px;font-size:13px;letter-spacing:2px;margin-bottom:18px}
+  h1{font-size:36px;font-weight:700}
+  .sub{margin-top:12px;font-size:16px;opacity:.92;max-width:780px}
+  .meta{margin-top:20px;font-size:13px;opacity:.75}
+  nav{position:sticky;top:0;z-index:9;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);
+      border-bottom:1px solid var(--line);padding:10px 0}
+  nav .wrap{display:flex;gap:6px;flex-wrap:wrap}
+  nav a{font-size:13px;color:var(--deep);text-decoration:none;padding:5px 12px;border-radius:999px}
+  nav a:hover{background:var(--mist);color:var(--sky)}
+  section{padding:56px 0 8px}
+  .kicker{color:var(--teal);font-weight:700;font-size:14px;letter-spacing:3px}
+  h2{font-size:27px;color:var(--deep);margin:6px 0 8px}
+  .lead{color:#475569;font-size:15px;max-width:830px;margin-bottom:26px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:26px 28px;
+        box-shadow:0 4px 18px rgba(14,165,233,.07);margin-bottom:22px}
+  .card h3{color:var(--deep);font-size:18px;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+  .dot{width:10px;height:10px;border-radius:50%;background:linear-gradient(135deg,var(--sky),var(--teal));flex:none}
+  table{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0}
+  th{background:var(--mist);color:var(--deep);text-align:left;padding:10px 12px}
+  td{border-bottom:1px solid var(--line);padding:9px 12px;vertical-align:top}
+  tr:hover td{background:#F8FDFF}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  @media(max-width:820px){.grid2{grid-template-columns:1fr}}
+  .quote{border-left:4px solid var(--teal);background:var(--mist);border-radius:0 12px 12px 0;
+         padding:16px 20px;font-size:15px;color:#334155;margin:14px 0}
+  .hl{background:linear-gradient(transparent 62%,#BAE6FD 62%);font-weight:600;color:var(--deep)}
+  .code{background:#0F172A;color:#7DD3FC;border-radius:12px;padding:18px 20px;
+        font-family:Consolas,Menlo,monospace;font-size:12.5px;line-height:1.7;overflow-x:auto;margin:12px 0;white-space:pre}
+  .pill{display:inline-block;background:var(--mist);border:1px solid #BAE6FD;color:var(--deep);
+        font-size:12px;padding:3px 12px;border-radius:999px;margin:3px 4px 3px 0}
+  .cap{font-size:12px;color:#64748B;text-align:center;margin-top:6px}
+  @keyframes ladder{ 0%,100%{transform:translateY(0)} 50%{transform:translateY(-6px)} }
+  @keyframes upgrade{ 0%{stroke-dashoffset:200} 100%{stroke-dashoffset:0} }
+  .lv{animation:ladder 2.6s ease-in-out infinite}
+  .up-arrow{stroke-dasharray:10 6;animation:upgrade 2.2s linear infinite}
+  svg text{font-family:inherit}
+  footer{margin-top:70px;padding:34px 0;background:var(--deep);color:#CBD5E1;font-size:13px;text-align:center}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<span class="tag">knowledge base · ontology edition</span>
+<h1>基于本体论的个人知识库构建指导书</h1>
+<p class="sub">个人知识库不是"资料堆"，是"解决问题的地图"。知识管理的核心不是"存了多少"，而是面对新问题时能否"有效调动"。专题示范：「空间数据库」知识域的四步构建全程。</p>
+<p class="meta">mzatun · 双师增强版 · v1.0 · 2026-09 · 姊妹篇：企业AI转型指导书</p>
+</div></header>
+<nav><div class="wrap">
+<a href="#s1">01 四阶演进</a><a href="#s2">02 SCE三层</a><a href="#s3">03 两轮萃取</a>
+<a href="#s4">04 空间数据库示范</a><a href="#s5">05 YAML载体</a><a href="#s6">06 落地五步</a>
+</div></nav>
+<!-- 01 -->
+<section id="s1"><div class="wrap">
+<span class="kicker">PART 01</span>
+<h2>四阶演进：你在哪一层，要去哪一层</h2>
+<p class="lead">关键洞察：<span class="hl">文章是线性的、按时间排列的产物，而知识在头脑中是非线性的、按关联组织的网状结构。</span>只堆不整理，写过的永远是散落材料，不是可随时取用的仓库。</p>
+<div class="card">
+<div style="text-align:center">
+<svg style="max-width:900px" viewbox="0 0 900 320" width="100%">
+<defs><lineargradient id="gl" x1="0" x2="1" y1="0" y2="0">
+<stop offset="0" stop-color="#0EA5E9"></stop><stop offset="1" stop-color="#14B8A6"></stop></lineargradient>
+<marker id="a2" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L8,4 L0,8 Z" fill="#14B8A6"></path></marker></defs>
+<!-- stairs -->
+<g class="lv"><rect fill="#F0F9FF" height="70" rx="12" stroke="#BAE6FD" width="180" x="40" y="220"></rect>
+<text fill="#0369A1" font-size="15" font-weight="700" text-anchor="middle" x="130" y="250">① 资料库</text>
+<text fill="#64748B" font-size="11" text-anchor="middle" x="130" y="272">收集·泛读·多数人停在这</text></g>
+<g class="lv" style="animation-delay:.3s"><rect fill="#E0F2FE" height="70" rx="12" stroke="#7DD3FC" width="180" x="260" y="170"></rect>
+<text fill="#0369A1" font-size="15" font-weight="700" text-anchor="middle" x="350" y="200">② 知识库</text>
+<text fill="#64748B" font-size="11" text-anchor="middle" x="350" y="222">主题阅读·结构化·未经实践</text></g>
+<g class="lv" style="animation-delay:.6s"><rect fill="#F0FDFA" height="70" rx="12" stroke="#14B8A6" width="180" x="480" y="120"></rect>
+<text fill="#0F766E" font-size="15" font-weight="700" text-anchor="middle" x="570" y="150">③ 经验库</text>
+<text fill="#64748B" font-size="11" text-anchor="middle" x="570" y="172">实战·复盘·内化隐性经验</text></g>
+<g class="lv" style="animation-delay:.9s"><rect fill="url(#gl)" height="70" rx="12" width="180" x="700" y="70"></rect>
+<text fill="#fff" font-size="15" font-weight="700" text-anchor="middle" x="790" y="100">④ 模式库</text>
+<text fill="#E0F2FE" font-size="11" text-anchor="middle" x="790" y="122">体系化可复用"算法"</text></g>
+<!-- upgrade arrows -->
+<path class="up-arrow" d="M225 235 L255 205" fill="none" marker-end="url(#a2)" stroke="#14B8A6" stroke-width="2"></path>
+<path class="up-arrow" d="M445 185 L475 155" fill="none" marker-end="url(#a2)" stroke="#14B8A6" stroke-width="2"></path>
+<path class="up-arrow" d="M665 135 L695 105" fill="none" marker-end="url(#a2)" stroke="#14B8A6" stroke-width="2"></path>
+<text fill="#0F766E" font-size="11" font-weight="600" x="240" y="262">系统归类</text>
+<text fill="#0F766E" font-size="11" font-weight="600" x="460" y="212">实践验证</text>
+<text fill="#0F766E" font-size="11" font-weight="600" x="680" y="162">复盘提炼</text>
+<!-- loop -->
+<text fill="#0F3B57" font-size="13" font-weight="600" text-anchor="middle" x="450" y="308">引擎：输入 → 内化（能用自己的话讲清楚）→ 实践 → 复盘 → 沉淀入库</text>
+</svg>
+<p class="cap">图 1 · 知识库四阶演进阶梯（阶梯浮动动画 + 升级箭头流动）</p>
+</div>
+<div class="quote"><b>分水岭判据：</b>"理论无法转理论"——把别人的内容拼成总结只是显性转显性。真正有价值的是拿去实践、被验证、被修正，再回头总结。<b>每一次复盘必须产出一个增量知识组件或一次模式修正，否则这次复盘就没有资产沉淀。</b></div>
+<table>
+<tr><th>组织形态</th><th>特点</th><th>局限</th></tr>
+<tr><td><b>1.0 树状</b></td><td>层次分明、自上而下、降低认知负荷</td><td>单维度展开，<b>脱离应用场景，无法表达多维关系</b></td></tr>
+<tr><td><b>2.0 矩阵</b></td><td>知识附着在流程节点（PMBOK 式：过程组×知识域）</td><td>仍受限于预设维度</td></tr>
+<tr><td><b>3.0 图谱</b></td><td>概念·结构·逻辑打通的完整知识网络，AI 陪练与伙伴</td><td>构建成本高 ← <b>本指导书目标</b></td></tr>
+</table>
+</div>
+</div></section>
+<!-- 02 -->
+<section id="s2"><div class="wrap">
+<span class="kicker">PART 02</span>
+<h2>核心方法论：场景-概念-实体三层元模型</h2>
+<p class="lead">个人知识库专用的本体建模框架。一句话：<span class="hl">场景＝菜谱，概念＝烹饪技法，实体＝食材和厨具</span>——菜谱不创造新技法或新食材，只是把已有的东西按正确顺序组合。</p>
+<div class="card">
+<table>
+<tr><th>层</th><th>回答的问题</th><th>本质</th><th>示例</th></tr>
+<tr><td><b>场景层</b></td><td>"我要解决什么问题"</td><td>"如何……"问题 + 组装规则</td><td>如何构建空间数据库 schema</td></tr>
+<tr><td><b>概念层</b></td><td>"用什么方法来想"</td><td><b>可执行的思维动作</b>（有 IPO）</td><td>空间查询优化、第一性原理</td></tr>
+<tr><td><b>实体层</b></td><td>"涉及哪些人、工具、框架"</td><td>可指认的具体对象</td><td>PostGIS、OBR三要素、ima</td></tr>
+</table>
+<h3 style="margin-top:16px"><span class="dot"></span>最易踩的坑：概念 vs 实体判定</h3>
+<table>
+<tr><th>判据</th><th>归类</th><th>例子</th></tr>
+<tr><td>通用的思维加工动作</td><td><b>概念</b></td><td>MECE 原则（一种分析操作）</td></tr>
+<tr><td>具名的、由特定组织/个人提出的方法论产品</td><td><b>实体</b></td><td>麦肯锡七步法、DE-9IM 九交模型</td></tr>
+</table>
+<p style="font-size:14px">经验法则：能说"我用了某某"而那个"某某"不是思维动作本身 → 大概率是实体。<b>概念是"类"，实体是"实例"。</b></p>
+<h3 style="margin-top:16px"><span class="dot"></span>概念两种建模方式 + 一条铁律</h3>
+<div class="code">方式A · IPO模型（原子概念）     「第一性原理」
+  input:   现有认知框架、待分析问题
+  process: ①剥离未经论证假设 → ②回到不可简化基本元素 → ③重新推导
+  output:  去假设化的问题本质理解
+
+方式B · 分解模型（流程性概念）   「解决问题完整流程」
+  step1 问题定义(uses:问题定义) → step2 结构化分解 → step3 模式分析
+  → step4 假设验证 → step5 集成评估
+
+⚠ 铁律：既写不出 IPO 也做不了分解的"概念"，不配独立存在
+  ——要么太虚（合并到父概念），要么太碎（只是一个步骤）</div>
+<p style="font-size:14px"><b>场景组装四件事</b>：触发条件 / 目标 / 组装阶段 / 每阶段规则。质量标准：<span class="hl">一个好场景 3-6 个阶段，每个阶段调用的概念和实体必须已存在于库中——场景只负责编排，不负责发明。</span>关系克制：每概念 2-6 条，能用"包含"不用"相关"，离开后仍可独立工作的是"参考"非"依赖"。实体层级 ≤3 层。</p>
+</div>
+<div class="card">
+<h3><span class="dot"></span>与 OBR 的同构（业务功力直接迁移）</h3>
+<table>
+<tr><th>业务域（OBR）</th><th>知识域（SCE）</th><th>共同本质</th></tr>
+<tr><td>对象本体 O</td><td>实体层</td><td>静态骨架 · 可穷举</td></tr>
+<tr><td>行为本体 B</td><td>概念层</td><td>动态加工 · 有输入输出</td></tr>
+<tr><td>规则本体 R</td><td>关系+约束</td><td>不变式 · 复用</td></tr>
+<tr><td>场景模型 M4</td><td>场景层</td><td>顶层编排 · 不发明新方法</td></tr>
+</table>
+</div>
+</div></section>
+<!-- 03 -->
+<section id="s3"><div class="wrap">
+<span class="kicker">PART 03</span>
+<h2>两轮萃取流程 + 六大踩坑点</h2>
+<div class="grid2">
+<div class="card">
+<h3><span class="dot"></span>第一轮：快速扫描 · 提取骨架</h3>
+<ul style="font-size:14px;padding-left:20px">
+<li>按批次读原文，每批 5-10 篇</li>
+<li>每篇提取三样：场景问题 / 可 IPO 概念 / 具名实体</li>
+<li>全面去重：语义重叠 ≥80% 合并，选最简洁名作标准 id</li>
+<li>产出三个骨架 YAML → <b>你确认清单</b>后再进第二轮</li>
+</ul>
+</div>
+<div class="card">
+<h3><span class="dot"></span>第二轮：内容填充 · 完整建模</h3>
+<ul style="font-size:14px;padding-left:20px">
+<li>回查原文定位（按 sources 字段）</li>
+<li>填充 IPO / 分解模型 → 填场景 trigger/goal/composition</li>
+<li>补关系网络（2-6 条/概念）</li>
+<li>完整性检验：引用可解析、无重复 → 输出完整元模型</li>
+</ul>
+</div>
+</div>
+<div class="card">
+<h3><span class="dot"></span>四大原则 × 六大踩坑</h3>
+<p style="font-size:14px">
+<span class="pill">原则1 原文依据：define/IPO 全部来自原文</span>
+<span class="pill">原则2 宁缺毋滥：无明确 IPO 不填该项</span>
+<span class="pill">原则3 独立存储：有 IPO 或分解的概念可独立存储</span>
+<span class="pill">原则4 引用克制：relations 控 2-6 条</span>
+</p>
+<table>
+<tr><th>坑</th><th>表现</th><th>处理</th></tr>
+<tr><td>命名变体重复</td><td>"主动思考/独立思考能力/独立思维"</td><td>统一归并，其余作别名</td></tr>
+<tr><td>把相关当依赖</td><td>把"有关联"写成"依赖"</td><td>能用"包含"不用"相关"；可独立工作是"参考"</td></tr>
+<tr><td>关系过度泛滥</td><td>一个概念挂十几个"相关"</td><td>每条关系须有语义价值，控 2-6 条</td></tr>
+<tr><td>来源路径不规范</td><td>带盘符绝对路径</td><td>固定目录 + 相对路径</td></tr>
+<tr><td>概念太虚</td><td>写不出 IPO 也做不了分解</td><td>合并到父概念</td></tr>
+<tr><td>实体层级过深</td><td>超过三层</td><td>压到三层内</td></tr>
+</table>
+</div>
+</div></section>
+<!-- 04 -->
+<section id="s4"><div class="wrap">
+<span class="kicker">PART 04</span>
+<h2>专题示范：「空间数据库」知识域四步构建</h2>
+<p class="lead">定位（教学为主、工程为辅）→ 依托业界标准搭树干（OGC / ISO 191xx / 空间模型→存储→索引→查询→应用）→ 四步全程示范。</p>
+<div class="card">
+<div style="text-align:center">
+<svg style="max-width:900px" viewbox="0 0 900 300" width="100%">
+<!-- tree: root-trunk-branch-leaf -->
+<rect fill="#0F3B57" height="250" rx="14" width="200" x="20" y="20"></rect>
+<text fill="#7DD3FC" font-size="14" font-weight="700" text-anchor="middle" x="120" y="55">知识树四层</text>
+<text fill="#E0F2FE" font-size="12" text-anchor="middle" x="120" y="90">根 · 底层逻辑</text>
+<text fill="#94A3B8" font-size="11" text-anchor="middle" x="120" y="112">GIS=地理空间抽象与计算</text>
+<text fill="#E0F2FE" font-size="12" text-anchor="middle" x="120" y="145">干 · 核心方法论</text>
+<text fill="#94A3B8" font-size="11" text-anchor="middle" x="120" y="167">空间建模 · 空间分析</text>
+<text fill="#E0F2FE" font-size="12" text-anchor="middle" x="120" y="200">枝 · 具体领域</text>
+<text fill="#94A3B8" font-size="11" text-anchor="middle" x="120" y="222">空间数据库·遥感·低空</text>
+<text fill="#E0F2FE" font-size="12" text-anchor="middle" x="120" y="255">叶 · 碎片技能</text>
+<!-- arrow -->
+<path d="M230 145 L300 145" fill="none" marker-end="url(#a2)" stroke="#14B8A6" stroke-width="3"></path>
+<!-- entities -->
+<rect fill="#F0F9FF" height="250" rx="14" stroke="#BAE6FD" width="270" x="310" y="20"></rect>
+<text fill="#0369A1" font-size="14" font-weight="700" text-anchor="middle" x="445" y="50">实体层（7 大类 · 层级≤3）</text>
+<text fill="#475569" font-size="11.5" text-anchor="middle" x="445" y="80">数据库引擎：PostGIS / Oracle / ArcSDE</text>
+<text fill="#475569" font-size="11.5" text-anchor="middle" x="445" y="104">空间索引：GiST / R-Tree / QuadTree</text>
+<text fill="#475569" font-size="11.5" text-anchor="middle" x="445" y="128">格式：GeoJSON / Shapefile / GeoPackage</text>
+<text fill="#475569" font-size="11.5" text-anchor="middle" x="445" y="152">标准：OGC / ISO-TC211 / EPSG / DE-9IM</text>
+<text fill="#475569" font-size="11.5" text-anchor="middle" x="445" y="176">坐标系：WGS84 / CGCS2000(EPSG:4490)</text>
+<text fill="#475569" font-size="11.5" text-anchor="middle" x="445" y="200">工具：GDAL / PROJ / JTS / ArcPy</text>
+<text fill="#475569" font-size="11.5" text-anchor="middle" x="445" y="224">数据模型：矢量 / 栅格 / 网络</text>
+<text fill="#14B8A6" font-size="10.5" text-anchor="middle" x="445" y="254">DE-9IM=实体(OGC具名标准) · MECE=概念</text>
+<!-- concepts -->
+<rect fill="#F0FDFA" height="250" rx="14" stroke="#99F6E4" width="270" x="610" y="20"></rect>
+<text fill="#0F766E" font-size="14" font-weight="700" text-anchor="middle" x="745" y="50">概念层（8 个 IPO 概念）</text>
+<text fill="#475569" font-size="11.5" text-anchor="middle" x="745" y="80">空间数据建模 · 空间数据模型选择</text>
+<text fill="#475569" font-size="11.5" text-anchor="middle" x="745" y="104">空间查询优化 · 空间索引构建</text>
+<text fill="#475569" font-size="11.5" text-anchor="middle" x="745" y="128">空间关系判定(九交) · 拓扑一致性校验</text>
+<text fill="#475569" font-size="11.5" text-anchor="middle" x="745" y="152">空间参考系转换 · 栅格矢量转换</text>
+<text fill="#B45309" font-size="11" font-weight="600" text-anchor="middle" x="745" y="188">强依赖对：</text>
+<text fill="#B45309" font-size="11" text-anchor="middle" x="745" y="208">查询优化 ⇒(依赖)⇐ 索引构建</text>
+<text fill="#B45309" font-size="11" text-anchor="middle" x="745" y="228">关系判定 ⇒(依赖)⇐ 参考系转换</text>
+<text fill="#14B8A6" font-size="10.5" text-anchor="middle" x="745" y="256">每个概念都能写出 IPO = 合格</text>
+</svg>
+<p class="cap">图 2 · 空间数据库域：知识树挂载 → 实体层 → 概念层全景</p>
+</div>
+</div>
+<div class="card">
+<h3><span class="dot"></span>五个标准场景（3-6 阶段 · 只编排不发明）</h3>
+<table>
+<tr><th>场景</th><th>阶段</th><th>主线</th></tr>
+<tr><td><b>S1 设计空间数据库 schema</b></td><td>需求对象识别→概念模型→逻辑选型→物理+坐标系(CGCS2000/4490)→索引优化</td><td>教学 5 阶段</td></tr>
+<tr><td><b>S2 优化慢空间查询</b></td><td>EXPLAIN→索引命中→复杂度评估→改写(MBR预过滤/简化)→回归验证</td><td>工程 5 阶段</td></tr>
+<tr><td><b>S3 入库前拓扑质检</b></td><td>坐标系统一→拓扑规则定义→九交违规检测→修正复检</td><td>数据工程 4 阶段</td></tr>
+<tr><td><b>S4 遥感影像建库支撑 AI</b></td><td>混合模型选型→归一化+金字塔→矢栅转换→GeoJSON 取数接口</td><td>水稻制图 / Agents 4 阶段</td></tr>
+<tr><td><b>S5 低空航路网络建模</b></td><td>三维网络建模(距离+高度层+风险)→禁飞区拓扑约束→基准统一→pgRouting 路径</td><td>低空物流 4 阶段</td></tr>
+</table>
+<p style="font-size:14px"><b>知识组件化</b>：每个组件必须同时含概念+结构+逻辑，状态机 <span class="pill">经验碎片 → 提炼中 → 已标准化 → 已验证</span>，<span class="hl">"已验证"门槛 = 至少 2 次复用 + 成功率 &gt; 80%</span>，否则只是"经验"不是"资产"。</p>
+</div>
+</div></section>
+<!-- 05 -->
+<section id="s5"><div class="wrap">
+<span class="kicker">PART 05</span>
+<h2>YAML 载体：唯一真相源</h2>
+<div class="card">
+<div class="code"># concepts.yaml（片段）
+concepts:
+  空间查询优化:
+    id: C02
+    定义: "通过分析执行计划与索引命中情况，改进空间SQL查询性能的可执行思维动作。"
+    建模方式: IPO
+    input:  "空间SQL查询、数据量与分布特征、现有索引配置"
+    process:
+      - "① EXPLAIN 判断是否命中空间索引、是否全表扫描"
+      - "② 过滤-精炼两阶段：MBR过滤 → 精确几何判断(DE-9IM)"
+      - "③ 改写策略：几何简化、分区裁剪、批量预过滤"
+    output: "优化后的执行计划、响应时间下降、可复用改写模式"
+    引用实体: [PostGIS, GiST, R_Tree, EXPLAIN]
+    relations:
+      - {类型: 依赖, 目标: 空间索引构建, 说明: "离开索引谈优化不成立"}
+      - {类型: 参考, 目标: 空间数据建模, 说明: "可独立工作"}
+    教学锚点: "实验12：PostGIS空间查询性能调优"
+    状态: 提炼中
+
+# 质量校验：8/8 概念有 IPO · 引用可解析 · 无命名变体 · 每概念关系 2-3 条</div>
+<p style="font-size:14px">三个文件：<span class="pill">concepts.yaml（8 概念+关系网络）</span><span class="pill">entities.yaml（7 大类实体）</span><span class="pill">scenarios.yaml（5 场景+组件清单）</span>。原则：<b>"定义写清楚"比"形式正确"重要得多</b>——每条信息都要让大模型不用猜。</p>
+</div>
+</div></section>
+<!-- 06 -->
+<section id="s6"><div class="wrap">
+<span class="kicker">PART 06</span>
+<h2>落地五步（结合 v12 六线）</h2>
+<div class="card">
+<table>
+<tr><th style="width:60px">步</th><th>动作</th><th>依据</th></tr>
+<tr><td><b>1</b></td><td>先做一个小闭环：别想一次建完 312 篇，先选「空间数据库」一个域跑通</td><td>最小闭环原则</td></tr>
+<tr><td><b>2</b></td><td>教学线优先：v12 六线的「ima知识库RAG+FDE」「低空无人机模型」都吃空间数据能力</td><td>业务线对齐</td></tr>
+<tr><td><b>3</b></td><td>建模由你主导、AI 辅助转化——"空间关系判定的 IPO 只有你能定准"；反对 AI 直接生成通用本体或全量投喂数据</td><td>专家主导</td></tr>
+<tr><td><b>4</b></td><td>组件复用满 2 次、成功率 &gt;80% 才标"已验证"，防止资料堆变资产泡沫</td><td>资产门槛</td></tr>
+<tr><td><b>5</b></td><td>与 ima 打通：YAML 元模型作检索增强层，按"场景→概念→实体"检索而非纯向量匹配</td><td>RAG+FDE</td></tr>
+</table>
+<div class="quote"><b>关于 ima 的定位：</b>ima 能加速结构化、打标签、整理关键词与知识图谱（作者亲验：2006 年以来历史文章导入，高频实体与连接重新显露），但<b>实践验证、复盘产出、已验证打标、知识树重构决策必须由你主导</b>——AI 生成的结论未经你验证消化，只是"认知账户里的一张借条"。</div>
+<p style="font-size:14px"><b>闭环：</b>项目本体 YAML → 复盘提炼 → 知识组件（概念+结构+逻辑）→ L4 标签入模式库 → 下次项目场景分解 → 组件匹配 → 快速组装。项目喂养知识库，知识库反哺项目。</p>
+</div>
+</div></section>
+<footer>
+<div class="wrap">
+    基于本体论的个人知识库构建指导书 v1.0 · 姊妹篇《本体论×工具集：企业AI转型指导书》<br/>
+    mzatun · 双师型教师（GIS/测绘）× AI 工程化全链路架构师 · FDE × OPC · 成果依赖档案非记忆
+  </div>
+</footer>
+
+<!-- essays-and-notes back-nav -->
+<div id="ean-backbar"><a href="../index.html">← 随笔笔记仓</a><a href="../index.html?cat=F" style="color:#0f766e">本篇分类</a><a href="https://mzatun.github.io/fde-business/" target="_blank" rel="noopener" style="color:#475569">FDE 专题库 ↗</a></div>
+<style>
+#ean-backbar{position:fixed;right:16px;bottom:16px;z-index:40;display:flex;gap:2px;align-items:center;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border:1px solid rgba(15,23,42,.14);border-radius:999px;padding:4px 6px;box-shadow:0 6px 22px rgba(15,23,42,.14);font:12.5px/1.4 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+#ean-backbar a{text-decoration:none;padding:5px 9px;border-radius:999px;font-weight:600}
+#ean-backbar a:hover{background:#f1f5f9}
+@media print{#ean-backbar{display:none}}
+</style>
+</body>
+</html>

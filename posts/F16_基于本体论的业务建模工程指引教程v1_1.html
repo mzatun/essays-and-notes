@@ -1,0 +1,1946 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>基于本体论的业务建模：工程指引与实战教程手册（v1.1）</title>
+<style>
+:root {
+  --bg: #f8fafc; --surface: #ffffff; --surface-2: #f1f5f9;
+  --text: #0f172a; --text-2: #334155; --muted: #64748b;
+  --border: #e2e8f0; --accent: #0f766e; --accent-2: #1d4ed8;
+  --accent-bg: #f0fdfa; --warn-bg: #fffbeb; --warn-bd: #f59e0b;
+  --body-size: 15px; --radius: 10px;
+}
+body[data-theme="xuan"] {
+  --bg: #f6f2e9; --surface: #fcfaf4; --surface-2: #efe9dc;
+  --text: #27221c; --text-2: #463f36; --muted: #786e61;
+  --border: #dfd6c5; --accent: #0f766e; --accent-bg: #eef7f5;
+}
+body[data-theme="dark"] {
+  --bg: #0b1120; --surface: #111827; --surface-2: #1e293b;
+  --text: #f1f5f9; --text-2: #cbd5e1; --muted: #94a3b8;
+  --border: #334155; --accent: #2dd4bf; --accent-2: #60a5fa;
+  --accent-bg: #132a2e; --warn-bg: #2a2010; --warn-bd: #d97706;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+  background: var(--bg); color: var(--text); font-size: var(--body-size); line-height: 1.75;
+  padding-top: 56px; padding-bottom: 48px;
+}
+.topbar {
+  position: fixed; top: 0; left: 0; right: 0; height: 56px; z-index: 40;
+  background: var(--surface); border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between; padding: 0 16px; gap: 10px;
+}
+.tb-left, .tb-right { display: flex; align-items: center; gap: 8px; }
+.tb-brand { font-weight: 700; font-size: 14px; color: var(--text); cursor: pointer; display: flex; align-items: center; gap: 8px; }
+.tb-badge { font-size: 11px; font-weight: 700; background: var(--accent); color: #fff; padding: 2px 7px; border-radius: 5px; letter-spacing: .3px; }
+.tb-btn {
+  border: 1px solid var(--border); background: var(--surface); color: var(--text-2);
+  padding: 5px 10px; border-radius: 7px; font-size: 12.5px; cursor: pointer; transition: .15s;
+}
+.tb-btn:hover, .th-btn.active { border-color: var(--accent); color: var(--accent); background: var(--accent-bg); }
+.prog-bar { position: fixed; top: 56px; left: 0; right: 0; height: 3px; background: var(--border); z-index: 39; }
+#prog-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--accent), var(--accent-2)); transition: width .25s; }
+
+.page { display: none; max-width: 980px; margin: 0 auto; padding: 24px 18px; }
+.page.active { display: block; animation: fadeIn .2s ease; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+/* Home Hero */
+.hero {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+  padding: 28px 26px; margin-bottom: 22px;
+}
+.hero-kicker { font-size: 11.5px; font-weight: 700; color: var(--accent); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 8px; }
+.hero h1 { font-size: 26px; line-height: 1.3; margin-bottom: 10px; }
+.hero p { color: var(--text-2); font-size: 14.5px; margin-bottom: 16px; }
+.hero-stats { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.stat-pill { font-size: 12px; background: var(--surface-2); color: var(--text-2); padding: 4px 10px; border-radius: 99px; border: 1px solid var(--border); }
+.search-bar { display: flex; gap: 8px; margin-bottom: 12px; }
+.search-bar input {
+  flex: 1; padding: 10px 14px; border: 1px solid var(--border); border-radius: 8px;
+  background: var(--bg); color: var(--text); font-size: 14px; outline: none;
+}
+.search-bar input:focus { border-color: var(--accent); }
+.search-bar button {
+  padding: 10px 18px; background: var(--accent); color: #fff; border: none; border-radius: 8px; font-weight: 600; cursor: pointer;
+}
+.q-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+.q-chip {
+  border: 1px solid var(--border); background: var(--surface-2); color: var(--text-2);
+  padding: 4px 10px; border-radius: 99px; font-size: 12px; cursor: pointer;
+}
+.q-chip:hover { border-color: var(--accent); color: var(--accent); }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+.cta-btn {
+  padding: 9px 16px; border-radius: 8px; font-size: 13.5px; font-weight: 600; cursor: pointer;
+  border: 1px solid var(--border); background: var(--surface); color: var(--text);
+}
+.cta-btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+/* Tag Filter Strip */
+.tag-strip {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+  padding: 14px 16px; margin-bottom: 22px;
+}
+.ts-label { font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 8px; }
+.ts-wrap { display: flex; flex-wrap: wrap; gap: 6px; }
+.tag-fbtn {
+  border: 1px solid var(--border); background: var(--bg); color: var(--text-2);
+  padding: 4px 11px; border-radius: 6px; font-size: 12px; cursor: pointer;
+}
+.tag-fbtn.active { background: var(--accent); color: #fff; border-color: var(--accent); font-weight: 600; }
+
+/* Parts & Module Cards */
+.part-block { margin-bottom: 26px; }
+.part-hd { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+.part-badge {
+  font-size: 11px; font-weight: 700; background: var(--surface-2); color: var(--accent);
+  border: 1px solid var(--border); padding: 4px 8px; border-radius: 6px;
+}
+.part-title { font-size: 16px; font-weight: 700; }
+.part-desc { font-size: 12.5px; color: var(--muted); }
+.mod-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 14px; }
+.mod-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 11px;
+  padding: 16px; cursor: pointer; transition: .15s; display: flex; flex-direction: column; gap: 8px;
+}
+.mod-card:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: 0 6px 18px rgba(15,23,42,.06); }
+.mc-top { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--accent); font-weight: 600; }
+.mc-min { color: var(--muted); font-weight: 500; }
+.mc-title { font-size: 15px; font-weight: 700; line-height: 1.4; }
+.mc-sub { font-size: 12.5px; color: var(--text-2); line-height: 1.55; flex: 1; }
+.mc-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 4px; }
+.tag-pill { font-size: 11px; background: var(--surface-2); color: var(--muted); padding: 2px 7px; border-radius: 4px; }
+
+/* Chapter Content */
+.ch-wrap { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 28px 30px; }
+.ch-meta { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; font-size: 12px; color: var(--accent); font-weight: 600; margin-bottom: 8px; }
+.ch-aud { color: var(--muted); font-weight: 500; }
+.ch-title { font-size: 23px; line-height: 1.35; margin-bottom: 8px; }
+.ch-sub { color: var(--text-2); font-size: 14px; margin-bottom: 12px; }
+.ch-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 18px; }
+.ch-tag {
+  border: 1px solid var(--border); background: var(--accent-bg); color: var(--accent);
+  padding: 2px 9px; border-radius: 99px; font-size: 11.5px; font-weight: 600; cursor: pointer;
+}
+
+/* Quick Reference Card */
+.qr-card {
+  background: var(--surface-2); border: 1px solid var(--border); border-left: 4px solid var(--accent);
+  border-radius: 9px; padding: 14px 16px; margin-bottom: 22px;
+}
+.qr-hd { font-size: 13px; font-weight: 700; margin-bottom: 10px; color: var(--text); }
+.qr-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px 16px; }
+.qr-lbl { display: inline-block; font-size: 11px; font-weight: 700; color: var(--accent); margin-bottom: 2px; }
+.qr-grid p { font-size: 12.8px; color: var(--text-2); line-height: 1.55; margin: 0; }
+
+.chapter-body h2 {
+  font-size: 17.5px; margin: 24px 0 10px; padding-bottom: 6px;
+  border-bottom: 1px solid var(--border); color: var(--text);
+}
+.chapter-body p { margin-bottom: 12px; color: var(--text-2); }
+.chapter-body ul, .chapter-body ol { margin: 0 0 14px 20px; color: var(--text-2); }
+.chapter-body li { margin-bottom: 6px; }
+.chapter-body code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: .88em; background: var(--surface-2); padding: 1px 5px; border-radius: 4px; color: var(--accent-2);
+}
+.chapter-body pre {
+  background: #0f172a; color: #e2e8f0; padding: 14px 16px; border-radius: 8px;
+  overflow-x: auto; font-size: 12.5px; line-height: 1.6; margin: 12px 0 16px;
+}
+.chapter-body pre code { background: none; color: inherit; padding: 0; }
+.chapter-body table { width: 100%; border-collapse: collapse; margin: 12px 0 16px; font-size: 13.2px; }
+.chapter-body th, .chapter-body td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; vertical-align: top; }
+.chapter-body th { background: var(--surface-2); font-weight: 700; color: var(--text); }
+.svg-box { margin: 16px 0 18px; }
+.callout {
+  padding: 12px 15px; border-radius: 8px; margin: 14px 0; font-size: 13.5px;
+  border: 1px solid var(--border); border-left-width: 4px;
+}
+.callout.info { background: var(--accent-bg); border-left-color: var(--accent); }
+.callout.warn { background: var(--warn-bg); border-left-color: var(--warn-bd); }
+
+/* Interactive Tools */
+.tool-box {
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px;
+  padding: 16px; margin: 14px 0 18px;
+}
+.tool-title { font-size: 14px; font-weight: 700; margin-bottom: 12px; }
+.check-grid { display: grid; grid-template-columns: 1fr; gap: 8px; margin-bottom: 14px; }
+.chk-item {
+  display: flex; align-items: flex-start; gap: 9px; background: var(--surface);
+  border: 1px solid var(--border); padding: 9px 12px; border-radius: 7px; font-size: 13px; cursor: pointer;
+}
+.chk-item input { margin-top: 4px; accent-color: var(--accent); }
+.tool-result {
+  background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--muted);
+  padding: 12px 14px; border-radius: 7px; font-size: 13.5px; line-height: 1.6;
+}
+.tool-result.res-ok { border-left-color: #059669; background: #ecfdf5; color: #065f46; }
+.tool-result.res-info { border-left-color: #0284c7; background: #f0f9ff; color: #0c4a6e; }
+.tool-result.res-warn { border-left-color: #d97706; background: #fffbeb; color: #92400e; }
+body[data-theme="dark"] .tool-result.res-ok { background: #062c22; color: #a7f3d0; }
+body[data-theme="dark"] .tool-result.res-info { background: #0c2538; color: #bae6fd; }
+body[data-theme="dark"] .tool-result.res-warn { background: #2c1e08; color: #fde68a; }
+
+/* Case Filter Grid */
+.filter-bar { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+.f-btn {
+  border: 1px solid var(--border); background: var(--surface); color: var(--text-2);
+  padding: 5px 12px; border-radius: 7px; font-size: 12.5px; cursor: pointer;
+}
+.f-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); font-weight: 600; }
+.case-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 12px; margin-bottom: 16px; }
+.case-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: 9px; padding: 14px; font-size: 13px; }
+.case-head { display: flex; flex-direction: column; gap: 4px; margin-bottom: 8px; }
+.badge { display: inline-block; width: fit-content; font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 4px; }
+.badge.ok { background: #dcfce7; color: #166534; }
+.badge.warn { background: #fef3c7; color: #92400e; }
+.badge.danger { background: #fee2e2; color: #991b1b; }
+.case-lesson { margin-top: 6px; padding-top: 6px; border-top: 1px dashed var(--border); color: var(--accent); font-size: 12.5px; }
+
+.ch-foot { display: flex; justify-content: space-between; gap: 10px; margin-top: 26px; padding-top: 18px; border-top: 1px solid var(--border); }
+.nav-btn { padding: 9px 15px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-size: 13px; cursor: pointer; }
+.nav-btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); font-weight: 600; }
+
+/* Drawers & Search Modal */
+.backdrop { position: fixed; inset: 0; background: rgba(15,23,42,.45); z-index: 48; display: none; }
+.backdrop.open { display: block; }
+.drawer {
+  position: fixed; top: 0; bottom: 0; width: 320px; max-width: 88vw; background: var(--surface);
+  z-index: 50; display: flex; flex-direction: column; transition: transform .22s;
+  border-right: 1px solid var(--border);
+}
+.drawer.left { left: 0; transform: translateX(-105%); }
+.drawer.right { right: 0; left: auto; border-right: none; border-left: 1px solid var(--border); transform: translateX(105%); }
+.drawer.open { transform: translateX(0); }
+.dr-hd { padding: 14px 16px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; font-weight: 700; font-size: 14px; }
+.dr-body { flex: 1; overflow-y: auto; padding: 12px; }
+.toc-part { font-size: 11.5px; font-weight: 700; color: var(--muted); padding: 10px 8px 4px; }
+.toc-item {
+  display: flex; align-items: flex-start; gap: 8px; padding: 8px 10px; border-radius: 7px;
+  font-size: 13px; cursor: pointer; color: var(--text-2);
+}
+.toc-item:hover, .toc-item.active { background: var(--accent-bg); color: var(--accent); font-weight: 600; }
+.toc-code { font-size: 11px; font-weight: 700; padding: 1px 5px; background: var(--surface-2); border-radius: 4px; }
+
+.modal-wrap {
+  position: fixed; inset: 0; background: rgba(15,23,42,.5); z-index: 60;
+  display: none; align-items: flex-start; justify-content: center; padding-top: 7vh;
+}
+.modal-wrap.open { display: flex; }
+.modal-box {
+  width: 680px; max-width: 94vw; max-height: 82vh; background: var(--surface);
+  border: 1px solid var(--border); border-radius: 12px; display: flex; flex-direction: column; overflow: hidden;
+}
+.sm-top { padding: 12px 14px; border-bottom: 1px solid var(--border); display: flex; gap: 8px; }
+.sm-top input { flex: 1; padding: 9px 12px; border: 1px solid var(--border); border-radius: 7px; background: var(--bg); color: var(--text); font-size: 14px; outline: none; }
+.sm-chips { padding: 8px 14px; border-bottom: 1px solid var(--border); display: flex; flex-wrap: wrap; gap: 6px; }
+.sm-cnt { padding: 6px 14px; font-size: 12px; color: var(--muted); background: var(--surface-2); }
+.sm-res { flex: 1; overflow-y: auto; padding: 10px 14px; }
+.sr-item { padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px; margin-bottom: 8px; cursor: pointer; }
+.sr-item:hover { border-color: var(--accent); background: var(--accent-bg); }
+.sr-meta { display: flex; justify-content: space-between; font-size: 11.5px; font-weight: 700; color: var(--accent); margin-bottom: 4px; }
+.sr-kind { color: var(--muted); font-weight: 500; }
+.sr-txt { font-size: 12.8px; color: var(--text-2); }
+.sr-hl { background: #fef08a; color: #0f172a; padding: 0 2px; border-radius: 2px; }
+.sr-empty { text-align: center; color: var(--muted); padding: 28px 12px; font-size: 13px; }
+.flash-hit { outline: 2px solid var(--accent); background: var(--accent-bg) !important; border-radius: 6px; transition: .3s; }
+
+/* Notes */
+.note-add { padding: 12px; border-bottom: 1px solid var(--border); display: flex; flex-direction: column; gap: 8px; }
+.note-add textarea { width: 100%; min-height: 64px; padding: 8px; border: 1px solid var(--border); border-radius: 7px; background: var(--bg); color: var(--text); font-size: 13px; resize: vertical; }
+.note-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px; padding: 10px; margin-bottom: 10px; font-size: 12.5px; }
+.nc-head, .nc-foot { display: flex; justify-content: space-between; align-items: center; font-size: 11.5px; color: var(--muted); }
+.nc-body { margin: 6px 0; color: var(--text); }
+.nc-del, .nc-go { border: none; background: none; color: var(--accent); cursor: pointer; font-size: 11.5px; }
+.dr-ft { padding: 10px 12px; border-top: 1px solid var(--border); display: flex; gap: 8px; }
+.dr-ft button { flex: 1; padding: 7px; border-radius: 7px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); font-size: 12px; cursor: pointer; }
+
+#toast {
+  position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(20px);
+  background: #0f172a; color: #fff; padding: 8px 16px; border-radius: 99px; font-size: 13px;
+  opacity: 0; pointer-events: none; transition: .2s; z-index: 80;
+}
+#toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+@media (max-width: 720px) {
+  .qr-grid { grid-template-columns: 1fr; }
+  .ch-wrap { padding: 18px 16px; }
+  .case-grid { grid-template-columns: 1fr; }
+  .tb-brand span:last-child { display: none; }
+}
+</style>
+</head>
+<body data-theme="white">
+<header class="topbar">
+<div class="tb-left">
+<button class="tb-btn" onclick="openDrawer('toc-drawer')">☰ 目录</button>
+<div class="tb-brand" onclick="goPage(0)">
+<span class="tb-badge">ONTOLOGY SOP v1.1</span>
+<span>基于本体论的业务建模 · 工程指引教程</span>
+</div>
+</div>
+<div class="tb-right">
+<span id="page-ind" style="font-size:12px;color:var(--muted);margin-right:4px">首页</span>
+<button class="tb-btn" onclick="openSearch()">🔍 检索</button>
+<button class="tb-btn th-btn active" data-th="white" onclick="setTheme('white')">白</button>
+<button class="tb-btn th-btn" data-th="xuan" onclick="setTheme('xuan')">纸</button>
+<button class="tb-btn th-btn" data-th="dark" onclick="setTheme('dark')">夜</button>
+<button class="tb-btn" onclick="adjFont(-1)">A-</button>
+<button class="tb-btn" onclick="adjFont(1)">A+</button>
+<button class="tb-btn" onclick="openDrawer('notes-drawer')">📝 笔记 (<span id="note-badge">0</span>)</button>
+</div>
+</header>
+<div class="prog-bar"><div id="prog-fill"></div></div>
+<main>
+<!-- Home Page -->
+<section class="page active" data-page="0" id="page-0">
+<div class="hero">
+<div class="hero-kicker">ONTOLOGY ENGINEERING HANDBOOK · SOP v1.0</div>
+<h1>基于本体论的业务建模：工程指引与实战教程手册</h1>
+<p>面向 FDE、解决方案架构师、后端与知识工程师的标准化业务指引手册。系统整合并裁决了 9 份自有本体建模文档与 4 篇 2026.12 同行一线实证文章，覆盖适用边界与三闸门分流、三库跃迁、ODD v9.0 权威规范、OOD 双轨四锚架构、只读分析层与 A1–A8 验收断言、数字孪生/电商行业蓝图及三件套协作 SOP。</p>
+<div class="hero-stats">
+<span class="stat-pill">📘 4 篇 · 9 标准化指引模块</span>
+<span class="stat-pill">🏷️ 4 维正交标签体系</span>
+<span class="stat-pill">📐 7 张高清技术架构 SVG</span>
+<span class="stat-pill">⚙️ 3 个交互式工程评估与自检工具</span>
+</div>
+<div class="search-bar">
+<input id="home-search" onkeydown="if(event.key==='Enter') openSearchWith(this.value)" placeholder="全文/标签/同义词检索：如 三闸门 / ODD v9 / 双轨四锚 / A-M4 / 3DGS / A1..." type="text"/>
+<button onclick="openSearchWith(document.getElementById('home-search').value)">🔍 检索</button>
+</div>
+<div class="q-chips"><button class="q-chip" onclick="openSearchWith('三闸门')">三闸门分流</button><button class="q-chip" onclick="openSearchWith('五问法')">五问法与四象限</button><button class="q-chip" onclick="openSearchWith('三库')">三库跃迁与元层</button><button class="q-chip" onclick="openSearchWith('M6')">ODD v9.0 编号裁决</button><button class="q-chip" onclick="openSearchWith('双轨四锚')">双轨四锚</button><button class="q-chip" onclick="openSearchWith('A-M4')">分析层 A-MM/A-M4</button><button class="q-chip" onclick="openSearchWith('推理分级')">推理分级铁律</button><button class="q-chip" onclick="openSearchWith('A1')">八条验收断言 A1-A8</button><button class="q-chip" onclick="openSearchWith('数字孪生')">数字孪生 13 对象</button><button class="q-chip" onclick="openSearchWith('3DGS')">3DGS vs 3DTiles</button><button class="q-chip" onclick="openSearchWith('三件套')">三件套协作</button><button class="q-chip" onclick="openSearchWith('80%')">80/15/≤5% 占比</button><button class="q-chip" onclick="openSearchWith('MES')">20/80 MES实证</button><button class="q-chip" onclick="openSearchWith('逆向')">v1-v9 演进与逆向</button><button class="q-chip" onclick="openSearchWith('黑话')">黑话与观点公理</button><button class="q-chip" onclick="openSearchWith('反模式')">十大反模式</button></div>
+<div class="hero-actions">
+<button class="cta-btn primary" onclick="goPage(1)">从 M01（适用边界与三闸门分流）开始 →</button>
+<button class="cta-btn" onclick="goPage(5)">直达 M05（只读分析层 A-MM/A-M4）</button>
+<button class="cta-btn" onclick="goPage(9)">直达 M09（10 项上线自检清单）</button>
+</div>
+</div>
+<div class="tag-strip">
+<div class="ts-label">🏷️ 按标签筛选指引模块（四维正交分类：演进层级 L- × 知识域 D-）</div>
+<div class="ts-wrap"><button class="tag-fbtn active" onclick="filterHomeByTag('全部模块', this)">全部模块</button><button class="tag-fbtn" onclick="filterHomeByTag('L4-模式', this)">#L4-模式</button><button class="tag-fbtn" onclick="filterHomeByTag('L3-经验', this)">#L3-经验</button><button class="tag-fbtn" onclick="filterHomeByTag('D-方法论', this)">#D-方法论</button><button class="tag-fbtn" onclick="filterHomeByTag('D-知识工程', this)">#D-知识工程</button><button class="tag-fbtn" onclick="filterHomeByTag('D-本体建模', this)">#D-本体建模</button><button class="tag-fbtn" onclick="filterHomeByTag('D-软件工程', this)">#D-软件工程</button><button class="tag-fbtn" onclick="filterHomeByTag('D-AI推理', this)">#D-AI推理</button><button class="tag-fbtn" onclick="filterHomeByTag('D-RAG与QA', this)">#D-RAG与QA</button><button class="tag-fbtn" onclick="filterHomeByTag('D-空间与孪生', this)">#D-空间与孪生</button><button class="tag-fbtn" onclick="filterHomeByTag('D-业务实证', this)">#D-业务实证</button><button class="tag-fbtn" onclick="filterHomeByTag('D-工具与SOP', this)">#D-工具与SOP</button></div>
+</div>
+<div class="part-block" data-part="1">
+<div class="part-hd">
+<span class="part-badge">PART 01</span>
+<div>
+<div class="part-title">第一篇 · 认知基线与建模分流</div>
+<div class="part-desc">适用边界、三闸门分流与知识资产三库跃迁</div>
+</div>
+</div>
+<div class="mod-grid">
+<div class="mod-card" data-tags="L4-模式 D-方法论 决策分流 全员必读" onclick="goPage(1)">
+<div class="mc-top">
+<span class="mc-num">M01 · 适用：全员必读</span>
+<span class="mc-min">7 分钟</span>
+</div>
+<div class="mc-title">本体论的工程定义、适用边界与「三闸门」建模分流模型</div>
+<div class="mc-sub">消除「逢单必建本体」与「过度神话」：用四象限、五问法与复用半径统一决策</div>
+<div class="mc-tags"><span class="tag-pill">#L4-模式</span><span class="tag-pill">#D-方法论</span><span class="tag-pill">#决策分流</span></div>
+</div>
+<div class="mod-card" data-tags="L3-经验 D-知识工程 三库升级 架构师/PM" onclick="goPage(2)">
+<div class="mc-top">
+<span class="mc-num">M02 · 适用：架构师 / PM / 知识工程师</span>
+<span class="mc-min">6 分钟</span>
+</div>
+<div class="mc-title">知识资产三库跃迁：知识库 → 经验库 → 模式库与四维标签规范</div>
+<div class="mc-sub">解决「存了大量资料却调不出来」：元层目录改造、ima 能力边界与 SCE 两轮萃取法</div>
+<div class="mc-tags"><span class="tag-pill">#L3-经验</span><span class="tag-pill">#D-知识工程</span><span class="tag-pill">#三库升级</span></div>
+</div></div>
+</div>
+<div class="part-block" data-part="2">
+<div class="part-hd">
+<span class="part-badge">PART 02</span>
+<div>
+<div class="part-title">第二篇 · 核心元模型与双轨联合工程</div>
+<div class="part-desc">OBR / ODD v9.0 权威规范与 OOD 双轨四锚架构</div>
+</div>
+</div>
+<div class="mod-grid">
+<div class="mod-card" data-tags="L4-模式 D-本体建模 ODD-v9 架构师/建模师" onclick="goPage(3)">
+<div class="mc-top">
+<span class="mc-num">M03 · 适用：架构师 / 业务建模师</span>
+<span class="mc-min">8 分钟</span>
+</div>
+<div class="mc-title">OBR 三要素与 ODD v9.0 七模型权威规范（含跨版本编号裁决）</div>
+<div class="mc-sub">从哲学概念到可执行 YAML：原子规则设计、七模型无环建模顺序与五套历史编号统一</div>
+<div class="mc-tags"><span class="tag-pill">#L4-模式</span><span class="tag-pill">#D-本体建模</span><span class="tag-pill">#ODD-v9</span></div>
+</div>
+<div class="mod-card" data-tags="L4-模式 D-软件工程 双轨四锚 全栈/FDE" onclick="goPage(4)">
+<div class="mc-top">
+<span class="mc-num">M04 · 适用：全栈工程师 / FDE / 技术负责人</span>
+<span class="mc-min">7 分钟</span>
+</div>
+<div class="mc-title">OOD × 本体建模联合架构：「双轨四锚」与 SDD 规约驱动开发</div>
+<div class="mc-sub">终结「代码找得回本体、本体管不住代码」：语义闭包与执行闭包的双向锁定机制</div>
+<div class="mc-tags"><span class="tag-pill">#L4-模式</span><span class="tag-pill">#D-软件工程</span><span class="tag-pill">#双轨四锚</span></div>
+</div></div>
+</div>
+<div class="part-block" data-part="3">
+<div class="part-hd">
+<span class="part-badge">PART 03</span>
+<div>
+<div class="part-title">第三篇 · 只读分析层与 AI 分级推理工程</div>
+<div class="part-desc">A-前缀只读四模型、本体增强 RAG 与 A1–A8 验收断言</div>
+</div>
+</div>
+<div class="mod-grid">
+<div class="mod-card" data-tags="L4-模式 D-AI推理 分析层 后端/算法" onclick="goPage(5)">
+<div class="mc-top">
+<span class="mc-num">M05 · 适用：后端工程师 / 算法与 AI 工程师</span>
+<span class="mc-min">8 分钟</span>
+</div>
+<div class="mc-title">推理分级铁律与只读分析层四模型规范（A-MM / A-M4 / A-ME / A-MR）</div>
+<div class="mc-sub">在既有 ODD 执行本体上安全叠加 AI 问数与问题分析能力：零写库、防硬编码、可溯源</div>
+<div class="mc-tags"><span class="tag-pill">#L4-模式</span><span class="tag-pill">#D-AI推理</span><span class="tag-pill">#分析层</span></div>
+</div>
+<div class="mod-card" data-tags="L3-经验 D-RAG与QA 质量验收 测试/交付" onclick="goPage(6)">
+<div class="mc-top">
+<span class="mc-num">M06 · 适用：后端 / QA 测试 / 交付工程师</span>
+<span class="mc-min">7 分钟</span>
+</div>
+<div class="mc-title">本体增强 RAG、五段证据链机制与八条验收断言（A1–A8）</div>
+<div class="mc-sub">从「指标中心问答」跃迁至「问题中心询证推理」：只读安全白名单、缺参门禁与 S1–S4 改造</div>
+<div class="mc-tags"><span class="tag-pill">#L3-经验</span><span class="tag-pill">#D-RAG与QA</span><span class="tag-pill">#质量验收</span></div>
+</div></div>
+</div>
+<div class="part-block" data-part="4">
+<div class="part-hd">
+<span class="part-badge">PART 04</span>
+<div>
+<div class="part-title">第四篇 · 行业建模实操蓝图与技能协作体系</div>
+<div class="part-desc">数字孪生/电商实证蓝图、三件套协作与上线自检</div>
+</div>
+</div>
+<div class="mod-grid">
+<div class="mod-card" data-tags="L3-经验 D-空间与孪生 行业蓝图 GIS/架构师" onclick="goPage(7)">
+<div class="mc-top">
+<span class="mc-num">M07 · 适用：GIS / 数字孪生架构师</span>
+<span class="mc-min">7 分钟</span>
+</div>
+<div class="mc-title">行业实战样板（一）：数字孪生 / CIM / 实景三维与 GIS 空间决策建模</div>
+<div class="mc-sub">13 类对象、9 类行为、7 条空间硬规则与 4 个选型模式（含反模式）的完整工程骨架</div>
+<div class="mc-tags"><span class="tag-pill">#L3-经验</span><span class="tag-pill">#D-空间与孪生</span><span class="tag-pill">#行业蓝图</span></div>
+</div>
+<div class="mod-card" data-tags="L3-经验 D-业务实证 案例复盘 全员必读" onclick="goPage(8)">
+<div class="mc-top">
+<span class="mc-num">M08 · 适用：全员必读</span>
+<span class="mc-min">7 分钟</span>
+</div>
+<div class="mc-title">行业实战样板（二）：电商运营归因与六大真实项目工程复盘台账</div>
+<div class="mc-sub">从 mzatun 小店 10 大标准分析场景到猪中人、中医问诊、FDE 八段式的正反面实证</div>
+<div class="mc-tags"><span class="tag-pill">#L3-经验</span><span class="tag-pill">#D-业务实证</span><span class="tag-pill">#案例复盘</span></div>
+</div>
+<div class="mod-card" data-tags="L4-模式 D-工具与SOP 技能协作 项目经理/FDE" onclick="goPage(9)">
+<div class="mc-top">
+<span class="mc-num">M09 · 适用：项目经理 / FDE / 交付负责人</span>
+<span class="mc-min">6 分钟</span>
+</div>
+<div class="mc-title">本体论技能三件套协作、8 周落地路线图与十大反模式红线</div>
+<div class="mc-sub">advisor × odd × kb 串联路径、安全审计整改、8 周实施计划与上线前 10 项工程自检</div>
+<div class="mc-tags"><span class="tag-pill">#L4-模式</span><span class="tag-pill">#D-工具与SOP</span><span class="tag-pill">#技能协作</span></div>
+</div></div>
+</div>
+</section>
+<section class="page" data-ch-num="M01" data-ch-title="本体论的工程定义、适用边界与「三闸门」建模分流模型" data-page="1" id="page-1">
+<div class="ch-wrap">
+<div class="ch-meta">
+<span class="ch-part">第一篇 · 认知基线与建模分流</span>
+<span class="ch-aud">适用对象：全员必读 · 预计 7 分钟</span>
+</div>
+<h1 class="ch-title">M01 · 本体论的工程定义、适用边界与「三闸门」建模分流模型</h1>
+<p class="ch-sub">消除「逢单必建本体」与「过度神话」：用四象限、五问法与复用半径统一决策</p>
+<div class="ch-tags"><button class="ch-tag" onclick="openSearchWith('L4-模式')">#L4-模式</button><button class="ch-tag" onclick="openSearchWith('D-方法论')">#D-方法论</button><button class="ch-tag" onclick="openSearchWith('决策分流')">#决策分流</button><button class="ch-tag" onclick="openSearchWith('全员必读')">#全员必读</button></div>
+<div class="qr-card">
+<div class="qr-hd">📋 工程速查卡（Quick Reference）</div>
+<div class="qr-grid">
+<div><span class="qr-lbl">工程定义</span><p>本体不是静态数据模型，而是对象（O）、行为（B）、规则（R）交织的可执行业务语义规范，旨在补齐「业务场景 → 系统功能」之间缺失的分析与决策环。</p></div>
+<div><span class="qr-lbl">标准输入/输出</span><p>输入：业务痛点清单、数据就绪度、复用半径评估；输出：《FDE 建模分流卡》（明确档位 L0–L3、建模形态与前置验收基线）。</p></div>
+<div><span class="qr-lbl">质量门控</span><p>GATE 1 投影打分（≥2 分）→ GATE 2 复用半径（≥3 岗位 / 跨系统 / ≥2 客户，或 Q4 命中）→ GATE 3 四根锚齐备方准开工。</p></div>
+<div><span class="qr-lbl">工程红线</span><p>单对象 CRUD、纯确定性计算、一次性交付无迭代、复用半径 &lt;2 的项目严禁硬套完整本体；对外沟通优先使用「业务语义建模 / 语义表」。</p></div>
+</div>
+</div>
+<div class="chapter-body" data-ch="m01">
+<h2>1.1 破除误区：本体不是静态数据模型</h2>
+<p>在软件工程实践中，传统面向对象（OO）建模与关系数据库（ER/3NF）存在三类结构性断裂：<strong>语义断裂</strong>（需求到代码逐层翻译，规则锁死在编译产物中）、<strong>行为断裂</strong>（数据库只存结果，不存状态变更过程与触发规则）、<strong>分析断裂</strong>（OLTP 交易库与 OLAP 分析库口径脱节，BI 只能告警而无法追溯根因或回写决策）。</p>
+<p>工程意义上的<strong>本体（Ontology）</strong>将对象（Object）、行为（Behavior）与规则（Rule）重新融合为一套可执行的语义规范，并同步交付到系统运行态，成为大模型与规则引擎可直接读取的 Schema。知识图谱处于<strong>实例层（ABox）</strong>，解决「怎么存事实」；本体处于<strong>Schema 层（TBox + 规则约束）</strong>，解决「世界由什么组成、怎么运作、受什么约束」。<strong>判断模型是不是真本体的硬标准只有一条：它是否包含独立的行为与规则，且能否直接投影为可执行产物（DDL / API / 界面 / 评测集）</strong>；若仅有概念关系图而无下游投影，则沦为「昂贵的壁画」。</p>
+<h2>1.2 适用边界：四象限与「五问法」判据</h2>
+<p>本体建模必须同时满足两个前置条件：① <strong>有数据支撑</strong>（具备可供分析、预测与推理的存量数据）；② <strong>规则应用方式不固定</strong>（对象、行为与约束明确，但场景组合千变万化，无法将算法提前写死）。</p>
+<div class="svg-box"><svg style="width:100%;height:auto;display:block;border-radius:10px;background:#f8fafc;border:1px solid #e2e8f0" viewbox="0 0 820 330" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="arr1" markerheight="6" markerwidth="6" orient="auto-start-reverse" refx="8" refy="5" viewbox="0 0 10 10">
+<path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"></path>
+</marker>
+<marker id="arr1b" markerheight="6" markerwidth="6" orient="auto-start-reverse" refx="8" refy="5" viewbox="0 0 10 10">
+<path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e"></path>
+</marker>
+</defs>
+<text fill="#0f172a" font-size="14" font-weight="700" x="20" y="28">FIG 1.1 · 适用边界四象限与「三闸门」建模分流架构</text>
+<!-- Left: 2x2 Quadrant -->
+<rect fill="#ffffff" height="265" rx="8" stroke="#cbd5e1" width="290" x="20" y="45"></rect>
+<text fill="#1e293b" font-size="12" font-weight="700" text-anchor="middle" x="165" y="66">适用性四象限（前置筛选）</text>
+<line stroke="#cbd5e1" stroke-dasharray="4,3" x1="165" x2="165" y1="80" y2="292"></line>
+<line stroke="#cbd5e1" stroke-dasharray="4,3" x1="34" x2="296" y1="186" y2="186"></line>
+<text fill="#64748b" font-size="10" text-anchor="middle" x="100" y="96">不容忍置信度（精确）</text>
+<text fill="#64748b" font-size="10" text-anchor="middle" x="230" y="96">容忍置信度（柔性）</text>
+<!-- Q1 Top-Left -->
+<rect fill="#f1f5f9" height="72" rx="6" stroke="#cbd5e1" width="118" x="40" y="106"></rect>
+<text fill="#334155" font-size="11" font-weight="700" text-anchor="middle" x="99" y="128">算法可预设</text>
+<text fill="#475569" font-size="10" text-anchor="middle" x="99" y="146">直接写代码 / SQL</text>
+<text fill="#94a3b8" font-size="10" text-anchor="middle" x="99" y="164">❌ 不需要本体</text>
+<!-- Q2 Top-Right -->
+<rect fill="#f1f5f9" height="72" rx="6" stroke="#cbd5e1" width="118" x="172" y="106"></rect>
+<text fill="#334155" font-size="11" font-weight="700" text-anchor="middle" x="231" y="128">算法可预设</text>
+<text fill="#475569" font-size="10" text-anchor="middle" x="231" y="146">脚本 / 固定工作流</text>
+<text fill="#94a3b8" font-size="10" text-anchor="middle" x="231" y="164">⚠️ 本体非必需</text>
+<!-- Q3 Bottom-Left -->
+<rect fill="#fef2f2" height="84" rx="6" stroke="#fecaca" width="118" x="40" y="196"></rect>
+<text fill="#991b1b" font-size="11" font-weight="700" text-anchor="middle" x="99" y="218">算法不可预设</text>
+<text fill="#b91c1c" font-size="10" text-anchor="middle" x="99" y="236">风险过高 / 先补确定性</text>
+<text fill="#dc2626" font-size="10" text-anchor="middle" x="99" y="256">⛔ 暂不引入推理</text>
+<!-- Q4 Bottom-Right -->
+<rect fill="#ecfdf5" height="84" rx="6" stroke="#10b981" stroke-width="1.8" width="118" x="172" y="196"></rect>
+<text fill="#065f46" font-size="11" font-weight="700" text-anchor="middle" x="231" y="218">算法不可预设</text>
+<text fill="#047857" font-size="10" text-anchor="middle" x="231" y="236">✅ 本体 + AI 推理</text>
+<text fill="#047857" font-size="10" text-anchor="middle" x="231" y="254">最佳适用主战场</text>
+<text fill="#059669" font-size="9.5" text-anchor="middle" x="231" y="270">举一反三 · 过程溯因</text>
+<!-- Right: Three-Gate Router -->
+<rect fill="#ffffff" height="265" rx="8" stroke="#cbd5e1" width="470" x="330" y="45"></rect>
+<text fill="#1e293b" font-size="12" font-weight="700" text-anchor="middle" x="565" y="66">FDE 三闸门建模分流模型（统一复用半径主控）</text>
+<!-- Gate 1 -->
+<rect fill="#eff6ff" height="62" rx="7" stroke="#3b82f6" width="128" x="348" y="84"></rect>
+<text fill="#1d4ed8" font-size="11" font-weight="700" text-anchor="middle" x="412" y="104">GATE 1 · 投影打分</text>
+<text fill="#1e40af" font-size="9.5" text-anchor="middle" x="412" y="120">多处同步(2) + 复用(1)</text>
+<text fill="#1e40af" font-size="9.5" text-anchor="middle" x="412" y="135">+ AI 曾跑偏(1)</text>
+<line marker-end="url(#arr1)" stroke="#475569" stroke-width="1.5" x1="476" x2="508" y1="115" y2="115"></line>
+<text fill="#475569" font-size="9" text-anchor="middle" x="492" y="108">≥2分</text>
+<!-- Gate 2 -->
+<rect fill="#f0fdfa" height="62" rx="7" stroke="#0d9488" width="136" x="512" y="84"></rect>
+<text fill="#0f766e" font-size="11" font-weight="700" text-anchor="middle" x="580" y="104">GATE 2 · 复用半径</text>
+<text fill="#115e59" font-size="9.5" text-anchor="middle" x="580" y="120">岗位数 / 跨系统 / 客户数</text>
+<text fill="#115e59" font-size="9.5" text-anchor="middle" x="580" y="135">或 Q4 举一反三命中</text>
+<line marker-end="url(#arr1b)" stroke="#0f766e" stroke-width="1.5" x1="648" x2="674" y1="115" y2="115"></line>
+<!-- Gate 3 -->
+<rect fill="#fef3c7" height="62" rx="7" stroke="#d97706" width="108" x="678" y="84"></rect>
+<text fill="#92400e" font-size="11" font-weight="700" text-anchor="middle" x="732" y="104">GATE 3 · 四锚</text>
+<text fill="#b45309" font-size="9.5" text-anchor="middle" x="732" y="120">投影/编号/验证/证据</text>
+<text fill="#b45309" font-size="9.5" text-anchor="middle" x="732" y="135">缺一不签开工</text>
+<!-- Branches from Gate 1 & Gate 2 -->
+<line marker-end="url(#arr1)" stroke="#64748b" stroke-width="1.2" x1="412" x2="412" y1="146" y2="176"></line>
+<text fill="#64748b" font-size="9" x="382" y="166">0分 / 1分</text>
+<rect fill="#f8fafc" height="114" rx="6" stroke="#94a3b8" width="128" x="348" y="180"></rect>
+<text fill="#334155" font-size="10.5" font-weight="700" text-anchor="middle" x="412" y="200">0分：纯 OOD / 脚本</text>
+<text fill="#64748b" font-size="9.5" text-anchor="middle" x="412" y="216">单发任务 / 确定性计算</text>
+<line stroke="#cbd5e1" x1="358" x2="466" y1="228" y2="228"></line>
+<text fill="#1e40af" font-size="10.5" font-weight="700" text-anchor="middle" x="412" y="246">1分：L0 口径卡</text>
+<text fill="#475569" font-size="9.5" text-anchor="middle" x="412" y="262">六段术语/规则/边界/考题</text>
+<text fill="#64748b" font-size="9" text-anchor="middle" x="412" y="278">成本 10-15 min · 用满1月再升</text>
+<line marker-end="url(#arr1b)" stroke="#0f766e" stroke-width="1.2" x1="580" x2="580" y1="146" y2="176"></line>
+<rect fill="#f0f9ff" height="114" rx="6" stroke="#0284c7" width="144" x="492" y="180"></rect>
+<text fill="#0369a1" font-size="10.5" font-weight="700" text-anchor="middle" x="564" y="200">L1 / L2 · 语义表</text>
+<text fill="#0c4a6e" font-size="9.5" text-anchor="middle" x="564" y="216">多源口径冲突 · 需人确认</text>
+<text fill="#334155" font-size="9.5" text-anchor="middle" x="564" y="234">语义 YAML + 冲突台账</text>
+<text fill="#334155" font-size="9.5" text-anchor="middle" x="564" y="250">+ 判定技能 + 三视图</text>
+<text fill="#0284c7" font-size="9" font-weight="700" text-anchor="middle" x="564" y="270">FDE 轻量主力档（20-80k）</text>
+<line marker-end="url(#arr1b)" stroke="#0f766e" stroke-width="1.2" x1="628" x2="716" y1="146" y2="176"></line>
+<rect fill="#ecfdf5" height="114" rx="6" stroke="#059669" stroke-width="1.5" width="138" x="648" y="180"></rect>
+<text fill="#065f46" font-size="10.5" font-weight="700" text-anchor="middle" x="717" y="200">L3 · 完整本体</text>
+<text fill="#047857" font-size="9.5" text-anchor="middle" x="717" y="216">≥3岗位 / 跨系统 / ≥2客户</text>
+<text fill="#334155" font-size="9.5" text-anchor="middle" x="717" y="234">M1-M8 七模型 + 分析层</text>
+<text fill="#334155" font-size="9.5" text-anchor="middle" x="717" y="250">+ 校验器 + 评测证据链</text>
+<text fill="#059669" font-size="9" font-weight="700" text-anchor="middle" x="717" y="270">系统/平台档（50-150k）</text>
+</svg></div>
+<p>在立项诊断阶段，团队须统一执行<strong>「五问法」</strong>快速判定是否启用本体建模：</p>
+<table>
+<thead><tr><th>编号</th><th>诊断问题</th><th>权重与判定信号</th></tr></thead>
+<tbody>
+<tr><td><strong>Q1</strong></td><td>是否存在<strong>多个对象互相影响制约</strong>（非单对象 CRUD）？</td><td>命中加分</td></tr>
+<tr><td><strong>Q2</strong></td><td>是否需要从<strong>结果指标追溯到具体行为过程</strong>（解释异常根因）？</td><td>命中加分</td></tr>
+<tr><td><strong>Q3</strong></td><td>是否存在<strong>系统外经验依赖</strong>（关键决策当前只能靠资深员工拍板）？</td><td>命中加分</td></tr>
+<tr><td><strong>Q4</strong></td><td>是否需要<strong>举一反三到未预设的新场景</strong>（非固化单一流程）？</td><td><strong>强信号：命中即直接启用</strong></td></tr>
+<tr><td><strong>Q5</strong></td><td>业务结果是否<strong>允许带置信度的柔性推理</strong>（非 100% 精确计算）？</td><td>命中加分</td></tr>
+</tbody>
+</table>
+<p><strong>判定规则</strong>：命中 ≥3 项「是」或 Q4 命中 → 进入本体建模评估；命中 ≤2 项 → 采用常规 OOD / 脚本 / 固定工作流方案。明确排除的四类场景：<strong>单对象 CRUD</strong>（如通讯录/素材表）、<strong>纯确定性计算</strong>（坐标系转换、NDVI、面积×单价）、<strong>一次性无迭代交付</strong>、<strong>20 条以内低频静态配置</strong>。</p>
+<h2>1.3 统一收口：「三闸门」建模分流模型与四档定义</h2>
+<p>过去团队在多份文档中并存四套判据（投影三档开关、五问法、四象限、FDE 四档三信号），其本质公共主控变量是<strong>「复用半径」</strong>（改一处需同步多少产物、覆盖多少岗位、可复用多少同类客户）。本手册将其收口为统一的<strong>三闸门分流模型</strong>：</p>
+<table>
+<thead><tr><th>分流档位</th><th>适用特征</th><th>必交核心工件</th><th>推荐技能链</th><th>参考报价档</th></tr></thead>
+<tbody>
+<tr><td><strong>不上本体 / 纯 OOD</strong></td><td>GATE 1 = 0 分；单系统单岗位、算法可预设、不容置信度</td><td>需求规格 + 3NF DDL + Service/API + pytest + 部署手册</td><td>标准软件工程范式</td><td>工具层 ¥5-30k / 项目层 ¥20-80k</td></tr>
+<tr><td><strong>L0 口径卡</strong></td><td>GATE 1 = 1 分；轻量对齐、探索期</td><td>六段口径卡（术语/口径/状态机/原子规则/边界/考题），10–15 分钟产出</td><td>手工编写，用满 1 个月再评估升级</td><td>附含于诊断/轻量服务</td></tr>
+<tr><td><strong>L1 / L2 语义表</strong></td><td>GATE 1 ≥2 分；多源口径冲突、需岗位人逐条确认、无跨系统复杂推理</td><td>语义表 YAML（唯一事实源）+ 冲突台账 + 判定技能 + 三视图 + 自检脚本</td><td>语义库建库三道闸 + FDE 八段式交付</td><td>项目层 ¥20-80k / ima ¥3-5k</td></tr>
+<tr><td><strong>L3 完整本体</strong></td><td>≥3 岗位复用 / 跨系统取数 / 同类客户 ≥2 且 L2 跑稳，或 Q4 强信号命中</td><td>M1–M8 YAML（或 OWL/JSON-LD）+ 校验器 + 投影脚本 + 评测集 + 证据锚点</td><td>advisor → odd 七模型 → kb 四视图（按需加分析层）</td><td>系统层 ¥50-150k / 本体 RAG ¥48k 起</td></tr>
+</tbody>
+</table>
+<div class="callout info">
+<strong>对外术语纪律：</strong>面对甲方与政务客户，统一使用<strong>「业务语义建模」「语义表」「可追溯业务规则」</strong>替代「本体论」，避免客户误解为纯哲学概念；内部架构设计与 YAML 工程仍严格执行本体建模规范。
+</div>
+<h2>1.4 同行实证补充：80/15/≤5% 场景占比与 AI 读懂业务的三大机制</h2>
+<p>结合一线「人月聊IT」2026 年 12 月最新工程复盘，团队在立项沟通与架构评审中须进一步坚守三条清醒认知：</p>
+<ul>
+<li><strong>80% / 15% / ≤5% 业务场景占比判据</strong>：企业数字化需求中，约 <strong>80%</strong> 应通过传统软件代码优化改进解决，约 <strong>15%</strong> 可由简单 AI 辅助或生成式 AI 解决，真正适合本体论和本体建模的场景<strong>最多占 5% 甚至更少</strong>（集中于金融风控、公交路网优化、制造供应链 ATP 承诺与假设分析、生产缺陷实时预测等<strong>动态规划与组合最优化</strong>问题）。本该写精确代码的不要交给 AI，本该用简单 AI 的不要硬搞本体。</li>
+<li><strong>本体的真实增量价值（从模糊到可审计）</strong>：大模型原本就具备语言层面的业务常识，本体解决的不是「从 0 到 1 懂业务」，而是<strong>「从模糊到精确、从不可靠到可审计」</strong>（将语言理解升级为可执行、可验证的语义约束），并在规则显性化之后进一步解决<strong>规则间的结构关系、变更影响与跨系统一致性</strong>。</li>
+<li><strong>经典本体论在企业落地难的两大根因</strong>：① 经典本体论（OWL+RDF+SPARQL）基于开放世界逻辑，要求前期穷举明确公理，真实企业根本做不到；② 经典本体论仅擅长演绎推理，只有「本体作语义上下文 + 大模型作推理引擎」才能实现<strong>溯因分析与改进方案生成</strong>。通用行业 OWL2/SWRL 文件因未融入企业自身经验，只适合学习参考，不可直接用于生产。</li>
+</ul>
+<table>
+<thead><tr><th>让 AI 读懂业务的三大机制</th><th>工程做法与典型案例</th><th>弥补的传统文档缺陷</th></tr></thead>
+<tbody>
+<tr><td><strong>① 企业/团队黑话显性化</strong></td><td>将行业黑话、公司缩略语与隐性指代纳入词汇表（如明确「高阶产品/高阶客户」量化阈值、显性映射内部人员代称）</td><td>消除大模型遇未定义词自行杜撰门槛的幻觉</td></tr>
+<tr><td><strong>② 规则网络化与反馈回路</strong></td><td>显式建模对象/行为间的正向循环、负反馈循环与回写/逆向控制规则</td><td>弥补传统金字塔线性叙事漏掉制约关系的短板</td></tr>
+<tr><td><strong>③ 从陈述事实到阐述观点（公理）</strong></td><td>除流程、单据、数据项等「事实」外，沉淀应对场景变化的经验方法论（「观点」）</td><td>事实仅够构建系统；观点与公理才支撑动态推理</td></tr>
+</tbody>
+</table>
+<h2>1.5 交互工具：「三闸门 + 五问法」建模分流评估器</h2>
+<p>新项目启动前，架构师与项目经理须勾选以下实测条件，系统将自动输出分流档位、推荐技能链与动工门禁：</p>
+<div class="tool-box" id="router-tool">
+<div class="tool-title">⚙️ FDE 建模分流评估器（实时计算）</div>
+<div class="check-grid">
+<label class="chk-item"><input class="rt-cb" data-gate="g1_sync" onchange="evalRouter()" type="checkbox"/> <span><strong>[G1-硬信号 +2分]</strong> 一处业务语义修改需同步 ≥2 类产物（表/API/页面/报表/提示词）</span></label>
+<label class="chk-item"><input class="rt-cb" data-gate="g1_reuse" onchange="evalRouter()" type="checkbox"/> <span><strong>[G1-复用 +1分]</strong> 同一语义模型将在后续项目或迭代中多次复用</span></label>
+<label class="chk-item"><input class="rt-cb" data-gate="g1_drift" onchange="evalRouter()" type="checkbox"/> <span><strong>[G1-纠偏 +1分]</strong> AI 在该业务口径或规则上曾出现明显幻觉或跑偏</span></label>
+<label class="chk-item"><input class="rt-cb" data-gate="q1" onchange="evalRouter()" type="checkbox"/> <span><strong>[Q1]</strong> 存在多个业务对象互相制约（非单表 CRUD）</span></label>
+<label class="chk-item"><input class="rt-cb" data-gate="q2" onchange="evalRouter()" type="checkbox"/> <span><strong>[Q2]</strong> 需从结果指标异常追溯到具体行为过程</span></label>
+<label class="chk-item"><input class="rt-cb" data-gate="q3" onchange="evalRouter()" type="checkbox"/> <span><strong>[Q3]</strong> 核心决策当前高度依赖资深员工的系统外隐性经验</span></label>
+<label class="chk-item"><input class="rt-cb" data-gate="q4" onchange="evalRouter()" type="checkbox"/> <span><strong>[Q4-强信号]</strong> 需要面对未预设的新场景举一反三、动态推演</span></label>
+<label class="chk-item"><input class="rt-cb" data-gate="q5" onchange="evalRouter()" type="checkbox"/> <span><strong>[Q5]</strong> 允许结果带有置信度与人工复核（非绝对精确公式）</span></label>
+<label class="chk-item"><input class="rt-cb" data-gate="r_radius" onchange="evalRouter()" type="checkbox"/> <span><strong>[G2-商业复用半径]</strong> 覆盖 ≥3 岗位 / 跨系统取数 / 同类客户 ≥2 家</span></label>
+</div>
+<div class="tool-result" id="router-result">
+<strong>当前判定：不上本体 / 纯 OOD 与脚本实现</strong>（G1=0分 · 五问=0/5）<br/>
+<span>建议路径：直接采用标准软件工程（需求规格 + 3NF DDL + Service/API + pytest），避免过度建模增加维护成本。</span>
+</div>
+</div>
+</div>
+<div class="ch-foot">
+<button class="nav-btn" onclick="goPage(0)">← 返回手册首页</button>
+<button class="nav-btn primary" onclick="goPage(2)">下一模块：M02 →</button>
+</div>
+</div>
+</section>
+<section class="page" data-ch-num="M02" data-ch-title="知识资产三库跃迁：知识库 → 经验库 → 模式库与四维标签规范" data-page="2" id="page-2">
+<div class="ch-wrap">
+<div class="ch-meta">
+<span class="ch-part">第一篇 · 认知基线与建模分流</span>
+<span class="ch-aud">适用对象：架构师 / PM / 知识工程师 · 预计 6 分钟</span>
+</div>
+<h1 class="ch-title">M02 · 知识资产三库跃迁：知识库 → 经验库 → 模式库与四维标签规范</h1>
+<p class="ch-sub">解决「存了大量资料却调不出来」：元层目录改造、ima 能力边界与 SCE 两轮萃取法</p>
+<div class="ch-tags"><button class="ch-tag" onclick="openSearchWith('L3-经验')">#L3-经验</button><button class="ch-tag" onclick="openSearchWith('D-知识工程')">#D-知识工程</button><button class="ch-tag" onclick="openSearchWith('三库升级')">#三库升级</button><button class="ch-tag" onclick="openSearchWith('架构师/PM')">#架构师/PM</button></div>
+<div class="qr-card">
+<div class="qr-hd">📋 工程速查卡（Quick Reference）</div>
+<div class="qr-grid">
+<div><span class="qr-lbl">工程定义</span><p>三库的本质差异不在存储软件，而在本体抽象层级：知识库=语义层（有什么）、经验库=动能层（怎么做）、模式库=动态层（换场景怎么决策）。</p></div>
+<div><span class="qr-lbl">标准输入/输出</span><p>输入：存量线性文档与项目复盘；输出：00-本体层 YAML、_meta.yaml 域索引、四维标签体系与已验证知识组件。</p></div>
+<div><span class="qr-lbl">质量门控</span><p>知识组件必须同时具备「概念+结构+逻辑」；复用 ≥2 次且成功率 &gt;80% 方可标记为「已验证」并晋升模式库。</p></div>
+<div><span class="qr-lbl">工程红线</span><p>严禁新建孤立的经验库/模式库割裂语义上下文；严禁把本体 YAML 唯一真相源仅存放在不支持关系和版本管理的笔记软件内。</p></div>
+</div>
+</div>
+<div class="chapter-body" data-ch="m02">
+<h2>2.1 四阶演进模型与 Palantir 三层映射</h2>
+<p>组织与个人知识资产的演进可分为四个阶段：<strong>资料库</strong>（原始采集）→ <strong>知识库</strong>（主题归类，仍属未经实践验证的外部显性知识）→ <strong>经验库</strong>（经实战验证的 SOP、踩坑清单与参数配置）→ <strong>模式库</strong>（对一类问题群的通用决策算法与反模式）。其中，后三阶严格对应本体架构的<strong>语义层、动能层与动态层</strong>：</p>
+<table>
+<thead><tr><th>资产阶段</th><th>本体架构层</th><th>对应模型元素</th><th>AI 可承担能力</th><th>成熟度自检标准</th></tr></thead>
+<tbody>
+<tr><td><strong>知识库</strong></td><td>语义层（Semantic）</td><td>M1 对象、属性、关系</td><td>检索问答（XX 是什么）</td><td>30 秒内精准定位权威原文</td></tr>
+<tr><td><strong>经验库</strong></td><td>动能层（Kinetic）</td><td>M2 行为、M3 规则、ME 事件</td><td>执行建议（下一步做什么）</td><td>新入职人员按文档可独立跑通一次操作</td></tr>
+<tr><td><strong>模式库</strong></td><td>动态层（Dynamic）</td><td>M4 场景、M8 决策模式与反模式</td><td><strong>举一反三</strong>（新场景决策初稿）</td><td>遇未做过项目，AI 可基于模式库输出可讨论方案</td></tr>
+</tbody>
+</table>
+<div class="svg-box"><svg style="width:100%;height:auto;display:block;border-radius:10px;background:#f8fafc;border:1px solid #e2e8f0" viewbox="0 0 820 300" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="arr2" markerheight="6" markerwidth="6" orient="auto-start-reverse" refx="8" refy="5" viewbox="0 0 10 10">
+<path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"></path>
+</marker>
+</defs>
+<text fill="#0f172a" font-size="14" font-weight="700" x="20" y="28">FIG 2.1 · 知识资产三库跃迁（语义/动能/动态层）与「不建新库建元层」架构</text>
+<!-- Left: 3 Tiers Staircase -->
+<rect fill="#eff6ff" height="72" rx="7" stroke="#3b82f6" width="350" x="20" y="210"></rect>
+<text fill="#1d4ed8" font-size="12" font-weight="700" x="34" y="232">L2 知识库 · 语义层（Semantic Layer）</text>
+<text fill="#334155" font-size="10" x="34" y="250">回答「有什么」：M1 对象 / 属性 / 关系 · 30秒定位原文</text>
+<text fill="#64748b" font-size="9.5" x="34" y="268">ima 依赖度：高（批量打标、图谱抽取、RAG 检索）</text>
+<rect fill="#f0fdfa" height="72" rx="7" stroke="#0d9488" width="350" x="44" y="130"></rect>
+<text fill="#0f766e" font-size="12" font-weight="700" x="58" y="152">L3 经验库 · 动能层（Kinetic Layer）</text>
+<text fill="#334155" font-size="10" x="58" y="170">回答「怎么做」：M2 行为 / M3 规则 / SOP / 踩坑清单 · 新人能照做</text>
+<text fill="#0f766e" font-size="9.5" x="58" y="188">跃迁引擎：做中学 + 复盘必产出增量组件（AI 不可替代实践）</text>
+<rect fill="#ecfdf5" height="72" rx="7" stroke="#059669" stroke-width="1.8" width="350" x="68" y="50"></rect>
+<text fill="#065f46" font-size="12" font-weight="700" x="82" y="72">L4 模式库 · 动态层（Dynamic Layer）</text>
+<text fill="#334155" font-size="10" x="82" y="90">回答「换场景怎么决策」：M4 场景 / M8 模式+反模式 · 能迁移复用</text>
+<text fill="#059669" font-size="9.5" font-weight="700" x="82" y="108">资产门槛：复用 ≥2 次 且 成功率 &gt;80% → 标「已验证」</text>
+<!-- Right: Directory Architecture -->
+<rect fill="#ffffff" height="234" rx="8" stroke="#cbd5e1" width="354" x="446" y="48"></rect>
+<text fill="#1e293b" font-size="12" font-weight="700" text-anchor="middle" x="623" y="70">「AI人机共生」元层改造结构（Git + ima 双轨）</text>
+<rect fill="#eef2ff" height="42" rx="5" stroke="#6366f1" width="322" x="462" y="84"></rect>
+<text fill="#3730a3" font-size="11" font-weight="700" x="474" y="102">00-本体层/（唯一真相源 · Git 版本化）</text>
+<text fill="#4338ca" font-size="9.5" x="474" y="118">m1-m6/m8 YAML · validate_ontology.py · 同步副本至 ima</text>
+<rect fill="#f8fafc" height="42" rx="5" stroke="#94a3b8" width="322" x="462" y="134"></rect>
+<text fill="#334155" font-size="11" font-weight="700" x="474" y="152">01~09 业务域/（存量不动 · 叠加 _meta.yaml）</text>
+<text fill="#475569" font-size="9.5" x="474" y="168">声明 objects / scenarios / 跨域关系(depends/contains/analogy)</text>
+<rect fill="#f0fdfa" height="40" rx="5" stroke="#14b8a6" width="322" x="462" y="184"></rect>
+<text fill="#0f766e" font-size="11" font-weight="700" x="474" y="201">91-经验层/（动能层沉淀）</text>
+<text fill="#115e59" font-size="9.5" x="474" y="216">项目复盘 · 踩坑清单 · 关键决策记录（含上下文与理由）</text>
+<rect fill="#fffbeb" height="40" rx="5" stroke="#f59e0b" width="322" x="462" y="232"></rect>
+<text fill="#b45309" font-size="11" font-weight="700" x="474" y="249">92-产出层/（本体投影物 · 可追溯版本）</text>
+<text fill="#92400e" font-size="9.5" x="474" y="264">四视图 HTML · 知识卡片 · 可执行 Skill 包</text>
+</svg></div>
+<h2>2.2 架构铁律：不建新「库」，在原库内建「元层」</h2>
+<p>针对既有业务知识库（如 312 篇规模的「AI人机共生」库），升级至经验库与模式库时<strong>不得新建独立知识库</strong>：新建库会切断经验与原始业务域的语义关联，且与 ima 的扁平库级 RAG 检索机制冲突，大幅增加归档决策成本。</p>
+<p>标准改造方案是在保留 <code>01~09</code> 现有业务域目录不变的前提下，纵向叠加三个正交元层目录，并为每个业务域补充一份 <code>_meta.yaml</code> 声明其覆盖的对象、场景与跨域关系（复用 7 种精确关系：<code>depends / constrains / contains / extends / evolved / analogy / contrast</code>，每条概念控制在 2–6 条关系，严禁泛用「相关」）：</p>
+<ul>
+<li><strong><code>00-本体层/</code></strong>：不存普通资料，仅存 <code>m1~m8.yaml</code> 与 <code>validate_ontology.py</code>，<strong>以本地 Git 仓库为唯一真相源</strong>，迭代后同步 Markdown 副本至 ima 供移动端检索。</li>
+<li><strong><code>91-经验层/</code></strong>：按「项目复盘 / 踩坑清单 / 关键决策记录」归档，复盘铁律为<strong>每次复盘至少产出 1 个增量知识组件或修正 1 条既有规则</strong>。</li>
+<li><strong><code>92-产出层/</code></strong>：存放本体生成的四视图 HTML、知识卡片与 Skill 包，明确记录所依赖的本体版本号。</li>
+</ul>
+<h2>2.3 ima 等知识库软件的能力边界判定</h2>
+<p>AI 知识库软件是<strong>结构化加速器</strong>，而非实践与决策替代品。未经项目实战验证的 AI 生成总结仅为「认知借条」，无法自动晋升为模式资产。</p>
+<table>
+<thead><tr><th>升级环节</th><th>ima 支持度</th><th>工程分工与补充手段</th></tr></thead>
+<tbody>
+<tr><td>多格式解析、批量打标、全文/语义检索</td><td>✅ 高</td><td>直接使用 ima 原生能力</td></tr>
+<tr><td>高频关键词提取、初版实体关系显露</td><td>✅ 高</td><td>AI 辅助抽取候选骨架，人工定稿</td></tr>
+<tr><td>关系网络存储、结构化引用校验、版本管理</td><td>❌ 无</td><td>本地 Git + YAML + <code>validate_kb.py</code></td></tr>
+<tr><td>实践验证、复盘归因、「已验证」资产晋升</td><td>❌ 不能</td><td>必须由项目负责人依据业务复盘与 ≥2 次 / &gt;80% 门槛判定</td></tr>
+</tbody>
+</table>
+<h2>2.4 SCE 三元两轮萃取法与四维正交标签体系</h2>
+<p>将线性文档转化为网状知识资产，须严格执行<strong>场景（Scenario，以「如何…」命名）— 概念（Concept，可写 IPO 或分解步骤的思维动作）— 实体（Entity，具名工具/框架/产品）</strong>两轮萃取流程：<strong>第一轮快速扫描</strong>（每批 5–10 篇，仅记 ID + 一句话定义 + 来源，绝不展开）→ <strong>去重合并</strong>（语义重叠 ≥80% 合并，余项记别名，人工确认骨架）→ <strong>第二轮内容填充</strong>（逐条回查原文补全 IPO/关系/触发条件，严禁无原文依据编造；既写不出 IPO 也无法分解的概念必须合并到父概念）。</p>
+<p>为解决目录树单维度局限，团队统一采用<strong>四维正交标签体系</strong>（每份文档至少打 L1 + L2，L2 业务域最多 2 个，超限说明文档粒度过大需拆分；每季度审计清理使用率 &lt;3 次的冗余标签）：</p>
+<table>
+<thead><tr><th>标签维度</th><th>标准取值前缀</th><th>工程用途</th></tr></thead>
+<tbody>
+<tr><td><strong>演进层级</strong></td><td><code>L1-资料</code> / <code>L2-知识</code> / <code>L3-经验</code> / <code>L4-模式</code></td><td>衡量资产成熟度，驱动三库跃迁</td></tr>
+<tr><td><strong>知识域 / 业务域</strong></td><td><code>D-方法论</code> / <code>D-知识工程</code> / <code>D-本体建模</code> / <code>D-软件工程</code> / <code>D-AI推理</code> / <code>D-空间与孪生</code> 等</td><td>对应知识树主干分支</td></tr>
+<tr><td><strong>认-知-行</strong></td><td><code>C-认</code>（本体认知） / <code>C-知</code>（领域框架） / <code>C-行</code>（技能链执行）</td><td>区分认知深度与实操就绪度</td></tr>
+<tr><td><strong>业务线 / 成熟度</strong></td><td><code>B1-RAG+FDE</code> ~ <code>B6-OPC</code>；<code>种子 / 成型 / 验证 / 可复用</code></td><td>直接映射业务交付线与复用状态</td></tr>
+</tbody>
+</table>
+</div>
+<div class="ch-foot">
+<button class="nav-btn" onclick="goPage(1)">← 上一模块：M01</button>
+<button class="nav-btn primary" onclick="goPage(3)">下一模块：M03 →</button>
+</div>
+</div>
+</section>
+<section class="page" data-ch-num="M03" data-ch-title="OBR 三要素与 ODD v9.0 七模型权威规范（含跨版本编号裁决）" data-page="3" id="page-3">
+<div class="ch-wrap">
+<div class="ch-meta">
+<span class="ch-part">第二篇 · 核心元模型与双轨联合工程</span>
+<span class="ch-aud">适用对象：架构师 / 业务建模师 · 预计 8 分钟</span>
+</div>
+<h1 class="ch-title">M03 · OBR 三要素与 ODD v9.0 七模型权威规范（含跨版本编号裁决）</h1>
+<p class="ch-sub">从哲学概念到可执行 YAML：原子规则设计、七模型无环建模顺序与五套历史编号统一</p>
+<div class="ch-tags"><button class="ch-tag" onclick="openSearchWith('L4-模式')">#L4-模式</button><button class="ch-tag" onclick="openSearchWith('D-本体建模')">#D-本体建模</button><button class="ch-tag" onclick="openSearchWith('ODD-v9')">#ODD-v9</button><button class="ch-tag" onclick="openSearchWith('架构师/建模师')">#架构师/建模师</button></div>
+<div class="qr-card">
+<div class="qr-hd">📋 工程速查卡（Quick Reference）</div>
+<div class="qr-grid">
+<div><span class="qr-lbl">工程定义</span><p>OBR（对象-行为-规则）将规则独立为一等公民；ODD v9.0 在此基础上规范了 M1/M2/M3/M5/M6/M7/MU 七模型及本地 M8 模式扩展。</p></div>
+<div><span class="qr-lbl">标准输入/输出</span><p>输入：已双签的《需求规格说明书》（47 项自检通过）；输出：通过一致性门禁的七模型 YAML 与 manifest.json。</p></div>
+<div><span class="qr-lbl">质量门控</span><p>严格按 M1→M5角色→M3规则→M2行为→M7查询→M5权限→M6流程→MU界面顺序建模；M7 与 M2 QUERY 必须 1:1 绑定且 M6 无环。</p></div>
+<div><span class="qr-lbl">工程红线</span><p>严禁不同项目混用未声明口径的 M 编号；严禁单条规则写复杂多跳复合逻辑；仅被 1 个行为引用的局部校验可留行为内部，≥2 处引用再独立成 M3。</p></div>
+</div>
+</div>
+<div class="chapter-body" data-ch="m03">
+<h2>3.1 OBR 五条核心原则与一等公民规则</h2>
+<p>本体建模的内核是 <strong>OBR（Object-Behavior-Rule）</strong>，其五条工程原则是：① <strong>对象第一性</strong>（先定义存在什么，再定义行为）；② <strong>行为必然改变状态</strong>（每个行为声明 <code>on_object</code>、<code>state_change</code> 与触发联动）；③ <strong>规则是不变式</strong>；④ <strong>对象链即流程</strong>；⑤ <strong>建模核心是对象而非流程</strong>（业务流程千变万化，但核心对象与原子行为可穷举，新业务靠动态组装而非硬编码）。</p>
+<p>面向大模型的规则（M3）必须遵循<strong>「原子规则三要素」</strong>：① <strong>原子化</strong>（一条规则只管一跳、只做最小判断，复合推理链由引擎或大模型串联组装）；② <strong>带场景标签与血缘</strong>（显式声明 <code>scenario_tags</code> 与 <code>used_by</code>，变更前可做影响分析）；③ <strong>自带正反示例</strong>（提供已解出的正例与反例，消除语义歧义）。</p>
+<div class="svg-box"><svg style="width:100%;height:auto;display:block;border-radius:10px;background:#f8fafc;border:1px solid #e2e8f0" viewbox="0 0 820 310" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="arr3" markerheight="6" markerwidth="6" orient="auto-start-reverse" refx="8" refy="5" viewbox="0 0 10 10">
+<path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"></path>
+</marker>
+</defs>
+<text fill="#0f172a" font-size="14" font-weight="700" x="20" y="28">FIG 3.1 · ODD v9.0 七模型标准建模顺序、依赖拓扑与三阶段管线</text>
+<!-- Stage 1 -->
+<rect fill="#eff6ff" height="118" rx="8" stroke="#3b82f6" width="168" x="20" y="48"></rect>
+<text fill="#1d4ed8" font-size="12" font-weight="700" text-anchor="middle" x="104" y="70">阶段一 · 需求探索</text>
+<text fill="#1e3a8a" font-size="10" text-anchor="middle" x="104" y="90">S0–S7 八阶段人工门禁</text>
+<text fill="#1e3a8a" font-size="10" text-anchor="middle" x="104" y="106">+ S8 分析需求基线</text>
+<text fill="#475569" font-size="9.5" text-anchor="middle" x="104" y="124">47 项自检全通过</text>
+<text fill="#475569" font-size="9.5" text-anchor="middle" x="104" y="140">附录 B 零 [待确认]</text>
+<text fill="#2563eb" font-size="9" font-weight="700" text-anchor="middle" x="104" y="156">硬暂停 · 双签冻结</text>
+<line marker-end="url(#arr3)" stroke="#334155" stroke-width="1.6" x1="188" x2="216" y1="107" y2="107"></line>
+<!-- Stage 2: 7 Models + M8 -->
+<rect fill="#ffffff" height="244" rx="8" stroke="#0d9488" stroke-width="1.6" width="388" x="220" y="48"></rect>
+<text fill="#0f766e" font-size="12" font-weight="700" text-anchor="middle" x="414" y="69">阶段二 · ODD v9.0 本体建模（严格无环顺序）</text>
+<!-- Row 1: M1 -> M5 -> M3 -->
+<rect fill="#f0fdfa" height="48" rx="6" stroke="#0d9488" width="104" x="236" y="84"></rect>
+<text fill="#0f766e" font-size="11" font-weight="700" text-anchor="middle" x="288" y="104">1. M1 对象</text>
+<text fill="#334155" font-size="9" text-anchor="middle" x="288" y="120">实体/属性/状态机</text>
+<line marker-end="url(#arr3)" stroke="#334155" stroke-width="1.3" x1="340" x2="360" y1="108" y2="108"></line>
+<rect fill="#f0fdfa" height="48" rx="6" stroke="#0d9488" width="104" x="364" y="84"></rect>
+<text fill="#0f766e" font-size="11" font-weight="700" text-anchor="middle" x="416" y="104">2. M5 主体</text>
+<text fill="#334155" font-size="9" text-anchor="middle" x="416" y="120">角色定义（后补权限）</text>
+<line marker-end="url(#arr3)" stroke="#334155" stroke-width="1.3" x1="468" x2="488" y1="108" y2="108"></line>
+<rect fill="#fef3c7" height="48" rx="6" stroke="#d97706" width="104" x="492" y="84"></rect>
+<text fill="#92400e" font-size="11" font-weight="700" text-anchor="middle" x="544" y="104">3. M3 规则★</text>
+<text fill="#92400e" font-size="9" text-anchor="middle" x="544" y="120">一等公民 · 原子+血缘</text>
+<!-- Row 2: M2 -> M7 -> M6 -->
+<rect fill="#eff6ff" height="48" rx="6" stroke="#3b82f6" width="104" x="236" y="152"></rect>
+<text fill="#1d4ed8" font-size="11" font-weight="700" text-anchor="middle" x="288" y="172">4. M2 行为</text>
+<text fill="#334155" font-size="9" text-anchor="middle" x="288" y="188">CMD/QUERY + 联动</text>
+<line marker-end="url(#arr3)" stroke="#334155" stroke-width="1.3" x1="340" x2="360" y1="176" y2="176"></line>
+<rect fill="#eff6ff" height="48" rx="6" stroke="#3b82f6" width="104" x="364" y="152"></rect>
+<text fill="#1d4ed8" font-size="11" font-weight="700" text-anchor="middle" x="416" y="172">5. M7 报表</text>
+<text fill="#334155" font-size="9" text-anchor="middle" x="416" y="188">与 M2 QUERY 1:1</text>
+<line marker-end="url(#arr3)" stroke="#334155" stroke-width="1.3" x1="468" x2="488" y1="176" y2="176"></line>
+<rect fill="#eff6ff" height="48" rx="6" stroke="#3b82f6" width="104" x="492" y="152"></rect>
+<text fill="#1d4ed8" font-size="11" font-weight="700" text-anchor="middle" x="544" y="172">6. M6 流程</text>
+<text fill="#334155" font-size="9" text-anchor="middle" x="544" y="188">无环编排 · 承接场景</text>
+<!-- Row 3: MU & M8 -->
+<rect fill="#f8fafc" height="54" rx="6" stroke="#64748b" width="164" x="236" y="220"></rect>
+<text fill="#334155" font-size="11" font-weight="700" text-anchor="middle" x="318" y="241">7. MU 界面模型</text>
+<text fill="#64748b" font-size="9" text-anchor="middle" x="318" y="258">只调 UI 层 · 不可偷改上游需求</text>
+<rect fill="#ecfdf5" height="54" rx="6" stroke="#059669" stroke-dasharray="4,2" width="180" x="416" y="220"></rect>
+<text fill="#065f46" font-size="11" font-weight="700" text-anchor="middle" x="506" y="241">M8 模式模型（本地扩展）</text>
+<text fill="#047857" font-size="9" text-anchor="middle" x="506" y="258">决策选型 + anti_patterns + sources</text>
+<!-- Stage 3 -->
+<line marker-end="url(#arr3)" stroke="#334155" stroke-width="1.6" x1="608" x2="634" y1="107" y2="107"></line>
+<rect fill="#f8fafc" height="244" rx="8" stroke="#475569" width="162" x="638" y="48"></rect>
+<text fill="#0f172a" font-size="12" font-weight="700" text-anchor="middle" x="719" y="70">阶段三 · 工程投影</text>
+<text fill="#334155" font-size="10" text-anchor="middle" x="719" y="92">code-app 10步流水线</text>
+<rect fill="#ffffff" height="30" rx="5" stroke="#cbd5e1" width="134" x="652" y="106"></rect>
+<text fill="#1e293b" font-size="9.5" text-anchor="middle" x="719" y="125">M1 → DDL / ORM 表</text>
+<rect fill="#ffffff" height="30" rx="5" stroke="#cbd5e1" width="134" x="652" y="144"></rect>
+<text fill="#1e293b" font-size="9.5" text-anchor="middle" x="719" y="163">M2/M3 → API / 规则</text>
+<rect fill="#ffffff" height="30" rx="5" stroke="#cbd5e1" width="134" x="652" y="182"></rect>
+<text fill="#1e293b" font-size="9.5" text-anchor="middle" x="719" y="201">M5/M6 → RBAC/流程</text>
+<rect fill="#ffffff" height="30" rx="5" stroke="#cbd5e1" width="134" x="652" y="220"></rect>
+<text fill="#1e293b" font-size="9.5" text-anchor="middle" x="719" y="239">MU + 强制 AI 对话框</text>
+<text fill="#0f766e" font-size="9" font-weight="700" text-anchor="middle" x="719" y="274">一致性校验全绿方放行</text>
+<!-- Backtrack arrow -->
+<path d="M 104 166 L 104 268 L 216 268" fill="none" marker-start="url(#arr3)" stroke="#dc2626" stroke-dasharray="4,3" stroke-width="1.3"></path>
+<text fill="#b91c1c" font-size="9.5" font-weight="700" x="112" y="225">方向性铁律：</text>
+<text fill="#b91c1c" font-size="9" x="112" y="240">下游发现需求变更</text>
+<text fill="#b91c1c" font-size="9" x="112" y="254">必须回退阶段一</text>
+</svg></div>
+<h2>3.2 ODD v9.0 七模型职责与本地 M8 扩展</h2>
+<p>在正向应用构建场景下，团队统一以 <strong>ODD v9.0</strong> 为权威执行层规范，并保留 <strong>M8 模式模型</strong>作为知识资产层扩展：</p>
+<table>
+<thead><tr><th>编号</th><th>模型名称</th><th>核心建模内容</th><th>技术实现投影</th></tr></thead>
+<tbody>
+<tr><td><strong>M1</strong></td><td>对象模型</td><td>业务聚合、属性、关联、状态机、参照完整性</td><td>DDL / Entity / ORM 模型</td></tr>
+<tr><td><strong>M2</strong></td><td>行为模型</td><td>COMMAND（写）与 QUERY（读）原子行为、前后置条件、<code>syncTriggers</code></td><td>Application Service / REST API</td></tr>
+<tr><td><strong>M3</strong></td><td>规则模型★</td><td>校验/计算/推导/转换/风控五类一等公民规则（≥2 处复用独立建项）</td><td>确定性规则引擎 / 校验中间件</td></tr>
+<tr><td><strong>M5</strong></td><td>主体模型</td><td>角色定义、RBAC/ABAC 权限、数据范围隔离</td><td>鉴权中间件 / RBAC 种子数据</td></tr>
+<tr><td><strong>M6</strong></td><td>流程模型</td><td>端到端审批与业务编排（吸收早期 M4 场景编排职责）</td><td>流程引擎 / Saga 编排器</td></tr>
+<tr><td><strong>M7</strong></td><td>查询统计与报表</td><td>固定查询、聚合指标与报表口径（与 M2 QUERY 严格 1:1 绑定）</td><td>只读查询服务 / 报表接口</td></tr>
+<tr><td><strong>MU</strong></td><td>用户界面模型</td><td>页面结构、表单字段、交互路由（仅可调整 UI 层，禁改上游语义）</td><td>前端页面 / 菜单配置</td></tr>
+<tr><td><strong>M8</strong></td><td>模式模型（扩展）</td><td>决策上下文、候选选项、选型判据、<strong>反模式（anti_patterns）</strong>、置信度与案例来源</td><td>LLM 上下文注入 / 团队 Skill 包</td></tr>
+</tbody>
+</table>
+<h2>3.3 权威裁决：五套历史编号体系对照表</h2>
+<p>团队历史文档中存在 <code>advisor</code>、<code>ODD v9.0</code>、<code>V6 十一模型</code> 与 <code>分析层 A-前缀</code> 四类常见编号，最易引发冲突的是 <strong>M4 / M6 / M7 / ME</strong>。所有新项目须按以下裁决表执行，并在项目根目录附编号映射声明：</p>
+<table>
+<thead><tr><th>编号</th><th>ODD v9.0（当前权威）</th><th>早期 advisor / V6 口径</th><th>分析层扩展（只读）</th><th>工程处理规范</th></tr></thead>
+<tbody>
+<tr><td><strong>M1 / M2 / M3 / M5</strong></td><td>对象 / 行为 / 规则 / 主体</td><td>完全一致</td><td>只读引用 M1/M3/M7</td><td>直接通用，无需映射</td></tr>
+<tr><td><strong>M4</strong></td><td>已移除（并入 M6 流程）</td><td>场景模型</td><td><strong>A-M4 分析场景</strong></td><td>执行层用 M6；分析问数用 A-M4</td></tr>
+<tr><td><strong>M6</strong></td><td><strong>流程模型（Flow）</strong></td><td>advisor=模式 / V6=异常补偿</td><td>—</td><td><strong>裁决：流程归 M6，决策模式迁至 M8</strong>；并行引用旧文档时须加后缀「M6-流程 / M6-模式」</td></tr>
+<tr><td><strong>M7</strong></td><td><strong>查询统计与报表</strong></td><td>质量约束模型</td><td>被 A-M4 引用</td><td>裁决：查询报表归 M7；质量校验下沉为自检脚本</td></tr>
+<tr><td><strong>ME / MM</strong></td><td>已移除（改用 syncTriggers / 持久化实现决策）</td><td>领域事件 / 表映射</td><td><strong>A-ME 事件实例 / A-MM 表映射</strong></td><td>单体执行层不恢复事件驱动；分析层以 A-前缀只读回补</td></tr>
+</tbody>
+</table>
+<h2>3.4 本体建模规范 v1 → v9 演进与规则/逆向建模精确边界</h2>
+<p>依据开源规范仓库（<code>sharptoolbox/ontology_modeling_framework</code>）的实战演进，<strong>建模规范本身只是「元模型」</strong>，「具体场景 + 元模型规范 + AI 辅助」生成的才是业务本体，且配套的<strong>场景分析/逆向指导书比规范本身更决定落地成败</strong>。</p>
+<table>
+<thead><tr><th>版本</th><th>模型数</th><th>核心演进与适用定位</th></tr></thead>
+<tbody>
+<tr><td><strong>v1 → v2</strong></td><td>8</td><td>确立 EDA 事件模型 ME 为一等公民；引入 DDD 聚合根/子实体/值对象与具名 <code>Subscriber</code></td></tr>
+<tr><td><strong>v4</strong></td><td>8</td><td>面向中大型系统：M6/M7 换义（→流程 / 查询报表）；确立「M1 局部规则 vs M3 跨对象规则」边界</td></tr>
+<tr><td><strong>v5 → v6</strong></td><td>10 → 11</td><td>补齐 MU（界面反向追溯调用链）、MM（表映射）与 MI（外部接口契约），为最全集成交付版</td></tr>
+<tr><td><strong>v9（推荐）</strong></td><td>7</td><td>由 v6 裁剪为<strong>单体同步 AI 生成友好版</strong>：移除 ME/M4/MM/MI，以 M2 <code>syncTriggers</code> 替代事件驱动</td></tr>
+</tbody>
+</table>
+<ul>
+<li><strong>规则归属防膨胀铁律</strong>：简单参照完整性放 <strong>M1 对象模型</strong>；单对象操作步骤内的局部判断放 <strong>M2 行为模型</strong>；<strong>仅可复用规则与跨多对象协同规则进入 M3 规则模型</strong>。同时严格区分 <strong>M4（跨对象端到端业务流 BPM/BPO）</strong> 与 <strong>M6（单对象内部审批流）</strong>。</li>
+<li><strong>四类输入 × 五类输出与三大逆向建模规则</strong>：同一套本体规范可承接 4 类输入（原始需求→业务本体、数据库/设计文档→数据本体、源代码+逆向指导书→源码逆向本体、文档资料库+建模指导书→知识本体），输出 5 类产物（IT 应用、Skills 技能包、数据分析报告、MCP Server/接口、知识问答）。三大逆向规则：<strong>数据库逆向</strong>（表→对象聚合、CRUD→行为、主外键数据链→场景）；<strong>源码逆向</strong>（菜单→功能→接口→方法→DB 调用链）；<strong>知识逆向</strong>（知识点→对象、关系与方法→场景）。</li>
+</ul>
+<h2>3.5 OBR-YAML 最小可用模板（含 M8 模式四段式）</h2>
+<pre><code># M1 对象 + M3 规则（一等公民）+ M8 模式（知识资产）最小示例
+objects:
+  - id: o_3dgs
+    name: 3DGS 模型
+    attributes:
+      - { name: gauss_count, type: integer, unit: 个 }
+      - { name: psnr, type: float, range: [20, 40] }
+    states: [训练中, 已优化, 已压缩, 已发布]
+
+rules:
+  - id: RULE-COORD-01
+    name: 坐标系统一
+    statement: "任何空间数据入库前必须统一到 CGCS2000，高程统一到 1985 国家高程基准"
+    type: 确定性
+    severity: 阻断
+    used_by: [b_ingest, b_reconstruct, b_publish_tiles]
+    examples:
+      positive: "倾斜模型从地方独立坐标系转 CGCS2000 后入库"
+      negative: "直接入库靠前端动态投影，导致与影像套合偏移 3 米"
+
+patterns: # M8 模式模型
+  - id: PATTERN-3D-VS-TILES
+    context: "为特定区域选择三维数据表达形态"
+    options: [3DTiles, 3DGS, 手工模型/BIM, 点云]
+    criteria: ["范围 &gt;10km² → 3DTiles", "范围 &lt;1km² 且照片级高保真 → 3DGS"]
+    anti_patterns: ["用 3DGS 做全市域（无 LOD，浏览器崩溃）"]
+    confidence: 0.85</code></pre>
+</div>
+<div class="ch-foot">
+<button class="nav-btn" onclick="goPage(2)">← 上一模块：M02</button>
+<button class="nav-btn primary" onclick="goPage(4)">下一模块：M04 →</button>
+</div>
+</div>
+</section>
+<section class="page" data-ch-num="M04" data-ch-title="OOD × 本体建模联合架构：「双轨四锚」与 SDD 规约驱动开发" data-page="4" id="page-4">
+<div class="ch-wrap">
+<div class="ch-meta">
+<span class="ch-part">第二篇 · 核心元模型与双轨联合工程</span>
+<span class="ch-aud">适用对象：全栈工程师 / FDE / 技术负责人 · 预计 7 分钟</span>
+</div>
+<h1 class="ch-title">M04 · OOD × 本体建模联合架构：「双轨四锚」与 SDD 规约驱动开发</h1>
+<p class="ch-sub">终结「代码找得回本体、本体管不住代码」：语义闭包与执行闭包的双向锁定机制</p>
+<div class="ch-tags"><button class="ch-tag" onclick="openSearchWith('L4-模式')">#L4-模式</button><button class="ch-tag" onclick="openSearchWith('D-软件工程')">#D-软件工程</button><button class="ch-tag" onclick="openSearchWith('双轨四锚')">#双轨四锚</button><button class="ch-tag" onclick="openSearchWith('全栈/FDE')">#全栈/FDE</button></div>
+<div class="qr-card">
+<div class="qr-hd">📋 工程速查卡（Quick Reference）</div>
+<div class="qr-grid">
+<div><span class="qr-lbl">工程定义</span><p>语义轨（本体/语义表）管「什么必须成立」，工程轨（OOD/3NF/API/测试）管「怎么稳定跑起来」；两轨通过四根锚双向防漂移。</p></div>
+<div><span class="qr-lbl">标准输入/输出</span><p>输入：分流卡与本体 YAML；输出：自动投影产物、带 RULE-ID 的推理输出、双向 CI 门禁报告与可重放判卷记录。</p></div>
+<div><span class="qr-lbl">质量门控</span><p>双门禁 CI：校验器引用闭包 0 硬错误 且 24 单历史工单回放达标（总体 ≥83.3%、关键项零错判）方准交付。</p></div>
+<div><span class="qr-lbl">工程红线</span><p>严禁手工编辑 render.py 生成的下游视图；严禁在原型/编码阶段偷改上游需求与本体；严禁把「请勿编造」当提示词约束替代 RULE-ID。</p></div>
+</div>
+</div>
+<div class="chapter-body" data-ch="m04">
+<h2>4.1 破除路线冲突：语义闭包与执行闭包分层协同</h2>
+<p>在 FDE 工程实践中，「用本体驱动一切」与「老老实实写 OOD 代码」并非二选一。两者分别承担不同层次的工程闭环：<strong>语义轨</strong>负责语义闭包，确保跨表、跨接口、跨报表与跨提示词的业务定义同源；<strong>工程轨</strong>负责执行闭包，落实 3NF 数据库规范、分层 Service、状态机幂等、RBAC 安全、单元测试与容器部署。</p>
+<p>实证复盘表明，仅有单向引用（如代码注释里写 <code>impl_ref</code>）无法防止系统漂移——猪中人平台曾出现立项说明数字漂移 40%、文档声明 Java 而实装为 Python、43 个行为仅 10 个可在代码检索到的断链现象。因此，所有 ≥2 分的联合项目必须实施<strong>「双轨四锚」架构</strong>。</p>
+<div class="svg-box"><svg style="width:100%;height:auto;display:block;border-radius:10px;background:#f8fafc;border:1px solid #e2e8f0" viewbox="0 0 820 290" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="arr4a" markerheight="6" markerwidth="6" orient="auto-start-reverse" refx="8" refy="5" viewbox="0 0 10 10">
+<path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"></path>
+</marker>
+<marker id="arr4b" markerheight="6" markerwidth="6" orient="auto-start-reverse" refx="8" refy="5" viewbox="0 0 10 10">
+<path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"></path>
+</marker>
+</defs>
+<text fill="#0f172a" font-size="14" font-weight="700" x="20" y="28">FIG 4.1 · OOD × 本体建模联合架构：「双轨四锚」双向防漂移机制</text>
+<!-- Top Track: Semantic -->
+<rect fill="#eff6ff" height="72" rx="8" stroke="#3b82f6" stroke-width="1.5" width="780" x="20" y="46"></rect>
+<text fill="#1d4ed8" font-size="12" font-weight="700" x="36" y="67">语义轨 · 语义闭包（唯一真相源：回答「什么必须成立」）</text>
+<rect fill="#ffffff" height="32" rx="5" stroke="#93c5fd" width="228" x="36" y="76"></rect>
+<text fill="#1e3a8a" font-size="10" font-weight="600" text-anchor="middle" x="150" y="96">口径卡 / 语义表 / M1–M8 YAML</text>
+<rect fill="#ffffff" height="32" rx="5" stroke="#93c5fd" width="246" x="284" y="76"></rect>
+<text fill="#1e3a8a" font-size="10" font-weight="600" text-anchor="middle" x="407" y="96">RULE-* 规则（source / 反例 / scope）</text>
+<rect fill="#ffffff" height="32" rx="5" stroke="#93c5fd" width="234" x="550" y="76"></rect>
+<text fill="#1e3a8a" font-size="10" font-weight="600" text-anchor="middle" x="667" y="96">cq.md 验收考题 + gaps 缺口清单</text>
+<!-- 4 Anchors Middle -->
+<rect fill="#fef3c7" height="44" rx="6" stroke="#d97706" width="176" x="36" y="138"></rect>
+<text fill="#92400e" font-size="10.5" font-weight="700" text-anchor="middle" x="124" y="156">① 投影锚（语义→工程）</text>
+<text fill="#b45309" font-size="9" text-anchor="middle" x="124" y="172">render.py 生成 · 禁手工编辑</text>
+<rect fill="#fef3c7" height="44" rx="6" stroke="#d97706" width="176" x="228" y="138"></rect>
+<text fill="#92400e" font-size="10.5" font-weight="700" text-anchor="middle" x="316" y="156">② 编号锚（规则→结论）</text>
+<text fill="#b45309" font-size="9" text-anchor="middle" x="316" y="172">结论必标 RULE-ID · 无号即幻觉</text>
+<rect fill="#dcfce7" height="44" rx="6" stroke="#16a34a" width="176" x="420" y="138"></rect>
+<text fill="#166534" font-size="10.5" font-weight="700" text-anchor="middle" x="508" y="156">③ 验证锚（工程→语义）</text>
+<text fill="#15803d" font-size="9" text-anchor="middle" x="508" y="172">impl_ref 双向闭包 + CI 门禁</text>
+<rect fill="#dcfce7" height="44" rx="6" stroke="#16a34a" width="172" x="612" y="138"></rect>
+<text fill="#166534" font-size="10.5" font-weight="700" text-anchor="middle" x="698" y="156">④ 证据锚（事实↔规则）</text>
+<text fill="#15803d" font-size="9" text-anchor="middle" x="698" y="172">24单回放 83.3% · 关键项0错判</text>
+<!-- Vertical Connectors -->
+<line marker-end="url(#arr4a)" stroke="#2563eb" stroke-width="1.5" x1="124" x2="124" y1="118" y2="136"></line>
+<line marker-end="url(#arr4a)" stroke="#2563eb" stroke-width="1.5" x1="124" x2="124" y1="182" y2="200"></line>
+<line marker-end="url(#arr4a)" stroke="#2563eb" stroke-width="1.5" x1="316" x2="316" y1="118" y2="136"></line>
+<line marker-end="url(#arr4a)" stroke="#2563eb" stroke-width="1.5" x1="316" x2="316" y1="182" y2="200"></line>
+<line marker-end="url(#arr4b)" stroke="#059669" stroke-width="1.5" x1="508" x2="508" y1="202" y2="184"></line>
+<line marker-end="url(#arr4b)" stroke="#059669" stroke-width="1.5" x1="508" x2="508" y1="138" y2="120"></line>
+<line marker-end="url(#arr4b)" stroke="#059669" stroke-width="1.5" x1="698" x2="698" y1="202" y2="184"></line>
+<line marker-end="url(#arr4b)" stroke="#059669" stroke-width="1.5" x1="698" x2="698" y1="138" y2="120"></line>
+<!-- Bottom Track: Engineering -->
+<rect fill="#f0fdfa" height="72" rx="8" stroke="#0d9488" stroke-width="1.5" width="780" x="20" y="204"></rect>
+<text fill="#0f766e" font-size="12" font-weight="700" x="36" y="225">工程轨 · 执行闭包（OOD 与软件工程：回答「怎么稳定跑起来」）</text>
+<rect fill="#ffffff" height="32" rx="5" stroke="#5eead4" width="228" x="36" y="234"></rect>
+<text fill="#115e59" font-size="10" font-weight="600" text-anchor="middle" x="150" y="254">3NF / ER / DDL / ORM 数据层</text>
+<rect fill="#ffffff" height="32" rx="5" stroke="#5eead4" width="246" x="284" y="234"></rect>
+<text fill="#115e59" font-size="10" font-weight="600" text-anchor="middle" x="407" y="254">Service / API / 流程引擎 / RBAC</text>
+<rect fill="#ffffff" height="32" rx="5" stroke="#5eead4" width="234" x="550" y="234"></rect>
+<text fill="#115e59" font-size="10" font-weight="600" text-anchor="middle" x="667" y="254">pytest / 00_交付自检 / Skill / 部署包</text>
+</svg></div>
+<h2>4.2 四根锚的工程定义与落地规范</h2>
+<table>
+<thead><tr><th>锚点</th><th>方向</th><th>解决的核心失效</th><th>标准工程实现</th></tr></thead>
+<tbody>
+<tr><td><strong>① 投影锚</strong></td><td>语义 → 工程</td><td>改一处语义忘改多处产物</td><td>采用 <code>render.py</code> / <code>odd2ksb.py</code> / DDL 生成器自动化投影，生成文件头标注「禁止手工编辑」；语义源变更自动标记过期投影。</td></tr>
+<tr><td><strong>② 编号锚</strong></td><td>规则 → 结论</td><td>大模型自由发挥产生幻觉</td><td>每条 AI 判定与建议必须显式标注命中的 <code>RULE-ID</code>；标不出编号即视为幻觉拦截，禁用「请勿编造」等弱提示词约束。</td></tr>
+<tr><td><strong>③ 验证锚</strong></td><td>工程 → 语义</td><td>模型管不住代码，文档撒谎</td><td><code>validate_ontology_v2.py</code>（A–G 七类闭包校验）+ <code>00_交付自检.py</code>（交叉引用/悬空编号/版本一致/指纹/评测复算/齐套）接入 CI 门禁。</td></tr>
+<tr><td><strong>④ 证据锚</strong></td><td>事实 ↔ 规则</td><td>结构 100 分但业务判错</td><td>动工前双签《验收清单》与 <code>cq.md</code> 考题；上线前跑 <strong>24 单历史工单回放</strong>（实测口径：总体 ≥83.3% 即 20/24、关键项零错判），badcase 回流 <code>gaps</code>。</td></tr>
+</tbody>
+</table>
+<h2>4.3 SDD 规约驱动开发与四阶段方向性铁律</h2>
+<p>AI 辅助编程普及后，软件工程的核心复杂度从「语法实现」前移至「规约与业务语义定义」（<strong>Spec-Driven Development, SDD</strong>）：人负责精确定义需求边界、业务对象与不变式规则，AI 负责任务拆解、代码生成与单测覆盖。</p>
+<p>全流程必须严守<strong>四阶段方向性铁律</strong>：<strong>阶段一（需求确认）→ 阶段二（本体建模）→ 阶段三（UI 交互原型）→ 阶段四（工程实现与交付）</strong>。允许向前推进，也允许发现根本性问题时回退源头，但<strong>绝不允许在下游偷改上游</strong>——若在阶段三原型评审时客户提出「新增审批节点」，必须判定为需求变更并退回阶段一重走确认门禁。</p>
+<h2>4.4 两层本体架构与「20% 本体 + 80% 基础工程」实证比例</h2>
+<p>在真实企业交付中，切忌高估本体平台本身的占比。一方面，本体架构在工程上宜采用<strong>「底层融合模型 + 上层 PMBOK 式方法论层」</strong>双层设计：底层将对象、行为、规则融合建模，<strong>凡能精确代码化的逻辑必须代码化</strong>（如 Palantir 的 Function 本质仍是精确的 Python/TS 代码）；上层沉淀类似 PMBOK 知识体系的场景分析方法论（阶段路径、阶段工具与数据适用规则），交由 AI 动态编排底层组件。</p>
+<p>另一方面，同行在传统 <strong>MES 系统生产缺陷预防与分析</strong>项目中实测：<strong>本体建模实际起到的作用最多占 20%，其余 80% 仍是传统 IT 与基础工程</strong>（历史数据清洗与质量治理、流程梳理优化、存量系统接口暴露、分析经验指导书/技能化、精确算法 AI 编程代码化）。同时，<strong>平台本身不值钱，真正值钱的是场景分析指导书与沉淀下来的业务本体</strong>；FDE 交付之所以火热，本质是客户预算缩减但需求未变，倒逼组织由传统多岗协作转向「1 名 FDE 或需求+全栈 2 人 + AI」的端到端交付。</p>
+<div class="svg-box"><svg style="width:100%;height:auto;display:block;border-radius:10px;background:#f8fafc;border:1px solid #e2e8f0" viewbox="0 0 820 305" xmlns="http://www.w3.org/2000/svg">
+<text fill="#0f172a" font-size="14" font-weight="700" x="20" y="28">FIG 4.2 · 80/15/≤5% 场景筛选漏斗与 MES 实证「20% 本体 + 80% 基础工程」架构</text>
+<!-- Left: 80/15/5% Funnel & Two-Layer Architecture -->
+<rect fill="#ffffff" height="240" rx="8" stroke="#cbd5e1" width="380" x="20" y="46"></rect>
+<text fill="#1e293b" font-size="12" font-weight="700" text-anchor="middle" x="210" y="68">企业业务场景三阶段占比判据（同行实证）</text>
+<rect fill="#f1f5f9" height="44" rx="6" stroke="#94a3b8" width="344" x="38" y="82"></rect>
+<text fill="#334155" font-size="11" font-weight="700" x="52" y="100">~80% · 传统软件代码优化与精确工程</text>
+<text fill="#64748b" font-size="9.5" x="52" y="117">能精确代码化必代码化（含 Palantir Function 的 Python/TS 片段）</text>
+<rect fill="#eff6ff" height="44" rx="6" stroke="#3b82f6" width="288" x="66" y="134"></rect>
+<text fill="#1d4ed8" font-size="11" font-weight="700" x="80" y="152">~15% · 简单 AI 辅助 / 生成式 AI</text>
+<text fill="#1e40af" font-size="9.5" x="80" y="169">常规文本处理、单步问答、代码辅助，无需引入本体复杂度</text>
+<rect fill="#ecfdf5" height="86" rx="6" stroke="#059669" stroke-width="1.6" width="228" x="96" y="186"></rect>
+<text fill="#065f46" font-size="11.5" font-weight="700" text-anchor="middle" x="210" y="205">≤5% · 本体 + AI 动态推理主战场</text>
+<text fill="#047857" font-size="9.5" text-anchor="middle" x="210" y="223">动态规划 · 组合最优化 · 网状负反馈回路</text>
+<text fill="#334155" font-size="9.5" text-anchor="middle" x="210" y="241">上层：PMBOK 式方法论层（AI 动态编排）</text>
+<text fill="#334155" font-size="9.5" text-anchor="middle" x="210" y="257">底层：对象+行为+规则融合模型</text>
+<!-- Right: MES 20% Ontology + 80% Engineering Breakdown -->
+<rect fill="#ffffff" height="240" rx="8" stroke="#cbd5e1" width="382" x="418" y="46"></rect>
+<text fill="#1e293b" font-size="12" font-weight="700" text-anchor="middle" x="609" y="68">MES 缺陷预测项目实测工作量结构（20 / 80）</text>
+<!-- Stacked Horizontal Bar -->
+<rect fill="#059669" height="28" rx="4" width="69" x="436" y="84"></rect>
+<text fill="#ffffff" font-size="10.5" font-weight="700" text-anchor="middle" x="470" y="102">≤20%</text>
+<rect fill="#1d4ed8" height="28" rx="4" width="273" x="509" y="84"></rect>
+<text fill="#ffffff" font-size="10.5" font-weight="700" text-anchor="middle" x="645" y="102">≥80% · 传统 IT 与基础数据/流程工程</text>
+<rect fill="#ecfdf5" height="34" rx="5" stroke="#a7f3d0" width="346" x="436" y="124"></rect>
+<text fill="#065f46" font-size="10" x="448" y="145"><tspan font-weight="700">本体层（≤20%）</tspan>：业务语义显性化 + 场景分析方法论沉淀</text>
+<rect fill="#f8fafc" height="106" rx="5" stroke="#cbd5e1" width="346" x="436" y="166"></rect>
+<text fill="#1e293b" font-size="10.5" font-weight="700" x="448" y="185">基础工程「老三样 + 技能化」（≥80%，缺一不可）：</text>
+<text fill="#334155" font-size="9.5" x="448" y="203">① 历史系统数据清洗与数据质量治理</text>
+<text fill="#334155" font-size="9.5" x="448" y="219">② 业务流程梳理与优化</text>
+<text fill="#334155" font-size="9.5" x="448" y="235">③ 存量 IT 系统接口能力暴露</text>
+<text fill="#334155" font-size="9.5" x="448" y="251">④ 分析经验指导书/技能化 + ⑤ 精确算法 AI 编程代码化</text>
+</svg></div>
+<h2>4.5 九环节双轨联合 SOP（诊断至运维）</h2>
+<table>
+<thead><tr><th>环节</th><th>语义轨动作</th><th>工程轨动作</th><th>强制联合门禁工件</th></tr></thead>
+<tbody>
+<tr><td><strong>1. 诊断与分流</strong></td><td>采集术语冲突、口径混用、AI 历史跑偏点</td><td>执行流程/岗位诊断与五维评分</td><td>《FDE 建模分流卡》</td></tr>
+<tr><td><strong>2. 需求确认</strong></td><td>手写 <code>cq.md</code> 考题初稿与 <code>gaps</code>（禁 AI 代写）</td><td>编写 11 章需求规格说明书</td><td><code>confirm_gates</code> + 甲方双签</td></tr>
+<tr><td><strong>3. 方案与报价</strong></td><td>写入建模形态（对客称语义表/业务语义建模）</td><td>三层定价 + 部署与安全方案</td><td>动工前签字《验收清单》</td></tr>
+<tr><td><strong>4. 语义建模</strong></td><td>按分流卡产出口径卡 / 语义表 / M1–M8</td><td>设计 ER / 3NF DDL 与 API 骨架</td><td>本项目 M 编号映射对照表</td></tr>
+<tr><td><strong>5. 工程实现</strong></td><td>确定性规则入规则引擎，柔性规则注入提示词</td><td>OOD 分层编码、RBAC、状态机、单测</td><td><code>impl_ref</code> 双向闭包校验</td></tr>
+<tr><td><strong>6. 双门禁验证</strong></td><td>A–G 引用闭包 + 冲突台账登记（不抹平冲突）</td><td>pytest 回归 + 幂等部署自检</td><td>引用 0 硬错 + 24 单回放达标</td></tr>
+<tr><td><strong>7. 交付与运维</strong></td><td>月度 <code>schema_hash</code> 漂移巡检 + badcase 回流</td><td>八段式交付包（工具+文档+Skill）+ SLA</td><td>交付第四件（<code>cq.md</code> + 判卷结果）</td></tr>
+</tbody>
+</table>
+</div>
+<div class="ch-foot">
+<button class="nav-btn" onclick="goPage(3)">← 上一模块：M03</button>
+<button class="nav-btn primary" onclick="goPage(5)">下一模块：M05 →</button>
+</div>
+</div>
+</section>
+<section class="page" data-ch-num="M05" data-ch-title="推理分级铁律与只读分析层四模型规范（A-MM / A-M4 / A-ME / A-MR）" data-page="5" id="page-5">
+<div class="ch-wrap">
+<div class="ch-meta">
+<span class="ch-part">第三篇 · 只读分析层与 AI 分级推理工程</span>
+<span class="ch-aud">适用对象：后端工程师 / 算法与 AI 工程师 · 预计 8 分钟</span>
+</div>
+<h1 class="ch-title">M05 · 推理分级铁律与只读分析层四模型规范（A-MM / A-M4 / A-ME / A-MR）</h1>
+<p class="ch-sub">在既有 ODD 执行本体上安全叠加 AI 问数与问题分析能力：零写库、防硬编码、可溯源</p>
+<div class="ch-tags"><button class="ch-tag" onclick="openSearchWith('L4-模式')">#L4-模式</button><button class="ch-tag" onclick="openSearchWith('D-AI推理')">#D-AI推理</button><button class="ch-tag" onclick="openSearchWith('分析层')">#分析层</button><button class="ch-tag" onclick="openSearchWith('后端/算法')">#后端/算法</button></div>
+<div class="qr-card">
+<div class="qr-hd">📋 工程速查卡（Quick Reference）</div>
+<div class="qr-grid">
+<div><span class="qr-lbl">工程定义</span><p>推理分级将确定性计算、语义锚定与开放推理三段分离；分析层以 A-MM/A-M4/A-ME/A-MR 四个只读模型分层回补，严禁污染 L0 执行本体。</p></div>
+<div><span class="qr-lbl">标准输入/输出</span><p>输入：既有七模型 YAML、数据库设计文档、分析需求文档、只读 DB 连接；输出：yaml/analysis/ 四件套与只读分析注册表。</p></div>
+<div><span class="qr-lbl">质量门控</span><p>满足六条边界约束 R1–R6（只读/引用 M1/场景无实例值/结论有证据/人工确认项/双版本 STALE）与 G1–G5 校验。</p></div>
+<div><span class="qr-lbl">工程红线</span><p>能由 SQL 或规则引擎判定的绝不调用 LLM；严禁用 A-MM 反向生成 DDL/ORM；严禁 A-ME 触发 M2 COMMAND 写入业务表。</p></div>
+</div>
+</div>
+<div class="chapter-body" data-ch="m05">
+<h2>5.1 数据分析三层公式与 L1–L4 推理分级铁律</h2>
+<p>将确定性计算交给大模型不是智能化，而是将确定性结果概率化。生产级 AI 分析引擎必须严格执行<strong>「确定性计算 + 语义锚定 + 开放推理」</strong>三段分离与 L1–L4 推理分级：</p>
+<table>
+<thead><tr><th>推理层级</th><th>任务类型</th><th>唯一允许引擎</th><th>LLM 介入约束</th></tr></thead>
+<tbody>
+<tr><td><strong>L1</strong></td><td>确定性指标计算（GMV、水位、库容、缺口量）</td><td>SQL / 计算引擎</td><td>⛔ 严禁调用 LLM</td></tr>
+<tr><td><strong>L2</strong></td><td>趋势异常识别、阈值告警判定</td><td>确定性规则引擎（Drools / 自研）</td><td>⛔ 严禁调用 LLM；正常或单一归因明确时直接止步</td></tr>
+<tr><td><strong>L3</strong></td><td>多因素因果归因、假设比较、语义综合</td><td>LLM（低温度 + 结构化输出）</td><td>仅 HIGH / CRITICAL 异常触发，必带推理轨迹与数据来源</td></tr>
+<tr><td><strong>L4</strong></td><td>决策建议生成、管理报告撰写</td><td>LLM + 统一六段模板</td><td>严格区分事实 / 推断 / 建议，保留人工复核闸口</td></tr>
+</tbody>
+</table>
+<p>工程优化可叠加<strong>「小模型快思考 + 大模型慢思考」</strong>范式：≤7B 轻量模型高吞吐初筛结构化信息，≥32B 大模型仅针对可疑对象做深度语义归因与交叉验证。</p>
+<div class="svg-box"><svg style="width:100%;height:auto;display:block;border-radius:10px;background:#f8fafc;border:1px solid #e2e8f0" viewbox="0 0 820 315" xmlns="http://www.w3.org/2000/svg">
+<text fill="#0f172a" font-size="14" font-weight="700" x="20" y="28">FIG 5.1 · 只读分析层（L0–L4）分层架构与参数三层分离（类型 / 实例 / 证据）</text>
+<!-- Left: L0-L4 Stack -->
+<rect fill="#fef3c7" height="42" rx="6" stroke="#d97706" width="465" x="20" y="46"></rect>
+<text fill="#92400e" font-size="11" font-weight="700" x="34" y="64">L4 交付层 · 报告与人工确认</text>
+<text fill="#b45309" font-size="9.5" x="34" y="80">统一六段模板 / MD &amp; PDF 导出 / 报告回看 / 人工确认项单列（R5）</text>
+<rect fill="#eff6ff" height="44" rx="6" stroke="#3b82f6" width="465" x="20" y="96"></rect>
+<text fill="#1d4ed8" font-size="11" font-weight="700" x="34" y="114">L3 推理层 · 分级推理编排引擎</text>
+<text fill="#1e40af" font-size="9.5" x="34" y="131">候选问题识别 → 查询规划 → 只读 SQL 执行 → 五段推进 → 缺参追问</text>
+<rect fill="#f0fdfa" height="44" rx="6" stroke="#0d9488" width="465" x="20" y="148"></rect>
+<text fill="#0f766e" font-size="11" font-weight="700" x="34" y="166">L2 分析本体 · A-M4 场景 │ A-ME 事件实例 │ A-MR 证据与报告</text>
+<text fill="#115e59" font-size="9.5" x="34" y="183">仅写自有 a_* 表，严禁调用 M2 COMMAND，严禁回写业务主表（R1）</text>
+<rect fill="#eef2ff" height="42" rx="6" stroke="#6366f1" width="465" x="20" y="200"></rect>
+<text fill="#3730a3" font-size="11" font-weight="700" x="34" y="218">L1 映射层 · A-MM 对象-数据表映射（只读 · 版本化）</text>
+<text fill="#4338ca" font-size="9.5" x="34" y="234">属性级 verified / 显式 unmapped / schema_hash 变更自动置 STALE（R6）</text>
+<rect fill="#f1f5f9" height="46" rx="6" stroke="#475569" stroke-width="1.5" width="465" x="20" y="250"></rect>
+<text fill="#0f172a" font-size="11" font-weight="700" x="34" y="269">L0 执行本体 · ODD v9.0 七模型（M1/M2/M3/M5/M6/M7/MU）</text>
+<text fill="#334155" font-size="9.5" x="34" y="286">code-paas 唯一业务事实来源 · 分析层自下而上严格只读引用（R2）</text>
+<!-- Right: 3-Layer Param Separation -->
+<rect fill="#ffffff" height="250" rx="8" stroke="#cbd5e1" width="295" x="505" y="46"></rect>
+<text fill="#1e293b" font-size="12" font-weight="700" text-anchor="middle" x="652" y="68">参数三层严格分离（防硬编码）</text>
+<rect fill="#eff6ff" height="60" rx="6" stroke="#3b82f6" width="263" x="521" y="84"></rect>
+<text fill="#1d4ed8" font-size="11" font-weight="700" x="533" y="103">① 类型层 · A-M4 场景</text>
+<text fill="#334155" font-size="9.5" x="533" y="119">只声明参数名/类型/必填/来源</text>
+<text fill="#dc2626" font-size="9" font-weight="700" x="533" y="135">⛔ 禁写具体物料号、数量、日期（R3）</text>
+<rect fill="#f0fdfa" height="60" rx="6" stroke="#0d9488" width="263" x="521" y="156"></rect>
+<text fill="#0f766e" font-size="11" font-weight="700" x="533" y="175">② 实例层 · A-ME 事件</text>
+<text fill="#334155" font-size="9.5" x="533" y="191">记录用户输入值 + confirmed 状态</text>
+<text fill="#dc2626" font-size="9" font-weight="700" x="533" y="207">⛔ 必填缺失进 unresolved，禁默认补齐</text>
+<rect fill="#ecfdf5" height="56" rx="6" stroke="#059669" width="263" x="521" y="228"></rect>
+<text fill="#065f46" font-size="11" font-weight="700" x="533" y="247">③ 证据层 · A-MR 证据</text>
+<text fill="#334155" font-size="9.5" x="533" y="263">固化 SQL 哈希 + 时点 + Parquet 快照</text>
+<text fill="#059669" font-size="9" font-weight="700" x="533" y="277">✓ 每条结论必挂 ≥1 条证据（R4）</text>
+</svg></div>
+<h2>5.2 为什么分析侧必须「分层回补」而非改造 ODD 七模型</h2>
+<p>ODD v9.0 为保证单体事务清晰，有意移除了事件模型 ME、场景模型 M4 与表映射模型 MM；而「AI 问数与问题分析」恰好需要这三类载体。直接恢复原编号并混入执行层会导致三大冲突：① 外部问题事件误触发业务写行为，打散事务边界；② 物理表映射反向绑架业务聚合边界；③ 写入聚合完整性与分析宽表查询目标函数冲突。</p>
+<p>因此，标准方案是在 <code>yaml/analysis/</code> 目录新增 <strong>A-前缀只读分析层</strong>，通过 <code>manifest.json</code> 显式登记 <code>analysisLayer: READ_ONLY</code>，并强制执行六条硬边界：</p>
+<ul>
+<li><strong>R1 分析层只读</strong>：不得引用任何 M2 COMMAND 行为，数据库连接使用独立只读账号，仅允许写入自有 <code>a_*</code> 分析表。</li>
+<li><strong>R2 M1 唯一语义</strong>：A-MM 所有映射属性必须通过 <code>attributeRef</code> 指向已存在的 M1 属性。</li>
+<li><strong>R3 场景不写实例值</strong>：A-M4 只声明参数名、类型与必填约束，严禁出现具体物料号、类目名、数量或日期。</li>
+<li><strong>R4 无证据不出结论</strong>：A-MR 每条结论 <code>evidenceRefs</code> 非空且对应快照存在。</li>
+<li><strong>R5 人机分工留痕</strong>：放行、承诺交期、替代料可用性等高风险判断必须进入报告「人工确认项」。</li>
+<li><strong>R6 双版本防漂移</strong>：A-MM 按 <code>schemaHash</code> 版本化，A-M4 按需求文档版本化；源变更时自动置 <code>STALE</code> 并输出影响面清单，禁止静默覆盖。</li>
+</ul>
+<h2>5.3 四模型字段级核心规范</h2>
+<table>
+<thead><tr><th>模型</th><th>核心定位</th><th>必含关键字段与工程要点</th></tr></thead>
+<tbody>
+<tr><td><strong>A-MM</strong></td><td>对象-数据表映射</td><td><code>schemaHash</code>、属性级 <code>verified</code>（逐条核对）、显式 <code>unmapped</code>（严禁静默丢弃未映射列）。</td></tr>
+<tr><td><strong>A-M4</strong></td><td>分析场景定义</td><td><code>questionType</code>（问题类型）、<code>boundary</code>（inScope/outOfScope）、<code>paramBindings</code>（类型/必填/来源）、固定五段 <code>stages</code>（queryRefs 全指 M7）、<code>humanCheck</code>。</td></tr>
+<tr><td><strong>A-ME</strong></td><td>具体事件实例</td><td><code>sceneRef</code>、<code>inputText</code>、<code>params</code>（含 <code>resolvedBy</code> 与 <code>confirmed</code>）、必填 <code>unresolved</code> 数组、<code>mode: READ_ONLY</code>。</td></tr>
+<tr><td><strong>A-MR</strong></td><td>证据与交付报告</td><td><code>evidences</code>（sqlHash / executedAt / dataTimepoint / rowCount / Parquet 快照）、<code>conclusions</code>（evidenceRefs / confidence）、六段 <code>reports</code>。</td></tr>
+</tbody>
+</table>
+<pre><code># A-M4 参数声明与 A-ME 缺参阻断片段示例
+# A-M4（类型层：严禁实例值）
+paramBindings:
+  - { name: materialId, type: "ref(M1.MATERIAL.id)", required: true, source: SESSION }
+  - { name: effectiveFrom, type: date, required: true, source: SESSION }
+
+# A-ME（实例层：必填缺失进入 unresolved，硬阻断进入 S1）
+unresolved:
+  - { name: materialId, reason: "用户输入'芯片'匹配到 3 个候选物料，待人工澄清" }</code></pre>
+</div>
+<div class="ch-foot">
+<button class="nav-btn" onclick="goPage(4)">← 上一模块：M04</button>
+<button class="nav-btn primary" onclick="goPage(6)">下一模块：M06 →</button>
+</div>
+</div>
+</section>
+<section class="page" data-ch-num="M06" data-ch-title="本体增强 RAG、五段证据链机制与八条验收断言（A1–A8）" data-page="6" id="page-6">
+<div class="ch-wrap">
+<div class="ch-meta">
+<span class="ch-part">第三篇 · 只读分析层与 AI 分级推理工程</span>
+<span class="ch-aud">适用对象：后端 / QA 测试 / 交付工程师 · 预计 7 分钟</span>
+</div>
+<h1 class="ch-title">M06 · 本体增强 RAG、五段证据链机制与八条验收断言（A1–A8）</h1>
+<p class="ch-sub">从「指标中心问答」跃迁至「问题中心询证推理」：只读安全白名单、缺参门禁与 S1–S4 改造</p>
+<div class="ch-tags"><button class="ch-tag" onclick="openSearchWith('L3-经验')">#L3-经验</button><button class="ch-tag" onclick="openSearchWith('D-RAG与QA')">#D-RAG与QA</button><button class="ch-tag" onclick="openSearchWith('质量验收')">#质量验收</button><button class="ch-tag" onclick="openSearchWith('测试/交付')">#测试/交付</button></div>
+<div class="qr-card">
+<div class="qr-hd">📋 工程速查卡（Quick Reference）</div>
+<div class="qr-grid">
+<div><span class="qr-lbl">工程定义</span><p>向量检索擅长语义相近但不擅长逻辑相关；本体作为前置查询规划器与后置路径校验器，通过五段阶段机与只读证据链实现可复核推理。</p></div>
+<div><span class="qr-lbl">标准输入/输出</span><p>输入：自然语言业务问题与只读数据库；输出：可重放的证据快照、六段式落库报告与 A1–A8 验收断言报告。</p></div>
+<div><span class="qr-lbl">质量门控</span><p>G1–G5 建模门禁全绿 + A1–A8 上线断言全通过（A3 缺参不推理与 A4 证据可重放为演示前一票否决项）。</p></div>
+<div><span class="qr-lbl">工程红线</span><p>严禁将「本体校验通过」等同于「事实正确」；严禁用默认值、示例值或上次会话值静默补齐缺失的必填参数。</p></div>
+</div>
+</div>
+<div class="chapter-body" data-ch="m06">
+<h2>6.1 本体增强 RAG 的原理与诚实边界</h2>
+<p>传统向量 RAG 的核心短板在于<strong>语义相似 ≠ 逻辑相关</strong>：当业务追问「A 对 C 的传导影响」时，向量召回常漏掉必要中间节点 B，迫使大模型靠语言直觉填补空白从而产生幻觉。本体增强 RAG 在检索前后叠加两道工程控制：① <strong>前置查询规划器</strong>（基于本体对象与关系图谱拆解子问题与检索路径，向量检索降级为叶子节点文本召回）；② <strong>后置路径校验器</strong>（核验结论是否走完整条逻辑链路，缺失则阻断输出）。</p>
+<div class="callout warn">
+<strong>两条工程边界红线：</strong>① <strong>本体校验通过 ≠ 事实正确</strong>，它仅证明「相对当前本体与数据时点，结论完整且逻辑一致」，源数据质量问题必须通过核验阶段暴露而非被模型掩盖；② 对外方案禁止将未经溯源的行业宣传数字（如「准确率提升 3.4 倍 / 幻觉率 63%→1.7%」）作为合同承诺，须以项目自有评测集基线为准。
+</div>
+<div class="svg-box"><svg style="width:100%;height:auto;display:block;border-radius:10px;background:#f8fafc;border:1px solid #e2e8f0" viewbox="0 0 820 265" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="arr6" markerheight="6" markerwidth="6" orient="auto-start-reverse" refx="8" refy="5" viewbox="0 0 10 10">
+<path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"></path>
+</marker>
+</defs>
+<text fill="#0f172a" font-size="14" font-weight="700" x="20" y="28">FIG 6.1 · 五段推理阶段机（S1–S5）与只读证据链门控</text>
+<!-- 5 Stages -->
+<rect fill="#eff6ff" height="106" rx="7" stroke="#3b82f6" width="138" x="20" y="54"></rect>
+<text fill="#1d4ed8" font-size="11.5" font-weight="700" text-anchor="middle" x="89" y="76">S1 · 数据采集</text>
+<text fill="#334155" font-size="9.5" text-anchor="middle" x="89" y="96">绑定 M1 对象与参数</text>
+<text fill="#334155" font-size="9.5" text-anchor="middle" x="89" y="112">仅发只读 SELECT</text>
+<text fill="#dc2626" font-size="9" font-weight="700" text-anchor="middle" x="89" y="132">停：缺必参→追问</text>
+<text fill="#64748b" font-size="9" text-anchor="middle" x="89" y="148">产出：原始快照</text>
+<line marker-end="url(#arr6)" stroke="#334155" stroke-width="1.5" x1="158" x2="178" y1="107" y2="107"></line>
+<rect fill="#eef2ff" height="106" rx="7" stroke="#6366f1" width="138" x="182" y="54"></rect>
+<text fill="#3730a3" font-size="11.5" font-weight="700" text-anchor="middle" x="251" y="76">S2 · 事实核验</text>
+<text fill="#334155" font-size="9.5" text-anchor="middle" x="251" y="96">主数据存在性校验</text>
+<text fill="#334155" font-size="9.5" text-anchor="middle" x="251" y="112">时点与口径一致性</text>
+<text fill="#dc2626" font-size="9" font-weight="700" text-anchor="middle" x="251" y="132">停：缺主数据/错时点</text>
+<text fill="#64748b" font-size="9" text-anchor="middle" x="251" y="148">产出：事实核验表</text>
+<line marker-end="url(#arr6)" stroke="#334155" stroke-width="1.5" x1="320" x2="340" y1="107" y2="107"></line>
+<rect fill="#f0fdfa" height="106" rx="7" stroke="#0d9488" width="138" x="344" y="54"></rect>
+<text fill="#0f766e" font-size="11.5" font-weight="700" text-anchor="middle" x="413" y="76">S3 · 影响判定</text>
+<text fill="#334155" font-size="9.5" text-anchor="middle" x="413" y="96">SQL + 规则引擎计算</text>
+<text fill="#334155" font-size="9.5" text-anchor="middle" x="413" y="112">反查受影响对象清单</text>
+<text fill="#0f766e" font-size="9" font-weight="700" text-anchor="middle" x="413" y="132">L1/L2 零 LLM 介入</text>
+<text fill="#64748b" font-size="9" text-anchor="middle" x="413" y="148">产出：缺口与影响集</text>
+<line marker-end="url(#arr6)" stroke="#334155" stroke-width="1.5" x1="482" x2="502" y1="107" y2="107"></line>
+<rect fill="#fef3c7" height="106" rx="7" stroke="#d97706" width="138" x="506" y="54"></rect>
+<text fill="#92400e" font-size="11.5" font-weight="700" text-anchor="middle" x="575" y="76">S4 · 归因拆解</text>
+<text fill="#334155" font-size="9.5" text-anchor="middle" x="575" y="96">公式/类目/渠道/分层</text>
+<text fill="#334155" font-size="9.5" text-anchor="middle" x="575" y="112">仅 HIGH/CRIT 调 LLM</text>
+<text fill="#b45309" font-size="9" font-weight="700" text-anchor="middle" x="575" y="132">输出必带推理轨迹</text>
+<text fill="#64748b" font-size="9" text-anchor="middle" x="575" y="148">产出：根因分类+证据</text>
+<line marker-end="url(#arr6)" stroke="#334155" stroke-width="1.5" x1="644" x2="664" y1="107" y2="107"></line>
+<rect fill="#ecfdf5" height="106" rx="7" stroke="#059669" stroke-width="1.5" width="132" x="668" y="54"></rect>
+<text fill="#065f46" font-size="11.5" font-weight="700" text-anchor="middle" x="734" y="76">S5 · 结论与交付</text>
+<text fill="#334155" font-size="9.5" text-anchor="middle" x="734" y="96">六段标准报告落库</text>
+<text fill="#334155" font-size="9.5" text-anchor="middle" x="734" y="112">每数字回指 EVD-ID</text>
+<text fill="#059669" font-size="9" font-weight="700" text-anchor="middle" x="734" y="132">无证据结论禁止输出</text>
+<text fill="#64748b" font-size="9" text-anchor="middle" x="734" y="148">单列人工确认项</text>
+<!-- Bottom Security Guardrail Bar -->
+<rect fill="#ffffff" height="66" rx="7" stroke="#cbd5e1" width="780" x="20" y="182"></rect>
+<text fill="#0f172a" font-size="11" font-weight="700" x="36" y="204">只读查询五项安全白名单 &amp; 证据链可重放协议</text>
+<text fill="#334155" font-size="10" x="36" y="224">① 表白名单（仅 A-MM 映射表） ② 语句白名单（仅 SELECT） ③ 行/列上限 ④ 超时上限 ⑤ 独立只读 DB 账号 + 审计留痕</text>
+<text fill="#64748b" font-size="9.5" x="36" y="240">证据对象 A-MR 强制记录：sqlHash + executedAt + dataTimepoint + rowCount + resultSnapshot（重放漂移时标明时点，禁伪装当前值）</text>
+</svg></div>
+<h2>6.2 缺参硬门禁、任务幂等与漂移处理</h2>
+<ul>
+<li><strong>缺参追问四禁止</strong>：<code>required=true</code> 的参数未获用户确认值，或对象名匹配多个候选时，系统必须硬停在 S1 前并发起澄清；<strong>严禁用示例值补齐、严禁用最近一次事件值补齐、严禁用经验值补齐、严禁在报告中隐去未解析参数</strong>。</li>
+<li><strong>异步任务与幂等键</strong>：场景洞察作为异步任务执行（<code>PENDING / RUNNING / SUCCEEDED / FAILED / STALE</code>），幂等键为 <code>场景 ID + 需求文档版本 + 提示词与模型版本</code>；单条失败独立隔离，中断重跑绝不覆盖已成功的场景版本。</li>
+<li><strong>紧凑注册表注入</strong>：向大模型注入提示词时，仅提供紧凑语义注册表（场景清单、对象清单、参数 Schema），<strong>禁止注入全量 YAML</strong>，防止挤占上下文窗口并诱发模型编造字段。</li>
+</ul>
+<h2>6.3 八条上线验收断言（A1–A8）</h2>
+<p>分析层推理系统上线或对客演示前，必须逐项通过以下八条自动化/半自动化断言（其中 <strong>A3 与 A4 为一票否决项</strong>，任一失败严禁对客演示）：</p>
+<table>
+<thead><tr><th>断言</th><th>验收标准</th><th>核查方式</th></tr></thead>
+<tbody>
+<tr><td><strong>A1</strong></td><td>参与分析的 M1 属性 100% 在 A-MM 中有映射或显式列入 <code>unmapped</code></td><td>脚本覆盖率统计 + 人工抽查 10 条</td></tr>
+<tr><td><strong>A2</strong></td><td>A-M4 场景定义中零具体物料号、数量、日期等实例值</td><td><code>scan_scene_hardcode.py</code> 正则扫描</td></tr>
+<tr><td><strong>A3★</strong></td><td>必填参数缺失时不产生任何结论，仅产生澄清追问请求</td><td>构造缺参用例核查事件状态与结论表</td></tr>
+<tr><td><strong>A4★</strong></td><td>每条结论至少绑定 1 条证据，证据可重放且记录数据时点</td><td>随机抽 5 条重放并比对快照哈希</td></tr>
+<tr><td><strong>A5</strong></td><td>全链路对业务主表零写入</td><td>独立只读账号 + 数据库审计日志</td></tr>
+<tr><td><strong>A6</strong></td><td>场景洞察中断重跑不覆盖成功场景，失败项单独列示</td><td>模拟中断后重跑比对版本与失败清单</td></tr>
+<tr><td><strong>A7</strong></td><td>最终报告中每个关键数字均可反向定位到唯一证据 ID</td><td>逐段抽查数字并反向查询 <code>A-MR</code></td></tr>
+<tr><td><strong>A8</strong></td><td>测试库字段变更致 <code>schemaHash</code> 变化后，A-MM 自动置 <code>STALE</code> 并展开影响面</td><td>变更字段触发漂移比对测试</td></tr>
+</tbody>
+</table>
+<h2>6.4 存量看板样板化改造路径（S1–S4）</h2>
+<p>以电商本体看板实测评估为例：当前系统能证明「本体约束下模型不说假话」（命中规则 <code>REFUND_RATE_GT_4</code>、缺指标拒答），但因<strong>以指标为中心而非以问题为中心</strong>，面对「制定猫砂双11策略」类开放问题时缺少场景层、询证规划与报告落库。向完整推理样板升级须按四步推进：</p>
+<ol>
+<li><strong>S1 场景层</strong>：新建 <code>onto_scene</code> 与 <code>onto_scene_question</code>（最多 5 条可编辑候选问题），允许按问题类型 + 对象范围生成五阶段定义，不含具体类目名与数值。</li>
+<li><strong>S2 询证规划</strong>：新建 <code>reasoning_run</code> 与 <code>reasoning_step</code>，将 <code>metric_rule</code> 改为规划时按需选用的指标口径库，而非前置硬绑定。</li>
+<li><strong>S3 证据链</strong>：新建 <code>reasoning_evidence</code>（记录 SQL、参数、命中行数与摘要），前端每条结论支持点击「展开证据」溯源到表行。</li>
+<li><strong>S4 报告产物化</strong>：落库至 <code>insight_record</code>，补齐「执行过程」与「证据索引」两段并支持 MD/PDF 导出与历史回看；同步将已知口径差异（如宽表与类目表日期差 1 天）显式列为「待人工确认项」。</li>
+</ol>
+</div>
+<div class="ch-foot">
+<button class="nav-btn" onclick="goPage(5)">← 上一模块：M05</button>
+<button class="nav-btn primary" onclick="goPage(7)">下一模块：M07 →</button>
+</div>
+</div>
+</section>
+<section class="page" data-ch-num="M07" data-ch-title="行业实战样板（一）：数字孪生 / CIM / 实景三维与 GIS 空间决策建模" data-page="7" id="page-7">
+<div class="ch-wrap">
+<div class="ch-meta">
+<span class="ch-part">第四篇 · 行业建模实操蓝图与技能协作体系</span>
+<span class="ch-aud">适用对象：GIS / 数字孪生架构师 · 预计 7 分钟</span>
+</div>
+<h1 class="ch-title">M07 · 行业实战样板（一）：数字孪生 / CIM / 实景三维与 GIS 空间决策建模</h1>
+<p class="ch-sub">13 类对象、9 类行为、7 条空间硬规则与 4 个选型模式（含反模式）的完整工程骨架</p>
+<div class="ch-tags"><button class="ch-tag" onclick="openSearchWith('L3-经验')">#L3-经验</button><button class="ch-tag" onclick="openSearchWith('D-空间与孪生')">#D-空间与孪生</button><button class="ch-tag" onclick="openSearchWith('行业蓝图')">#行业蓝图</button><button class="ch-tag" onclick="openSearchWith('GIS/架构师')">#GIS/架构师</button></div>
+<div class="qr-card">
+<div class="qr-hd">📋 工程速查卡（Quick Reference）</div>
+<div class="qr-grid">
+<div><span class="qr-lbl">工程定义</span><p>面向市县级数字孪生底座与空间决策场景的标准 OBR 建模蓝图，重点解决多源三维数据分工语义、空间精度硬约束与引擎选型模式化。</p></div>
+<div><span class="qr-lbl">标准输入/输出</span><p>输入：多源时空数据（地形/影像/倾斜/点云/3DGS/BIM/IoT）；输出：空间本体五件套 + M8 选型模式库 + 面向甲方的技术方案骨架。</p></div>
+<div><span class="qr-lbl">质量门控</span><p>先按业务线做四象限判定（仅 CIM 推演/选址/归因上本体）；所有空间数据入库前强制通过 CGCS2000 与性能预算规则校验。</p></div>
+<div><span class="qr-lbl">工程红线</span><p>严禁将五类三维数据建模为「互斥替代关系」；严禁对固定流程的倾斜建模、ArcPy 缓冲区脚本或教学实验硬套本体。</p></div>
+</div>
+</div>
+<div class="chapter-body" data-ch="m07">
+<h2>7.1 GIS 与空间业务线四象限判定表</h2>
+<p>空间信息与遥感项目切忌「一刀切上本体」。依据四象限与五问法，各细分业务线的建模决策如下：</p>
+<table>
+<thead><tr><th>业务线 / 项目类型</th><th>四象限落位</th><th>是否启用本体</th><th>工程路由说明</th></tr></thead>
+<tbody>
+<tr><td><strong>数字孪生 / CIM 城市底座</strong></td><td>算法不可预设 + 容忍置信度</td><td>✅ <strong>强适用</strong></td><td>多源异构（文旅/水务/住建）语义对齐、实时映射与动态推演（如 1.5 亿级「1+3+N」智慧城市底座）</td></tr>
+<tr><td><strong>GIS 空间决策 / 低空航路规划</strong></td><td>算法不可预设 + 容忍置信度</td><td>✅ <strong>适用</strong></td><td>多约束选址、空域合规与航路动态推演</td></tr>
+<tr><td><strong>遥感智能解译 + 业务归因</strong></td><td>算法不可预设 + 容忍置信度</td><td>✅ <strong>适用</strong></td><td>解释「为何判为水稻/置信度/修正策略」；纯模型训练推理（如 YOLOv8）流程固定则 ❌ 不适用</td></tr>
+<tr><td><strong>实景三维生产 / ArcPy 固定脚本</strong></td><td>算法可预设（流程固定）</td><td>❌ <strong>不适用</strong></td><td>直接走脚本/工作流；仅在「成果语义化资产管理」环节引入轻量本体</td></tr>
+<tr><td><strong>固定步骤教学实验 / 模板标书</strong></td><td>算法可预设</td><td>❌ <strong>不适用</strong></td><td>实验指导书 / 模板+素材库即可，避免增加维护负担</td></tr>
+</tbody>
+</table>
+<h2>7.2 市县级数字孪生底座 OBR 完整骨架（示范蓝图）</h2>
+<p><strong>边界声明</strong>：覆盖市县级数字孪生底座从数据生产到发布应用全链路，统一管理五类三维数据；不承接上层行业应用（管网巡检/应急指挥）内部业务逻辑与外业采集调度。五问法得分 <strong>5/5</strong>，优先采用「模式二（存量系统 + AI 智能分析）」切入，表映射与接口作为存量接入点。</p>
+<ul>
+<li><strong>M1 对象模型（13 类核心对象）</strong>：时空基底（<code>o_spatial_base</code>）、五类三维数据——地形（<code>o_terrain</code>）、影像（<code>o_ortho</code>）、倾斜模型（<code>o_oblique</code>）、点云（<code>o_pointcloud</code>）、3DGS 模型（<code>o_3dgs</code>）——加 BIM 模型（<code>o_bim</code>）、矢量要素（<code>o_vector</code>）、物联设备（<code>o_iot_device</code>）、场景（<code>o_scene</code>）、任务（<code>o_task</code>）、变化图斑（<code>o_change_patch</code>）、角色（<code>o_actor</code>）。<strong>关键语义：五类三维数据是面向不同尺度的分工关系，而非替代关系</strong>；保留 <code>o_task</code> 才能追溯「谁用什么参数生产了该数据」。</li>
+<li><strong>M2 行为模型（9 类原子行为）</strong>：数据入库（<code>b_ingest</code>）、空三重建（<code>b_reconstruct</code>）、3DGS 训练（<code>b_train_3dgs</code>）、切片发布（<code>b_publish_tiles</code>）、空间分析（<code>b_analyze</code>）、模型融合（<code>b_merge_model</code>）、可视化渲染（<code>b_render</code>）、监测预警（<code>b_monitor</code>）、变化检测（<code>b_detect_change</code>）。</li>
+<li><strong>ME 事件链（5 个领域事件）</strong>：<code>e_data_ingested → e_model_built → e_tiles_published</code>（生产发布链）；<code>e_threshold_exceeded</code>（水库超汛限水位触发闸门联动调度）；<code>e_change_detected</code>（变化图斑触发人工核查）。</li>
+<li><strong>M4 场景编排（6 个核心场景）</strong>：如何搭建三维数据生产线、如何发布地形影像底座、如何用 3DGS 做重点区域高保真重建、如何做城市变化检测、如何保障孪生底座持续运行、如何组装业务应用场景。</li>
+</ul>
+<h2>7.3 M3 七条空间硬规则（一等公民 · 确定性阻断）</h2>
+<table>
+<thead><tr><th>规则 ID</th><th>规则名称</th><th>确定性约束条件（严禁交由 LLM 估算）</th></tr></thead>
+<tbody>
+<tr><td><code>RULE-COORD-01</code></td><td>坐标系统一</td><td>入库前强制统一至 CGCS2000，高程统一至 1985 国家高程基准</td></tr>
+<tr><td><code>RULE-LOD-01</code></td><td>LOD 精度分级</td><td>市级 LOD1–2、区县级 LOD2–3、重点区域/园区 LOD3–4</td></tr>
+<tr><td><code>RULE-TILE-01</code></td><td>切片发布规范</td><td>倾斜模型须转 3DTiles；单瓦片 ≤5MB；纹理压缩采用 KTX2 / WebP</td></tr>
+<tr><td><code>RULE-PERF-01</code></td><td>前端性能预算</td><td>首屏加载 ≤3s，交互帧率 ≥30fps，单场景 Draw Call ≤500</td></tr>
+<tr><td><code>RULE-QUALITY-01</code></td><td>几何精度验收</td><td>平面与高程中误差严格满足 CH/T 9015 对应等级标准</td></tr>
+<tr><td><code>RULE-SEC-01</code></td><td>地理数据安全</td><td>涉密数据强制脱密；敏感区域坐标偏移；权限最小化</td></tr>
+<tr><td><code>RULE-UPDATE-01</code></td><td>数据更新周期</td><td>影像年度、倾斜按需、变化图斑季度、IoT 传感实时</td></tr>
+</tbody>
+</table>
+<h2>7.4 M8 四个可复用选型模式与反模式（动态层资产）</h2>
+<table>
+<thead><tr><th>模式 ID</th><th>决策场景</th><th>核心选型判据</th><th>典型反模式（严禁踩坑）</th></tr></thead>
+<tbody>
+<tr><td><code>PATTERN-3D-VS-TILES</code></td><td>三维数据形态选型</td><td>&gt;10km² → 3DTiles；&lt;1km² 照片级高保真 → 3DGS；需单体化属性 → BIM/手工模型；需几何量测 → 点云</td><td>用 3DGS 做全市域（无 LOD 致浏览器崩溃）；用 3DTiles 做文保细节（纹理严重丢失）</td></tr>
+<tr><td><code>PATTERN-ENGINE-PICK</code></td><td>三维渲染引擎选型</td><td>地球尺度+3DTiles+时序 → Cesium；二维/伪三维极致性能 → MapLibre；国产化合规 → 超图/Mapmost</td><td>国产化信创项目硬上未适配海外底图栈</td></tr>
+<tr><td><code>PATTERN-LOD-BY-SCALE</code></td><td>LOD 精度与预算</td><td>按应用尺度分级控制，精度与算力/成本呈指数关系</td><td>全市域盲目要求 LOD4 导致工期与预算失控</td></tr>
+<tr><td><code>PATTERN-COORD-GOVERN</code></td><td>多源坐标系治理</td><td>长期复用/跨部门共享 → 入库强制转 CGCS2000；一次性展示 → 动态投影</td><td>跨部门长期底座依赖前端动态投影致套合偏移 3 米</td></tr>
+</tbody>
+</table>
+</div>
+<div class="ch-foot">
+<button class="nav-btn" onclick="goPage(6)">← 上一模块：M06</button>
+<button class="nav-btn primary" onclick="goPage(8)">下一模块：M08 →</button>
+</div>
+</div>
+</section>
+<section class="page" data-ch-num="M08" data-ch-title="行业实战样板（二）：电商运营归因与六大真实项目工程复盘台账" data-page="8" id="page-8">
+<div class="ch-wrap">
+<div class="ch-meta">
+<span class="ch-part">第四篇 · 行业建模实操蓝图与技能协作体系</span>
+<span class="ch-aud">适用对象：全员必读 · 预计 7 分钟</span>
+</div>
+<h1 class="ch-title">M08 · 行业实战样板（二）：电商运营归因与六大真实项目工程复盘台账</h1>
+<p class="ch-sub">从 mzatun 小店 10 大标准分析场景到猪中人、中医问诊、FDE 八段式的正反面实证</p>
+<div class="ch-tags"><button class="ch-tag" onclick="openSearchWith('L3-经验')">#L3-经验</button><button class="ch-tag" onclick="openSearchWith('D-业务实证')">#D-业务实证</button><button class="ch-tag" onclick="openSearchWith('案例复盘')">#案例复盘</button><button class="ch-tag" onclick="openSearchWith('全员必读')">#全员必读</button></div>
+<div class="qr-card">
+<div class="qr-hd">📋 工程速查卡（Quick Reference）</div>
+<div class="qr-grid">
+<div><span class="qr-lbl">工程定义</span><p>汇总电商运营标准归因建模模板，并以 6 个已实测交付项目的正反面工程数据，验证双轨四锚在不同档位下的真实得失。</p></div>
+<div><span class="qr-lbl">标准输入/输出</span><p>输入：电商交易/流量/用户宽表与历史项目实证记录；输出：标准五阶段归因流程、建议六要素与可筛选的工程案例台账。</p></div>
+<div><span class="qr-lbl">质量门控</span><p>归因输出须同时包含公式/类目/渠道/用户分层四法；所有行动建议必须齐备六要素，禁止空泛口号。</p></div>
+<div><span class="qr-lbl">工程红线</span><p>严禁将「质量分 100 分但 evidenceNodes=0」或「仅含商务话术无本体工件」视为合格交付。</p></div>
+</div>
+</div>
+<div class="chapter-body" data-ch="m08">
+<h2>8.1 电商运营与销售分析标准建模模板（mzatun 小店实证）</h2>
+<p>电商运营涉及补货、调货、预警、客服与多平台归因，天然落在「算法不可预设 + 容忍置信度」象限。其最小可用本体包含 6 个核心对象（<code>Shop / Product / Order / OrderItem / User / UserBehavior</code>，全表统一携带 <code>shop_id + platform</code> 实现多平台隔离与归一）与<strong>指标口径字典</strong>（如 <code>GMV = SUM(payment_amount) WHERE status NOT IN (5,6)</code>，作为看板与分析引擎唯一数据源）。</p>
+<ul>
+<li><strong>10 个标准分析场景</strong>：交易域（<code>S-TXN-001</code> GMV 波动、<code>002</code> 有效订单数、<code>003</code> 客单价、<code>005</code> 退款率）、用户域（<code>S-USR-002</code> 活跃用户、<code>004</code> 复购率、<code>005</code> 流失率）、商品域（<code>S-PRD-002</code> 类目结构）、流量域（<code>S-TFC-003</code> 浏览下单转化、<code>005</code> 转化漏斗）。</li>
+<li><strong>归因四法与幸存者偏差判定</strong>：① 公式拆解（<code>GMV = 订单数 × 客单价</code>，单因子贡献度 ≥60% 定主导因子）；② 类目贡献度（≥40% 定主驱动类目并下钻）；③ 渠道/平台拆解；④ 用户分层拆解（当客单价上升且普通用户降幅大于 VIP 降幅时，由规则引擎直接触发「幸存者偏差」警告）。</li>
+<li><strong>行动建议强制六要素</strong>：每条输出建议必须同时写明「建议动作 / 对应根因 / 优先级 / 预期影响 / 验证指标 / 观察周期」。</li>
+</ul>
+<h2>8.2 交互台账：六大真实项目工程复盘筛选器</h2>
+<p>按交付形态与暴露问题筛选团队已实测的 6 个完整项目样本，直接对齐正面标杆与反面教训：</p>
+<div class="filter-bar" id="case-filters">
+<button class="f-btn active" onclick="filterCases('all', this)">全部样本 (7)</button>
+<button class="f-btn" onclick="filterCases('bench', this)">✅ 正面标杆 (3)</button>
+<button class="f-btn" onclick="filterCases('drift', this)">⚠️ 漂移与断链 (2)</button>
+<button class="f-btn" onclick="filterCases('gap', this)">🔴 证据/投影/工件缺失 (2)</button>
+</div>
+<div class="case-grid" id="case-grid">
+<div class="case-card" data-cat="bench">
+<div class="case-head"><span class="badge ok">正面标杆 · L2 联合范式</span><strong>FDE 交付 · 培训活动运营编排系统</strong></div>
+<p><strong>实测事实</strong>：五变量打分 9/10 判为 L2（语义表 + 判定技能 + 台账），书面论证 L3 决策引擎本期不做；<code>05_语义模型</code> 为唯一事实源，<code>render.py</code> 生成三视图禁手工编辑，<code>00_交付自检.py</code> 六项全过；24 单历史工单回放「未诊断开课漏判」由 1 例降至 0 例；<code>conflicts</code> 台账如实登记 10 条口径冲突不抹平。</p>
+<p class="case-lesson"><strong>工程结论</strong>：当前最健康的「双轨四锚」雏形，证明了「冲突本身就是交付物」与适度建模的商业可回收性。</p>
+</div>
+<div class="case-card" data-cat="drift">
+<div class="case-head"><span class="badge warn">全链实证 + 漂移教训 · L3</span><strong>猪中人平台（生猪贸易 OBR 全链）</strong></div>
+<p><strong>实测事实</strong>：M1 23 对象 / M2 78 行为 / M3 33 规则 / M5 7 角色 77 权限 / M6 7 流程 / M7 15 报表 / MU 39 屏；经 <code>validate_ontology_v2.py</code> 三轮收敛，硬错误 98→0，pytest 112→179。但复盘暴露立项说明数字漂移 40%、文档声明 Java 实装 Python、43 个行为仅 10 个可在代码检索到、<code>RULE-PERM-01</code> 因对象缺 <code>user_id</code> 成空头承诺。</p>
+<p class="case-lesson"><strong>工程结论</strong>：仅有单向 <code>impl_ref</code> 只能「代码找回本体」，必须补反向 CI 门禁才能「本体管住代码」。</p>
+</div>
+<div class="case-card" data-cat="gap">
+<div class="case-head"><span class="badge danger">结构满分但证据为空 · L3</span><strong>tcm_workbench &amp; ontology_uavparts</strong></div>
+<p><strong>实测事实</strong>：tcm_workbench 含 6 份 YAML（26 聚合/50 行为/20 规则），将「AI 不可开方」固化为渠道枚举结构约束；但 <code>quality-report.json</code> 明示 <code>evidenceNodes: 0</code>（0/187 节点带证据锚点）。同流水线产出的 uavparts 质量分 100、0 error，但无 DDL/API/页面任何下游投影。</p>
+<p class="case-lesson"><strong>工程结论</strong>：模型结构自洽分 ≠ 事实证据分 ≠ 业务验收分；无下游投影的本体只是壁画。</p>
+</div>
+<div class="case-card" data-cat="drift">
+<div class="case-head"><span class="badge warn">跨项目双写断链 · 纯 OOD</span><strong>中医问诊系统 v3（对照样本）</strong></div>
+<p><strong>实测事实</strong>：19 表 44 索引、217 项测试、89 味药材、十八反十九畏 <code>block</code> 级阻断与审计表触发器禁改，工程质量极扎实。但项目内无 <code>ontology/</code> 目录，与早一周产出的 <code>tcm_workbench</code> 本体模型之间无任何文件级引用，提示词模板中未落地 <code>RULE-ID</code> 编号锚。</p>
+<p class="case-lesson"><strong>工程结论</strong>：同一业务域并存本体模型与 OOD 系统却未建立编号映射，必然演化为双写漂移。</p>
+</div>
+<div class="case-card" data-cat="bench">
+<div class="case-head"><span class="badge ok">正面标杆 · 纯 OOD 工程基线</span><strong>crm-system / 猪白条交易 / 电商看板</strong></div>
+<p><strong>实测事实</strong>：猪白条 3NF 16 表规范设计；crm-system FastAPI+SQLAlchemy 分层 + 6 份设计文档 + 36 pytest；电商看板 15 迁移 40 表 + 62 单测 + 五类场景化提示词，实现「缺指标即拒答不调 LLM」的约束基线。</p>
+<p class="case-lesson"><strong>工程结论</strong>：当复用半径未达 L3 门槛时，扎实的 OOD 分层 + 单元测试 + 确定性规则校验就是最优解。</p>
+</div>
+<div class="case-card" data-cat="gap">
+<div class="case-head"><span class="badge danger">话术先于工件 · 商务包</span><strong>本体增强 RAG 知识库服务交付包</strong></div>
+<p><strong>实测事实</strong>：交付包内仅含 3 份商务文档（方案与报价表 ¥48k 起），含 0 个 OWL/JSON-LD 示例、0 道评测题样本、0 个校验脚本，且留有「对外发送前请删除内部章节」未删提示。</p>
+<p class="case-lesson"><strong>工程结论</strong>：高客单产品线必须做到「本体工件、评测样本与校验脚本随包交付」，杜绝纯话术包装。</p>
+</div>
+<div class="case-card" data-cat="bench">
+<div class="case-head"><span class="badge ok">同行实证 · 20/80 工程配比</span><strong>MES 生产缺陷预防与分析（人月聊IT 2026.12）</strong></div>
+<p><strong>实测事实</strong>：在基于传统 MES 系统的「AI+本体驱动智能数据分析与预测」咨询落地项目中，实测本体建模本身贡献最多 <strong>20%</strong>；其余 <strong>80%</strong> 工作量来自历史数据清洗治理、流程梳理、存量接口暴露、分析经验指导书技能化及精确算法代码化。</p>
+<p class="case-lesson"><strong>工程结论</strong>：不能把交付功劳全部归因于本体；补齐「基础流程 + 基础数据 + 基础接口」老三样是 AI 赋能的硬前提。</p>
+</div>
+</div>
+</div>
+<div class="ch-foot">
+<button class="nav-btn" onclick="goPage(7)">← 上一模块：M07</button>
+<button class="nav-btn primary" onclick="goPage(9)">下一模块：M09 →</button>
+</div>
+</div>
+</section>
+<section class="page" data-ch-num="M09" data-ch-title="本体论技能三件套协作、8 周落地路线图与十大反模式红线" data-page="9" id="page-9">
+<div class="ch-wrap">
+<div class="ch-meta">
+<span class="ch-part">第四篇 · 行业建模实操蓝图与技能协作体系</span>
+<span class="ch-aud">适用对象：项目经理 / FDE / 交付负责人 · 预计 6 分钟</span>
+</div>
+<h1 class="ch-title">M09 · 本体论技能三件套协作、8 周落地路线图与十大反模式红线</h1>
+<p class="ch-sub">advisor × odd × kb 串联路径、安全审计整改、8 周实施计划与上线前 10 项工程自检</p>
+<div class="ch-tags"><button class="ch-tag" onclick="openSearchWith('L4-模式')">#L4-模式</button><button class="ch-tag" onclick="openSearchWith('D-工具与SOP')">#D-工具与SOP</button><button class="ch-tag" onclick="openSearchWith('技能协作')">#技能协作</button><button class="ch-tag" onclick="openSearchWith('项目经理/FDE')">#项目经理/FDE</button></div>
+<div class="qr-card">
+<div class="qr-hd">📋 工程速查卡（Quick Reference）</div>
+<div class="qr-grid">
+<div><span class="qr-lbl">工程定义</span><p>通过 advisor（判断与建模）→ odd（开发可运行系统）→ kb（可视化交付）三件套形成端到端工程流水线，防止技能串台与版本漂移。</p></div>
+<div><span class="qr-lbl">标准输入/输出</span><p>输入：业务需求与技能清单；输出：串联执行路径、8 周里程碑交付物与 10 项上线自检结论。</p></div>
+<div><span class="qr-lbl">质量门控</span><p>公网部署前必须完成 techbase 安全整改（替换默认 SECRET_KEY 与 admin 密码）；10 项上线自检全绿方准交付。</p></div>
+<div><span class="qr-lbl">工程红线</span><p>严禁直接修改 odd 上游源码（所有扩展限定在 code-app/ 内）；严禁在项目未跑通最小闭环前一次性重构全量存量资料。</p></div>
+</div>
+</div>
+<div class="chapter-body" data-ch="m09">
+<h2>9.1 本体论技能三件套协作矩阵</h2>
+<p>团队已安装并验证的核心本体工具链由三个职责正交的技能组成，一句口诀即可防止串台：<strong><code>advisor</code> 决定做不做、怎么做；<code>odd</code> 负责做出来能跑；<code>kb</code> 负责讲清楚给别人看</strong>。</p>
+<table>
+<thead><tr><th>技能名称</th><th>工程层级</th><th>核心输入 → 输出</th><th>典型串联路径</th></tr></thead>
+<tbody>
+<tr><td><code>ontology-modeling-advisor</code></td><td>咨询与建模层</td><td>业务痛点 → 五问判据 + 分流卡 + OBR/M8 YAML + 三库改造方案</td><td><strong>路径 A（咨询→开发）</strong>：五问法判定后圈定 M1/M3 边界 → 转 <code>odd</code></td></tr>
+<tr><td><code>ontology-driven-dev</code></td><td>开发与交付层</td><td>业务需求 → 八阶段门禁需求书 + 七模型 YAML + <code>code-app</code>（含 AI 对话框）</td><td><strong>路径 C（开发→验收）</strong>：产出七模型 → 抽取 M1/M2 转 <code>kb</code> 渲染给甲方看</td></tr>
+<tr><td><code>kb-knowledge-system-builder</code></td><td>可视化与教学层</td><td>资料/本体 YAML → 5 份 KSB-YAML + 四视图交互 HTML（图谱/导图/矩阵/路线）</td><td><strong>路径 B（咨询→教学）</strong>：advisor 本体 → <code>kb</code> 生成四视图知识地图</td></tr>
+</tbody>
+</table>
+<p><strong>生态维护与安全基线</strong>：① 严禁修改 <code>ontology-driven-dev/techbase/</code> 上游源码，所有业务与分析层扩展均在 <code>code-app/</code> 目录完成；② 公网部署前必须修改 <code>code-app/backend/app.py</code> 默认 <code>SECRET_KEY="secret"</code> 及默认账号 <code>admin/admin123</code>；③ 其余工具技能统一登记至 <code>skills-ontology.yaml</code>（声明 <code>handles / provides / obeys / depends_on</code>），逐步演进为可自动编排的对象技能库。</p>
+<h2>9.2 8 周（或 10 人周）标准落地路线图</h2>
+<table>
+<thead><tr><th>阶段</th><th>核心工程动作</th><th>可核验交付物</th><th>里程碑验收口径</th></tr></thead>
+<tbody>
+<tr><td><strong>W1–W2 · 分流与改造</strong></td><td>扫描业务线签《分流卡》；原知识库新建 <code>00/91/92</code> 元层与 <code>_meta.yaml</code></td><td>分流清单 + 元层目录结构</td><td>明确上/不上名单；<code>_meta</code> 无悬空引用</td></tr>
+<tr><td><strong>W3–W5 · 小闭环萃取</strong></td><td>从最小高密域（如 31 篇本体论目录）跑通两轮 SCE 萃取与四视图生成</td><td>5 份 KSB-YAML + 四视图 HTML</td><td><code>validate_kb.py</code> 全绿；同步副本至 ima</td></tr>
+<tr><td><strong>W6–W7 · 项目建模与模式</strong></td><td>选 1 个标杆项目产出 M1–M7（按需加 A-MM/A-M4）与 M8 选型模式</td><td>本体 YAML + 校验脚本 + 反模式库</td><td>引用 0 硬错；可生成 DDL/API 或分析报告</td></tr>
+<tr><td><strong>W8 · 固化与上线</strong></td><td>封装交付三件套（工具+文档+Skill）；落地四维标签与 24 单判卷</td><td>方案文档 + Skill 包 + 判卷报告</td><td>双门禁 CI 全绿，可直接用于客户沟通</td></tr>
+</tbody>
+</table>
+<h2>9.3 十大反模式红线清单</h2>
+<table>
+<thead><tr><th>#</th><th>反模式表现</th><th>必然导致的工程后果</th><th>标准纠偏动作</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>把本体当成静态数据模型</td><td>仅得表结构，无动态语义与溯因能力</td><td>补齐行为状态机与独立规则模型</td></tr>
+<tr><td>2</td><td>脱离场景与复用半径硬上本体</td><td>工时翻三倍，沦为无人使用的「壁画」</td><td>严格走三闸门，复用半径 &lt;2 止步 L1</td></tr>
+<tr><td>3</td><td>把大模型当确定性计算组件</td><td>同一指标两次询问结果不一致</td><td>SQL + 规则引擎兜底确定性，LLM 仅做 L3/L4</td></tr>
+<tr><td>4</td><td>场景写死具体物料/类目/日期值</td><td>场景不可复用，数量随事件爆炸</td><td>参数三层分离，CI 跑实例值正则扫描</td></tr>
+<tr><td>5</td><td>无证据直接输出结论</td><td>报告无法对账复核，交付即争议</td><td>强制绑定 <code>EVD-ID</code>，无证据阻断导出</td></tr>
+<tr><td>6</td><td>让分析事件 A-ME 触发写行为</td><td>事务边界被打散，误写生产业务表</td><td>分析层只读账号 + 语句白名单硬隔离</td></tr>
+<tr><td>7</td><td>用 A-MM 反向生成 DDL/ORM</td><td>物理表结构反向绑架业务聚合边界</td><td>A-MM 仅作只读映射与漂移检测</td></tr>
+<tr><td>8</td><td>一次性重构全量存量资料</td><td>精力耗尽半途而废</td><td>从 30 篇级单一核心目录跑通闭环再复制</td></tr>
+<tr><td>9</td><td>模型改完不触发下游投影校验</td><td>本体与代码漂移 40%，文档撒谎</td><td><code>render.py</code> 自动化投影 + 月度漂移巡检</td></tr>
+<tr><td>10</td><td>把本体校验通过当成事实正确</td><td>源数据脏乱被模型合法化放大</td><td>保留 S2 事实核验阶段与报告人工确认项</td></tr>
+</tbody>
+</table>
+<h2>9.4 交互工具：本体建模迭代与上线 10 项工程自检清单</h2>
+<p>每次本体迭代完成或项目准备交付前，交付负责人须逐项核验以下 10 项硬门禁：</p>
+<div class="tool-box" id="check-tool">
+<div class="tool-title">✅ 本体工程上线前 10 项自检门禁（实时判级）</div>
+<div class="check-grid">
+<label class="chk-item"><input class="qa-cb" onchange="evalChecklist()" type="checkbox"/> <span>1. <strong>边界明确</strong>：能用一句话说清「本本体不解决什么问题」</span></label>
+<label class="chk-item"><input class="qa-cb" onchange="evalChecklist()" type="checkbox"/> <span>2. <strong>M1 可数</strong>：核心业务对象已穷举，且每个对象均有明确状态机</span></label>
+<label class="chk-item"><input class="qa-cb" onchange="evalChecklist()" type="checkbox"/> <span>3. <strong>M2 无悬空</strong>：所有行为均绑定 <code>on_object</code>，无悬空对象引用</span></label>
+<label class="chk-item"><input class="qa-cb" onchange="evalChecklist()" type="checkbox"/> <span>4. <strong>M3 一等公民</strong>：核心规则独立建项，均含 <code>used_by</code> 血缘与正反例</span></label>
+<label class="chk-item"><input class="qa-cb" onchange="evalChecklist()" type="checkbox"/> <span>5. <strong>推理分离</strong>：确定性计算/阈值判定已交 SQL 与规则引擎，零 LLM 越界</span></label>
+<label class="chk-item"><input class="qa-cb" onchange="evalChecklist()" type="checkbox"/> <span>6. <strong>场景无硬编码</strong>：分析场景（A-M4）已通过实例值扫描，缺参必阻断追问</span></label>
+<label class="chk-item"><input class="qa-cb" onchange="evalChecklist()" type="checkbox"/> <span>7. <strong>证据可重放</strong>：报告数字均可回指证据 ID，且人工确认项已单列</span></label>
+<label class="chk-item"><input class="qa-cb" onchange="evalChecklist()" type="checkbox"/> <span>8. <strong>校验全绿</strong>：一致性校验器 0 硬错误，冲突台账如实登记不抹平</span></label>
+<label class="chk-item"><input class="qa-cb" onchange="evalChecklist()" type="checkbox"/> <span>9. <strong>真实投影</strong>：本体已生成至少一项可执行产物（DDL/API/三视图/Skill）</span></label>
+<label class="chk-item"><input class="qa-cb" onchange="evalChecklist()" type="checkbox"/> <span>10. <strong>版本与安全</strong>：YAML 已入 Git 版本化；公网部署已整改默认密钥与密码</span></label>
+</div>
+<div class="tool-result" id="qa-result">
+<strong>当前通过率：0 / 10（⛔ 阻断发布）</strong><br/>
+<span>请逐项完成自检并留存校验报告；全部 10 项通过后方可签发交付验收单。</span>
+</div>
+</div>
+</div>
+<div class="ch-foot">
+<button class="nav-btn" onclick="goPage(8)">← 上一模块：M08</button>
+<button class="nav-btn primary" onclick="goPage(0)">完成学习 · 返回首页</button>
+</div>
+</div>
+</section>
+</main>
+<!-- Backdrop -->
+<div class="backdrop" id="backdrop" onclick="closeAllDrawers()"></div>
+<!-- Left TOC Drawer -->
+<aside class="drawer left" id="toc-drawer">
+<div class="dr-hd"><span>📚 教程目录（9 模块）</span><button class="tb-btn" onclick="closeDrawer('toc-drawer')">✕</button></div>
+<div class="dr-body"><div class="toc-item active" data-p="0" onclick="goPage(0);closeAllDrawers()"><span>🏠</span><span>手册首页 · 标签导航与检索</span></div>
+<div class="toc-part">第一篇 · 认知基线与建模分流</div>
+<div class="toc-item" data-p="1" onclick="goPage(1);closeAllDrawers()"><span class="toc-code">M01</span><span>本体论的工程定义、适用边界与「三闸门」建模分流模型</span></div>
+<div class="toc-item" data-p="2" onclick="goPage(2);closeAllDrawers()"><span class="toc-code">M02</span><span>知识资产三库跃迁：知识库 → 经验库 → 模式库与四维标签规范</span></div>
+<div class="toc-part">第二篇 · 核心元模型与双轨联合工程</div>
+<div class="toc-item" data-p="3" onclick="goPage(3);closeAllDrawers()"><span class="toc-code">M03</span><span>OBR 三要素与 ODD v9.0 七模型权威规范（含跨版本编号裁决）</span></div>
+<div class="toc-item" data-p="4" onclick="goPage(4);closeAllDrawers()"><span class="toc-code">M04</span><span>OOD × 本体建模联合架构：「双轨四锚」与 SDD 规约驱动开发</span></div>
+<div class="toc-part">第三篇 · 只读分析层与 AI 分级推理工程</div>
+<div class="toc-item" data-p="5" onclick="goPage(5);closeAllDrawers()"><span class="toc-code">M05</span><span>推理分级铁律与只读分析层四模型规范（A-MM / A-M4 / A-ME / A-MR）</span></div>
+<div class="toc-item" data-p="6" onclick="goPage(6);closeAllDrawers()"><span class="toc-code">M06</span><span>本体增强 RAG、五段证据链机制与八条验收断言（A1–A8）</span></div>
+<div class="toc-part">第四篇 · 行业建模实操蓝图与技能协作体系</div>
+<div class="toc-item" data-p="7" onclick="goPage(7);closeAllDrawers()"><span class="toc-code">M07</span><span>行业实战样板（一）：数字孪生 / CIM / 实景三维与 GIS 空间决策建模</span></div>
+<div class="toc-item" data-p="8" onclick="goPage(8);closeAllDrawers()"><span class="toc-code">M08</span><span>行业实战样板（二）：电商运营归因与六大真实项目工程复盘台账</span></div>
+<div class="toc-item" data-p="9" onclick="goPage(9);closeAllDrawers()"><span class="toc-code">M09</span><span>本体论技能三件套协作、8 周落地路线图与十大反模式红线</span></div></div>
+</aside>
+<!-- Right Notes Drawer -->
+<aside class="drawer right" id="notes-drawer">
+<div class="dr-hd"><span>📝 工程学习笔记</span><button class="tb-btn" onclick="closeDrawer('notes-drawer')">✕</button></div>
+<div class="note-add">
+<textarea id="quick-note-inp" placeholder="记录当前模块的项目落地要点或待核查事项..."></textarea>
+<button class="cta-btn primary" onclick="addQuickNote()" style="padding:7px 12px;font-size:12.5px">+ 保存到当前章节</button>
+</div>
+<div class="dr-body" id="notes-list"></div>
+<div class="dr-ft">
+<button onclick="copyNotesMd()">📋 复制 Markdown</button>
+<button onclick="downloadNotesMd()">📥 导出 .md</button>
+</div>
+</aside>
+<!-- Search Modal -->
+<div class="modal-wrap" id="search-modal" onclick="if(event.target===this) closeSearch()">
+<div class="modal-box">
+<div class="sm-top">
+<input id="sm-input" oninput="doSearch(this.value)" placeholder="输入关键词或标签（Ctrl+K / / 快速呼出）..." type="text"/>
+<button class="tb-btn" onclick="closeSearch()">关闭</button>
+</div>
+<div class="sm-chips"><button class="q-chip" onclick="runQuickSearch('三闸门')">三闸门分流</button><button class="q-chip" onclick="runQuickSearch('五问法')">五问法与四象限</button><button class="q-chip" onclick="runQuickSearch('三库')">三库跃迁与元层</button><button class="q-chip" onclick="runQuickSearch('M6')">ODD v9.0 编号裁决</button><button class="q-chip" onclick="runQuickSearch('双轨四锚')">双轨四锚</button><button class="q-chip" onclick="runQuickSearch('A-M4')">分析层 A-MM/A-M4</button><button class="q-chip" onclick="runQuickSearch('推理分级')">推理分级铁律</button><button class="q-chip" onclick="runQuickSearch('A1')">八条验收断言 A1-A8</button></div>
+<div class="sm-cnt" id="sm-count">输入工程术语、标签或点击上方高频词</div>
+<div class="sm-res" id="sm-results">
+<div class="sr-empty">支持同义词扩展与标签检索（如：三闸门 / A-M4 / 双轨四锚 / 3DGS / L4-模式）</div>
+</div>
+</div>
+</div>
+<div id="toast"></div>
+<script>
+
+(function() {
+  const STORAGE_KEY = 'ontology_modeling_handbook_v1_state';
+  const TOTAL_PAGES = 10; // 0 (Home) + 1..9 (Modules)
+
+  const SYNONYMS = {
+    '三闸门': ['GATE 1', 'GATE 2', 'GATE 3', '分流', '复用半径', 'L0', 'L1', 'L2', 'L3'],
+    '五问法': ['四象限', '适用边界', '举一反三', 'Q4', '不适用'],
+    '三库': ['知识库', '经验库', '模式库', '语义层', '动能层', '动态层', '元层', 'ima', 'SCE'],
+    'M6': ['ODD', 'v9.0', '编号', '冲突', 'M8', 'OBR', '一等公民'],
+    '双轨四锚': ['OOD', '投影锚', '编号锚', '验证锚', '证据锚', '漂移', 'SDD', 'render.py', '24单'],
+    'A-M4': ['A-MM', 'A-ME', 'A-MR', '分析层', '只读', 'schemaHash', 'STALE', 'unresolved'],
+    '推理分级': ['SQL', '规则引擎', 'LLM', '小模型', '大语言模型', 'L1', 'L2', 'L3', 'L4'],
+    'A1': ['A3', 'A4', 'A8', '验收', '断言', '证据链', '五段', '缺参'],
+    '数字孪生': ['CIM', '实景三维', 'GIS', 'CGCS2000', 'LOD', '点云', '水库'],
+    '3DGS': ['3DTiles', 'Cesium', 'MapLibre', '反模式', '选型'],
+    '三件套': ['advisor', 'odd', 'kb', 'Skill', '8周', '安全'],
+    '反模式': ['壁画', '硬编码', '漂移', '自检', '猪中人', 'tcm', '中医'],
+    '80%': ['15%', '5%', '占比', '动态规划', '组合最优化', 'PMBOK'],
+    'MES': ['20%', '老三样', '数据清洗', '接口暴露', '平台不值钱'],
+    '逆向': ['v1', 'v4', 'v6', 'v9', '数据库逆向', '源码逆向', '元模型'],
+    '黑话': ['公理', '观点', '事实', '负反馈', '可审计']
+  };
+
+  let state = { page: 0, theme: 'white', fontSize: 15, notes: [], chapterHtml: {} };
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+    if (saved && typeof saved === 'object') state = Object.assign(state, saved);
+  } catch (e) {}
+
+  function persist() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    if (!t) return;
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(showToast._tid);
+    showToast._tid = setTimeout(() => t.classList.remove('show'), 2200);
+  }
+
+  window.setTheme = function(th) {
+    state.theme = th;
+    document.body.setAttribute('data-theme', th);
+    document.querySelectorAll('.th-btn').forEach(b => b.classList.toggle('active', b.dataset.th === th));
+    persist();
+  };
+
+  window.adjFont = function(delta) {
+    state.fontSize = Math.max(13, Math.min(20, (state.fontSize || 15) + delta));
+    document.documentElement.style.setProperty('--body-size', state.fontSize + 'px');
+    persist();
+    showToast('字号已调整为 ' + state.fontSize + 'px');
+  };
+
+  window.goPage = function(p) {
+    const idx = Math.max(0, Math.min(TOTAL_PAGES - 1, Number(p) || 0));
+    state.page = idx;
+    document.querySelectorAll('.page').forEach(el => {
+      el.classList.toggle('active', Number(el.dataset.page) === idx);
+    });
+    document.querySelectorAll('.toc-item').forEach(el => {
+      el.classList.toggle('active', Number(el.dataset.p) === idx);
+    });
+    const pct = Math.round((idx / (TOTAL_PAGES - 1)) * 100);
+    const bar = document.getElementById('prog-fill');
+    if (bar) bar.style.width = pct + '%';
+    const ind = document.getElementById('page-ind');
+    if (ind) ind.textContent = idx === 0 ? '首页' : ('M0' + idx + ' / M09');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    persist();
+  };
+
+  window.stepPage = function(d) { goPage(state.page + d); };
+
+  window.openDrawer = function(id) {
+    closeAllDrawers();
+    const el = document.getElementById(id);
+    const bd = document.getElementById('backdrop');
+    if (el) el.classList.add('open');
+    if (bd) bd.classList.add('open');
+  };
+  window.closeDrawer = function(id) {
+    const el = document.getElementById(id);
+    if (el) el.classList.remove('open');
+    const bd = document.getElementById('backdrop');
+    if (bd) bd.classList.remove('open');
+  };
+  window.closeAllDrawers = function() {
+    document.querySelectorAll('.drawer').forEach(d => d.classList.remove('open'));
+    const bd = document.getElementById('backdrop');
+    if (bd) bd.classList.remove('open');
+  };
+
+  // Home Tag Filtering
+  window.filterHomeByTag = function(tag, btn) {
+    document.querySelectorAll('.tag-fbtn').forEach(b => b.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+    const cards = document.querySelectorAll('.mod-card');
+    cards.forEach(c => {
+      if (tag === '全部模块') {
+        c.style.display = '';
+      } else {
+        const tags = (c.dataset.tags || '').split(/\s+/);
+        c.style.display = tags.includes(tag) ? '' : 'none';
+      }
+    });
+    document.querySelectorAll('.part-block').forEach(pb => {
+      const visible = pb.querySelectorAll('.mod-card:not([style*="display: none"])').length;
+      pb.style.display = visible > 0 ? '' : 'none';
+    });
+  };
+
+  // Interactive Tool 1: Three-Gate + 5-Question Router
+  window.evalRouter = function() {
+    const get = g => {
+      const el = document.querySelector('.rt-cb[data-gate="' + g + '"]');
+      return !!(el && el.checked);
+    };
+    const g1 = (get('g1_sync') ? 2 : 0) + (get('g1_reuse') ? 1 : 0) + (get('g1_drift') ? 1 : 0);
+    const qCnt = ['q1', 'q2', 'q3', 'q4', 'q5'].filter(get).length;
+    const q4 = get('q4');
+    const radius = get('r_radius');
+    const box = document.getElementById('router-result');
+    if (!box) return;
+
+    let title = '', desc = '', cls = 'tool-result';
+    if (q4 || (g1 >= 2 && qCnt >= 3 && radius)) {
+      title = '🟢 判定结果：L3 完整本体建模（系统/平台级）';
+      desc = '触发条件：' + (q4 ? '命中 Q4 举一反三强信号' : '投影≥2分 + 五问达标 + 商业复用半径充足') + '。推荐技能链：advisor → odd 七模型 → kb 四视图（按需叠加 A-MM/A-M4 只读分析层）；动工前须四根锚齐全并双签《验收清单》。';
+      cls += ' res-ok';
+    } else if (g1 >= 2 && (qCnt >= 2 || get('g1_drift'))) {
+      title = '🔵 判定结果：L1 / L2 轻量语义表（FDE 主力档）';
+      desc = '多源口径存在冲突或 AI 曾跑偏，但复用半径尚未达到完整本体商业回收线。建议交付：语义表 YAML（唯一事实源）+ 冲突台账 + 判定技能 + 三视图 + 00_交付自检脚本（参考报价 20–80k）。';
+      cls += ' res-info';
+    } else if (g1 === 1 || qCnt >= 2) {
+      title = '🟡 判定结果：L0 口径卡（轻量探索档）';
+      desc = '投入 10–15 分钟产出六段口径卡（术语/口径/状态机/原子规则/边界/考题），先用满 1 个月验证复用频率，再决定是否升级为语义表或本体。';
+      cls += ' res-warn';
+    } else {
+      title = '⚪ 判定结果：不上本体 / 纯 OOD 与脚本实现';
+      desc = '直接采用标准软件工程（需求规格 + 3NF DDL + Service/API + pytest），避免过度建模增加维护成本。';
+    }
+    box.className = cls;
+    box.innerHTML = '<strong>' + title + '</strong>（G1=' + g1 + '分 · 五问=' + qCnt + '/5）<br><span>' + desc + '</span>';
+  };
+
+  // Interactive Tool 2: M08 Case Filter
+  window.filterCases = function(cat, btn) {
+    document.querySelectorAll('#case-filters .f-btn').forEach(b => b.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+    document.querySelectorAll('#case-grid .case-card').forEach(card => {
+      card.style.display = (cat === 'all' || card.dataset.cat === cat) ? '' : 'none';
+    });
+  };
+
+  // Interactive Tool 3: M09 10-Item Pre-Release Checklist
+  window.evalChecklist = function() {
+    const all = document.querySelectorAll('.qa-cb');
+    const checked = Array.from(all).filter(c => c.checked).length;
+    const box = document.getElementById('qa-result');
+    if (!box) return;
+    if (checked === all.length) {
+      box.className = 'tool-result res-ok';
+      box.innerHTML = '<strong>当前通过率：10 / 10（✅ 准予签发交付验收单）</strong><br><span>全部核心工程门禁已通过，可归档交付第四件（cq.md + 判卷结果）并进入 SLA 运维周期。</span>';
+    } else if (checked >= 7) {
+      box.className = 'tool-result res-warn';
+      box.innerHTML = '<strong>当前通过率：' + checked + ' / 10（⚠️ 有条件放行 · 需补齐剩余缺项）</strong><br><span>允许内部联调与预演，但对外演示与客户正式验收前必须将剩余项清零。</span>';
+    } else {
+      box.className = 'tool-result';
+      box.innerHTML = '<strong>当前通过率：' + checked + ' / 10（⛔ 阻断发布）</strong><br><span>关键语义闭包、证据链或安全项尚未就绪，严禁进入客户演示或生产发布阶段。</span>';
+    }
+  };
+
+  // Full-Text + Synonym + Tag Search
+  let SEARCH_INDEX = [];
+  function buildSearchIndex() {
+    SEARCH_INDEX = [];
+    document.querySelectorAll('.page[data-ch-num]').forEach(sec => {
+      const pageNum = Number(sec.dataset.page);
+      const chNum = sec.dataset.chNum;
+      const chTitle = sec.dataset.chTitle;
+      const tagText = Array.from(sec.querySelectorAll('.ch-tag')).map(x => x.textContent).join(' ');
+      if (tagText) {
+        SEARCH_INDEX.push({ page: pageNum, chNum, chTitle, kind: '模块标签', text: tagText, el: sec.querySelector('.ch-tags') });
+      }
+      sec.querySelectorAll('h2, p, li, tr, pre, .callout, .case-card').forEach(el => {
+        const txt = el.textContent.replace(/\s+/g, ' ').trim();
+        if (txt.length < 6) return;
+        let kind = '正文条款';
+        if (el.tagName === 'H2') kind = '章节标题';
+        else if (el.tagName === 'TR') kind = '规范对照表';
+        else if (el.tagName === 'PRE') kind = 'YAML 模板';
+        else if (el.classList.contains('case-card')) kind = '实证案例';
+        SEARCH_INDEX.push({ page: pageNum, chNum, chTitle, kind, text: txt, el });
+      });
+    });
+  }
+  buildSearchIndex();
+
+  function expandTerm(term) {
+    const lower = term.toLowerCase().replace(/^#/, '');
+    const out = [lower];
+    Object.keys(SYNONYMS).forEach(k => {
+      if (lower.includes(k.toLowerCase()) || k.toLowerCase().includes(lower)) {
+        SYNONYMS[k].forEach(s => out.push(s.toLowerCase()));
+      }
+    });
+    return Array.from(new Set(out));
+  }
+
+  function escapeReg(s) {
+    return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  }
+  function escapeHtml(s) {
+    return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+
+  window.openSearch = function() {
+    closeAllDrawers();
+    document.getElementById('search-modal').classList.add('open');
+    setTimeout(() => {
+      const inp = document.getElementById('sm-input');
+      if (inp) { inp.focus(); inp.select(); }
+    }, 40);
+  };
+  window.closeSearch = function() {
+    document.getElementById('search-modal').classList.remove('open');
+  };
+  window.openSearchWith = function(q) {
+    openSearch();
+    const inp = document.getElementById('sm-input');
+    if (inp) {
+      inp.value = (q || '').trim();
+      doSearch(inp.value);
+    }
+  };
+  window.runQuickSearch = function(q) {
+    const inp = document.getElementById('sm-input');
+    if (inp) inp.value = q;
+    doSearch(q);
+  };
+
+  let LAST_HITS = [];
+  window.doSearch = function(rawQuery) {
+    const q = (rawQuery || '').trim();
+    const box = document.getElementById('sm-results');
+    const cnt = document.getElementById('sm-count');
+    if (!q) {
+      cnt.textContent = '输入工程术语、标签或点击上方高频词';
+      box.innerHTML = '<div class="sr-empty">支持同义词扩展与标签检索（如：三闸门 / A-M4 / 双轨四锚 / 3DGS / L4-模式）</div>';
+      return;
+    }
+    const terms = q.split(/\s+/).filter(Boolean);
+    const expanded = terms.map(expandTerm);
+    const hits = [];
+    SEARCH_INDEX.forEach(item => {
+      const hay = (item.chTitle + ' ' + item.text).toLowerCase();
+      let score = 0;
+      let ok = true;
+      expanded.forEach((group, gi) => {
+        const direct = terms[gi].toLowerCase().replace(/^#/, '');
+        if (hay.includes(direct)) score += 10;
+        else if (group.some(s => hay.includes(s))) score += 4;
+        else ok = false;
+      });
+      if (ok) hits.push({ item, score });
+    });
+    hits.sort((a, b) => b.score - a.score);
+    LAST_HITS = hits.slice(0, 40);
+    cnt.textContent = '共检索到 ' + hits.length + ' 条相关条款' + (hits.length > 40 ? '（显示前 40 条）' : '');
+    if (!LAST_HITS.length) {
+      box.innerHTML = '<div class="sr-empty">未找到匹配条款，建议换用更短的关键词或点击上方高频标签</div>';
+      return;
+    }
+    const hlTokens = Array.from(new Set(expanded.flat().filter(t => t.length >= 2)));
+    const hlRe = hlTokens.length ? new RegExp('(' + hlTokens.map(escapeReg).join('|') + ')', 'gi') : null;
+    box.innerHTML = LAST_HITS.map((h, i) => {
+      const it = h.item;
+      let snippet = it.text.slice(0, 150) + (it.text.length > 150 ? '…' : '');
+      snippet = escapeHtml(snippet);
+      if (hlRe) snippet = snippet.replace(hlRe, '<mark class="sr-hl">$1</mark>');
+      return '<div class="sr-item" onclick="jumpToHit(' + i + ')">' +
+        '<div class="sr-meta"><span>' + it.chNum + ' · ' + escapeHtml(it.chTitle) + '</span><span class="sr-kind">' + it.kind + '</span></div>' +
+        '<div class="sr-txt">' + snippet + '</div></div>';
+    }).join('');
+  };
+
+  window.jumpToHit = function(i) {
+    const hit = LAST_HITS[i];
+    if (!hit) return;
+    closeSearch();
+    goPage(hit.item.page);
+    setTimeout(() => {
+      if (hit.item.el) {
+        hit.item.el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        hit.item.el.classList.add('flash-hit');
+        setTimeout(() => hit.item.el.classList.remove('flash-hit'), 1800);
+      }
+    }, 120);
+  };
+
+  // Notes & Export
+  function updateNoteCount() {
+    const el = document.getElementById('note-badge');
+    if (el) el.textContent = String(state.notes.length);
+  }
+  function renderNotesList() {
+    const box = document.getElementById('notes-list');
+    if (!box) return;
+    if (!state.notes.length) {
+      box.innerHTML = '<div class="sr-empty">暂无学习笔记。可在任意模块选中文字后点击「记笔记」，或点击下方快速新增。</div>';
+      return;
+    }
+    box.innerHTML = state.notes.map(n =>
+      '<div class="note-card">' +
+        '<div class="nc-head"><span>' + escapeHtml(n.chNum + ' · ' + n.chTitle) + '</span><button class="nc-del" onclick="deleteNote(\'' + n.id + '\')">删除</button></div>' +
+        (n.quote ? '<div class="nc-quote">“' + escapeHtml(n.quote) + '”</div>' : '') +
+        '<div class="nc-body">' + escapeHtml(n.note) + '</div>' +
+        '<div class="nc-foot"><span>' + n.time + '</span><button class="nc-go" onclick="goPage(' + n.page + ');closeAllDrawers()">定位章节 →</button></div>' +
+      '</div>'
+    ).join('');
+  }
+
+  window.addQuickNote = function() {
+    const inp = document.getElementById('quick-note-inp');
+    const txt = (inp && inp.value || '').trim();
+    if (!txt) { showToast('请输入笔记内容'); return; }
+    const sec = document.querySelector('.page.active');
+    const chNum = (sec && sec.dataset.chNum) || '首页';
+    const chTitle = (sec && sec.dataset.chTitle) || '手册总览';
+    state.notes.unshift({
+      id: 'n_' + Date.now(),
+      page: state.page,
+      chNum: chNum,
+      chTitle: chTitle,
+      quote: '',
+      note: txt,
+      time: new Date().toLocaleString('zh-CN', { hour12: false })
+    });
+    inp.value = '';
+    persist(); updateNoteCount(); renderNotesList();
+    showToast('已保存到本地笔记');
+  };
+
+  window.deleteNote = function(id) {
+    state.notes = state.notes.filter(n => n.id !== id);
+    persist(); updateNoteCount(); renderNotesList();
+    showToast('已删除笔记');
+  };
+
+  function buildNotesMarkdown() {
+    if (!state.notes.length) return '# 基于本体论的业务建模 · 学习笔记导出\n\n（暂无记录）';
+    const lines = ['# 基于本体论的业务建模 · 学习笔记', '', '> 导出时间：' + new Date().toLocaleString('zh-CN', { hour12: false }), ''];
+    state.notes.forEach(n => {
+      lines.push('## ' + n.chNum + ' · ' + n.chTitle);
+      if (n.quote) lines.push('> ' + n.quote);
+      lines.push('- ' + n.note + '（' + n.time + '）', '');
+    });
+    return lines.join('\n');
+  }
+
+  window.copyNotesMd = function() {
+    const md = buildNotesMarkdown();
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(md).then(() => showToast('📋 已复制 Markdown 笔记'));
+    }
+  };
+  window.downloadNotesMd = function() {
+    const md = buildNotesMarkdown();
+    const blob = new Blob([md], { type: 'text/markdown;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = '本体论业务建模教程_笔记导出.md';
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    showToast('📥 已导出 .md 笔记');
+  };
+
+  // Keyboard shortcuts
+  document.addEventListener('keydown', e => {
+    const tag = (e.target && e.target.tagName) || '';
+    const inField = tag === 'INPUT' || tag === 'TEXTAREA';
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openSearch(); return; }
+    if (e.key === 'Escape') { closeSearch(); closeAllDrawers(); return; }
+    if (inField) return;
+    if (e.key === '/') { e.preventDefault(); openSearch(); return; }
+    if (e.key === 'ArrowLeft') stepPage(-1);
+    if (e.key === 'ArrowRight') stepPage(1);
+  });
+
+  // Init
+  setTheme(state.theme || 'white');
+  document.documentElement.style.setProperty('--body-size', (state.fontSize || 15) + 'px');
+  updateNoteCount();
+  renderNotesList();
+  goPage(state.page || 0);
+})();
+
+</script>
+
+<!-- essays-and-notes back-nav -->
+<div id="ean-backbar"><a href="../index.html">← 随笔笔记仓</a><a href="../index.html?cat=F" style="color:#0f766e">本篇分类</a><a href="https://mzatun.github.io/fde-business/" target="_blank" rel="noopener" style="color:#475569">FDE 专题库 ↗</a></div>
+<style>
+#ean-backbar{position:fixed;right:16px;bottom:16px;z-index:40;display:flex;gap:2px;align-items:center;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border:1px solid rgba(15,23,42,.14);border-radius:999px;padding:4px 6px;box-shadow:0 6px 22px rgba(15,23,42,.14);font:12.5px/1.4 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+#ean-backbar a{text-decoration:none;padding:5px 9px;border-radius:999px;font-weight:600}
+#ean-backbar a:hover{background:#f1f5f9}
+@media print{#ean-backbar{display:none}}
+</style>
+</body>
+</html>

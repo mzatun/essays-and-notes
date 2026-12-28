@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>本体为基 · 梅州固废系统本体建模开发教程</title>
+<style>
+  :root{
+    --ink:#2b2b2b; --paper:#f5efe2; --card:#fdf9ef;
+    --cinnabar:#a83232; --gold:#b8860b; --bamboo:#4a6b4a;
+    --border:#d8c9a3;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    font-family:"Songti SC","SimSun","Noto Serif SC",serif;
+    background:var(--paper); color:var(--ink); line-height:1.9;
+    background-image:radial-gradient(circle at 15% 10%, rgba(168,50,50,.05), transparent 40%),
+                     radial-gradient(circle at 85% 90%, rgba(74,107,74,.06), transparent 40%);
+  }
+  .wrap{max-width:960px; margin:0 auto; padding:48px 24px 96px;}
+  .scroll-head{text-align:center; border:3px double var(--cinnabar); padding:40px 24px; background:var(--card); position:relative;}
+  .scroll-head::before,.scroll-head::after{content:"❖"; color:var(--gold); position:absolute; top:8px; font-size:14px;}
+  .scroll-head::before{left:16px;} .scroll-head::after{right:16px;}
+  h1{font-size:2rem; letter-spacing:.35em; color:var(--cinnabar); margin-bottom:8px;}
+  .subtitle{font-size:1rem; color:#6b5d45; letter-spacing:.15em;}
+  .seal{display:inline-block; margin-top:16px; padding:6px 14px; border:2px solid var(--cinnabar); color:var(--cinnabar); font-size:.85rem; letter-spacing:.2em; border-radius:4px; transform:rotate(-3deg);}
+  .chapter{margin-top:56px; background:var(--card); border:1px solid var(--border); border-left:6px solid var(--cinnabar); padding:32px 36px;}
+  .chapter h2{font-size:1.35rem; letter-spacing:.12em; margin-bottom:4px; border-bottom:1px dashed var(--border); padding-bottom:10px;}
+  .chapter h2 .no{color:var(--gold); margin-right:12px; font-size:1.5rem;}
+  .verse{font-size:.9rem; color:#8a7a5c; font-style:italic; margin-bottom:20px;}
+  h3{color:var(--cinnabar); font-size:1.05rem; margin:24px 0 10px; letter-spacing:.08em;}
+  p{margin-bottom:10px;}
+  ul,ol{margin:0 0 14px 1.6em;}
+  li{margin-bottom:4px;}
+  pre{background:#2f2a22; color:#f0e6d2; padding:16px 18px; border-radius:6px; overflow-x:auto; margin:12px 0 18px; line-height:1.6; font-size:.85rem; border-left:4px solid var(--gold); font-family:Consolas,monospace;}
+  code{font-family:Consolas,monospace; font-size:.85rem; background:#efe6cf; padding:1px 6px; border-radius:3px; color:var(--cinnabar);}
+  pre code{background:none; color:inherit; padding:0;}
+  table{width:100%; border-collapse:collapse; margin:12px 0 20px; font-size:.88rem;}
+  th{background:var(--cinnabar); color:#fff; padding:8px 10px; letter-spacing:.05em;}
+  td{border:1px solid var(--border); padding:7px 10px; background:#fffdf7;}
+  tr:nth-child(even) td{background:#f8f2e2;}
+  .tip{border:1px dashed var(--gold); background:#fbf5e0; padding:14px 18px; margin:16px 0; font-size:.9rem;}
+  .tip::before{content:"【要点】"; color:var(--gold); font-weight:bold; margin-right:6px;}
+  .warn{border:1px solid var(--cinnabar); background:#fdeeee; padding:14px 18px; margin:16px 0; font-size:.9rem;}
+  .warn::before{content:"【门禁】"; color:var(--cinnabar); font-weight:bold; margin-right:6px;}
+  .signature{margin-top:72px; text-align:center; color:#6b5d45; font-size:.95rem; letter-spacing:.1em;}
+  .signature .rule{width:180px; height:1px; background:var(--gold); margin:12px auto;}
+  .toc{columns:2; font-size:.92rem;}
+  .toc li{margin-bottom:6px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="scroll-head">
+<h1>本体为基</h1>
+<div class="subtitle">—— 梅州市固废监测与巡查系统 · 本体建模开发教程 ——</div>
+<div class="subtitle" style="margin-top:8px;">以《本体驱动的AI原生应用开发》三步法为纲 · 以七模型为目</div>
+<div class="seal">先立模型 · 后生代码</div>
+</div>
+<div class="chapter">
+<h2><span class="no">目</span>次</h2>
+<ol class="toc">
+<li>楔子 · 为何要"本体驱动"</li>
+<li>第一章 · 需求探索：把固废业务"问"清楚</li>
+<li>第二章 · 本体建模：七模型落地固废域</li>
+<li>第三章 · 应用构建：从 YAML 到可跑系统</li>
+<li>第四章 · 一致性门禁与 UI 调用链验证</li>
+<li>第五章 · 运行时：让 AI 读同一份模型</li>
+<li>第六章 · 十步流水线与迭代纪律</li>
+<li>结语 · 边界与实话</li>
+</ol>
+</div>
+<div class="chapter">
+<h2><span class="no">〇</span>楔子 · 为何固废系统要"本体驱动"</h2>
+<p class="verse">不谋全局者，不足谋一域；不立本体者，不足以立代码。</p>
+<p>《梅州市固废监测与巡查系统_方案设计》规划的轻量起步方案，技术栈为 Vue3 + Node.js/Express + PostgreSQL/PostGIS，AI 侧用 YOLOv8s 做固废目标检测，核心功能含影像管理、AI筛查、图斑管理、巡查调度、统计报告、系统管理六大模块，数据库三张核心表 <code>waste_sites / images / inspection_tasks</code>。这类系统最典型的死法是：<b>AI 筛查结果、图斑状态机、巡查任务三类语义散落在算法服务、后端常量和数据库字段里，二期加"变化检测"时三处对不上，成了三张皮。</b></p>
+<p>推文给出的解法是在需求与代码之间钉死一层<b>本体模型</b>：需求探索 → 本体建模 → 应用构建，三阶段强顺序不可跳步；同一份 YAML 既生成代码、又是运行时 AI 的知识底座。</p>
+<div class="tip">本教程把固废系统的业务语义按七模型（M1/M2/M3/M5/M6/M7/MU）逐一翻译，凡示例均为可直接模仿的建模写法。</div>
+</div>
+<div class="chapter">
+<h2><span class="no">壹</span>需求探索：把固废业务"问"清楚</h2>
+<p class="verse">答案是确认出来的，不是假设出来的。</p>
+<h3>1.1 业务域界定</h3>
+<p>业务域：<b>梅州市固废遥感监测与巡查</b>。服务对象为市生态环境局与市城管局；执行角色含教师团队、学生、巡查人员。产线为"卫星影像获取 → AI 筛查 → 人工研判 → 核查执法 → 整改销号"。</p>
+<h3>1.2 A/B 类信息分法（AI 只补 A 类，B 类必须问你）</h3>
+<table>
+<tr><th>类别</th><th>固废域示例</th><th>处置方式</th></tr>
+<tr><td>A类 · 行业通识</td><td>固废五大类 TP/CSS/LS/GDS/ES 的含义、mAP@50≥0.65 的行业指标含义、图斑状态机通识</td><td>AI 自动补全并标注"请确认"</td></tr>
+<tr><td>B类 · 企业特有</td><td>案件推送给哪个执法科室、置信度阈值卡多少派单、多久销号算整改完成、与省厅平台对接的字段格式</td><td>AI 必须提问，且不许只提问不给参考答案</td></tr>
+</table>
+<h3>1.3 探索终态</h3>
+<p>产出 <code>固废监测-需求规格说明书-V9.md</code>，自检项全部通过、不残留任何 <code>[待确认]</code>。附录 C"七模型建模输入基线"要把下列内容按模型语言整理好——<b>第二阶段不是重新理解业务，而是拿着基线做翻译</b>：</p>
+<ul>
+<li>对象：影像、固废图斑（含状态生命周期）、巡查任务、用户、数据字典（图斑类别、状态、影像来源）</li>
+<li>行为：导入影像、触发筛查、人工研判（确认/误报/待核查）、生成核查任务、回传核查结果、销号归档</li>
+<li>规则：置信度阈值派单规则、"确认后方可派单"前置校验、误报不计入统计口径</li>
+<li>跨对象联动："研判确认为固废 → 自动生成核查任务"这条链</li>
+<li>角色：生态环境局审核员、城管局执法人员、第三方运维、系统管理员</li>
+<li>界面：影像管理页、图斑列表、图斑详情（主从表）、筛查结果列表、任务统计报表</li>
+</ul>
+</div>
+<div class="chapter">
+<h2><span class="no">贰</span>本体建模：七模型落地固废域</h2>
+<p class="verse">七模正交，各守其界；一处定义，处处引用。</p>
+<p>推荐建模顺序：<b>M1 对象 → M5 角色 → M3 规则 → M2 行为 → M7 查询 → M5 权限 → M6 流程 → MU 界面</b>。v9.0 移除了事件模型，跨对象联动用 M2 的 <code>syncTriggers</code> 同步编排。</p>
+<h3>2.1 M1 对象模型 —— 地基</h3>
+<p>用 DDD 语言组织：<b>固废图斑是聚合根</b>（业务完整性边界），核查记录是其子实体（不能脱离图斑独立存在），几何、面积、置信度是值对象。方案中三张表的字段在此翻译：</p>
+<pre>
+# M1 对象模型（节选）—— 固废图斑聚合
+objects:
+  - id: OBJ-WASTE-SITE
+    name: 固废图斑
+    alias: WST                      # 编号前缀 → WST0001
+    stereotype: AggregateRoot
+    properties:
+      - {id: P-CATEGORY, name: 图斑类别, type: DictionaryRef,
+         dictRef: DICT-WASTE-CAT}   # TP尾矿库/CSS渣土堆/LS生活垃圾/GDS工业固废/ES其他
+      - {id: P-GEOMETRY, name: 空间几何, type: Geometry(Polygon,4326)}
+      - {id: P-AREA, name: 面积, type: Decimal, unit: ㎡, refRules: [value &gt; 0]}
+      - {id: P-CONF, name: AI置信度, type: Decimal(3,2),
+         refRules: [value &gt;= 0, value &lt;= 1]}
+      - {id: P-STATUS, name: 状态, type: DictionaryRef, dictRef: DICT-SITE-STATUS}
+      - {id: P-IMAGE, name: 源影像, type: AggregateRootRef, ref: OBJ-IMAGE}
+    invariants:                      # 聚合内部约束
+      - "状态为已整改时，last_checked 不得早于 remediated_date"
+    childEntities:
+      - id: OBJ-INSPECTION-REC
+        name: 核查记录
+        properties:
+          - {id: P-PHOTOS, name: 现场照片, type: Text[]}
+          - {id: P-REPORT, name: 核查报告, type: Text}
+
+  - id: OBJ-IMAGE
+    name: 影像
+    alias: IMG
+    stereotype: AggregateRoot
+    properties:
+      - {id: P-SAT, name: 卫星来源, type: DictionaryRef, dictRef: DICT-SATELLITE}
+      - {id: P-DATE, name: 获取日期, type: Date}
+      - {id: P-RES, name: 分辨率, type: Decimal(5,2), unit: m, refRules: [value &gt; 0]}
+      - {id: P-CLOUD, name: 云量, type: Decimal(3,1), unit: '%',
+         refRules: [value &gt;= 0, value &lt;= 100]}
+      - {id: P-PROCESSED, name: 是否已筛查, type: Boolean}
+
+dictionaries:                        # 数据字典在 M1 定义
+  - {id: DICT-WASTE-CAT, values: {TP: 尾矿库, CSS: 渣土堆, LS: 生活垃圾,
+       GDS: 工业固废, ES: 其他}}
+  - {id: DICT-SITE-STATUS, values: {pending: 待核实, confirmed: 确认为固废,
+       inspecting: 核查中, remediated: 已整改, false_positive: 误报}}
+  # 已使用项只能停用，不能删除
+</pre>
+<div class="tip">方案里的 <code>status</code> 字段存的 <code>pending/confirmed/remediated/false_positive</code>，在 M1 中升级为数据字典；数据库仍存 code，界面显示 label，五默认字段（created_by/created_at/updated_by/updated_at/flag）按规范自动补。</div>
+<h3>2.2 M2 行为模型 —— 原子性是铁律</h3>
+<p>每个行为只做一件事、只操作一个对象。方案六大模块的功能在此拆解：</p>
+<pre>
+behaviors:
+  - id: B-01
+    name: 导入影像
+    objectRef: OBJ-IMAGE
+    type: COMMAND
+    trigger: USER_ACTION            # 也可由调度器 SYSTEM 触发
+    postState: "影像.processed=false，元数据落库"
+
+  - id: B-02
+    name: 执行AI筛查
+    objectRef: OBJ-IMAGE
+    type: COMMAND
+    trigger: SYSTEM                 # 定时任务季度/月度触发
+    postState: "对整景影像跑 YOLOv8s+SAHI，生成疑似图斑(状态=pending)"
+
+  - id: B-03
+    name: 人工研判
+    objectRef: OBJ-WASTE-SITE
+    type: COMMAND
+    trigger: USER_ACTION
+    preConditions: [R-02]           # 引用 M3 规则，不内联判断
+    postState: "图斑.状态 ∈ {confirmed, false_positive}；记录研判人与依据"
+
+  - id: B-04
+    name: 生成核查任务
+    objectRef: OBJ-INSPECTION-TASK
+    type: COMMAND
+    trigger: SYSTEM
+    syncTriggers:                   # ← 跨对象联动在此显式声明
+      - after: B-03
+        conditionRef: R-01          # 研判结果=确认为固废
+        call: B-04
+        failurePolicy: "源事实(研判结果)不回滚；任务置为待处理并自动重试"
+
+  - id: B-05
+    name: 回传核查结果
+    objectRef: OBJ-INSPECTION-TASK
+    type: COMMAND
+    trigger: USER_ACTION            # 小程序端拍照、定位、填报
+
+  - id: B-06
+    name: 查询图斑列表
+    objectRef: OBJ-WASTE-SITE
+    type: QUERY                     # 只读，不改状态
+</pre>
+<h3>2.3 M3 规则模型 —— 只判断，不改状态</h3>
+<p>规则归属唯一性：<b>只依赖单个属性的进 <code>refRules</code>；聚合内部的进 <code>invariants</code>；只有跨对象、被复用的才进 M3</b>。固废域真正够格进 M3 的很少：</p>
+<pre>
+rules:
+  - id: R-01
+    name: 确认派单规则
+    category: 推导
+    expression: "site.status == 'confirmed'"
+    usedBy: [B-04]
+  - id: R-02
+    name: 研判前置校验
+    category: 验证
+    expression: "site.status == 'pending' 或 site.status == 'inspecting'"
+    usedBy: [B-03]
+  - id: R-03
+    name: 高置信度自动核查规则
+    category: 推导
+    expression: "site.confidence &gt;= 0.75"   # 阈值属 B类信息，需与业主确认
+    usedBy: [B-02]
+</pre>
+<div class="warn">规则一律被行为同步调用，不主动订阅、不直接改状态；规则支持独立版本管理——阈值 0.75 改成 0.8 时只换规则版本，不动行为代码。</div>
+<h3>2.4 M5 主体模型 —— 谁能做什么</h3>
+<p>RBAC 为基、ABAC 扩展，权限粒度到<b>行为级</b>：</p>
+<table>
+<tr><th>角色</th><th>权限（行为级）</th><th>数据范围</th></tr>
+<tr><td>生态环境局审核员</td><td>B-01 导入影像、B-03 人工研判</td><td>ALL（全市）</td></tr>
+<tr><td>城管局执法人员</td><td>B-05 回传核查结果、查看 M7 报表</td><td>DEPT（本区县）</td></tr>
+<tr><td>第三方运维</td><td>B-02 执行筛查、系统监控</td><td>ALL，无研判权限</td></tr>
+<tr><td>系统管理员</td><td>用户/角色/字典管理</td><td>ALL</td></tr>
+</table>
+<p>ABAC 示例：执法人员只看本区县图斑 → <code>actor.dept == resource.district</code>。审批场景中参与人只能通过 <code>roleRef</code> 引用角色，禁止引用具体人或自由文本。</p>
+<h3>2.5 M6 流程模型 —— 图斑生命周期即流程</h3>
+<p>方案的核心业务流程，在此翻译为 COLLABORATION 协同流：</p>
+<pre>
+flows:
+  - id: F-SITE-LIFECYCLE
+    name: 图斑发现-核查-销号流程
+    type: COLLABORATION
+    nodes:
+      - {id: N1, type: START}
+      - {id: N2, type: AUTO,  behaviorRef: B-02, name: AI筛查}
+      - {id: N3, type: MANUAL, behaviorRef: B-03, roleRef: ROLE-EPB-REVIEWER,
+         name: 人工研判}
+      - {id: N4, type: MANUAL, behaviorRef: B-05, roleRef: ROLE-CITY-LAW,
+         name: 现场核查}
+      - {id: N5, type: AUTO,  behaviorRef: B-07, name: 时序对比销号}
+      - {id: N6, type: END}
+    edges:
+      - {from: N3, to: N4, condition: "R-01"}          # 确认为固废
+      - {from: N3, to: N6, condition: "误报分支"}
+      - {from: N5, to: N6}
+</pre>
+<div class="tip">网关至少两个分支、最多一个默认分支；"整改后对比"用两期影像验证（Phase 2 引入 ChangeFormer 变化检测后此节点升级为自动判定）。</div>
+<h3>2.6 M7 查询统计 —— 只绑 M1 和 M2</h3>
+<p>驾驶舱大屏、区域热力图、月度报告在此建模。硬约束：每个 M7 对象必须绑定且只绑定一条 M2 QUERY 行为，严格一对一；两个以上一对多明细来源聚合时先 <code>preAggregation</code> 按关联键分别汇总再关联，禁止 <code>SUM(DISTINCT amount)</code>。</p>
+<pre>
+reports:
+  - id: Q-01
+    name: 各区县固废图斑统计
+    type: 统计分析
+    behaviorRef: B-06               # 与 M2 QUERY 一对一
+    sources: [OBJ-WASTE-SITE]
+    dimensions: [区县, 图斑类别, 状态]
+    metrics: [图斑数, 总面积, 平均置信度]
+</pre>
+<h3>2.7 MU 界面模型 —— 纯引用层</h3>
+<p>菜单两级封顶；屏幕分单表维护、列表维护、主从表维护、查询列表四类。图斑详情（图斑主表 + 核查记录从表）即<b>主从表维护</b>；控件类型由 M1 属性类型固定映射：日期字段→日期控件、类别/状态→下拉框（读数据字典）、空间几何→地图拾取控件（Leaflet 扩展）。</p>
+<pre>
+ui:
+  menus:
+    - {level: 1, name: 监测管理}
+    - {level: 2, name: 固废图斑, screen: LIST-MAINTENANCE, ref: OBJ-WASTE-SITE}
+    - {level: 2, name: 影像管理, screen: LIST-MAINTENANCE, ref: OBJ-IMAGE}
+    - {level: 2, name: 巡查任务, screen: MASTER-DETAIL, ref: OBJ-INSPECTION-TASK}
+    - {level: 1, name: 统计报告}
+    - {level: 2, name: 驾驶舱大屏, screen: QUERY-LIST, ref: Q-01}
+</pre>
+</div>
+<div class="chapter">
+<h2><span class="no">叁</span>应用构建：从 YAML 到可跑系统</h2>
+<p class="verse">底座不动，模型生码。</p>
+<p>规矩是"底座不动"：干净底座只读，新功能整体复制成应用工程再开发。模型到实现的映射总表：</p>
+<table>
+<tr><th>模型</th><th>固废系统落地物</th></tr>
+<tr><td>M1 聚合根</td><td>waste_sites、images 主表；核查记录从表；数据字典表</td></tr>
+<tr><td>M2 COMMAND</td><td>Express 事务内方法；USER_ACTION 落成前端按钮；syncTriggers 落成同步调用</td></tr>
+<tr><td>M3 规则</td><td>规则引擎求值（阈值 0.75 等可配置）</td></tr>
+<tr><td>M5</td><td>用户/角色/权限系统管理表</td></tr>
+<tr><td>M6</td><td>flow_definition.node_graph，图斑生命周期流程引擎</td></tr>
+<tr><td>M7</td><td>统计查询 service，对接大屏与月报</td></tr>
+<tr><td>MU</td><td>sys_resource 菜单 + Vue3 路由页面</td></tr>
+</table>
+<p>强制约定：编号自动生成（WST0001、IMG0001）、五默认字段、主从表单事务（生成核查任务时外键自动赋值）、<b>规则必须完整落地，不许只建模不落地</b>。AI 推理服务（FastAPI + YOLOv8/ONNX）作为独立微服务，B-02 通过 RESTful 调用，保持本体层与算法层解耦。</p>
+</div>
+<div class="chapter">
+<h2><span class="no">肆</span>一致性门禁与 UI 调用链验证</h2>
+<p class="verse">模型自洽，方可生码。</p>
+<ul>
+<li><b>孤儿行为检查</b>：USER_ACTION 行为必须被至少一个 MU 操作功能点引用——B-03、B-05 都能从界面菜单追到。</li>
+<li><b>M7 双向一致</b>：Q-01 的 behaviorRef 与 B-06 的 queryReportRef 互指、严格一对一。</li>
+<li><b>流程引用检查</b>：M6 各 behaviorRef / roleRef 必须存在，子流程调用图无环。</li>
+<li><b>UI 调用链追踪工作台</b>：读七份 YAML 生成可视化工具——从"固废图斑"页面出发，点"人工研判"按钮 → B-03 → OBJ-WASTE-SITE → R-02 → ROLE-EPB-REVIEWER，逐级穿透，本质是用可视化验证引用链是否自洽完整。数据完全驱动，所有 ID、名称、关系全部从 YAML 读出。</li>
+</ul>
+</div>
+<div class="chapter">
+<h2><span class="no">伍</span>运行时：让 AI 读同一份模型</h2>
+<p class="verse">一份模型，多处消费。</p>
+<p>这是本体建模对 AI 原生系统最关键的贡献——<b>本体模型的三重角色</b>：业务建模载体、程序生成基础、<b>AI 推理的知识底座</b>。</p>
+<ul>
+<li><b>语义注册表 Ontology Registry</b>：系统启动时解析全部 YAML，构建内存语义索引（对象、字典、行为、规则、角色、流程、报表、界面、数据库白名单），供 API 层、AI 编排层、前端元数据接口共用。</li>
+<li><b>动态提示词拼装</b>：每次 AI 对话动态拼装"固废域概述 → 本体语义（图斑字段、状态机、规则） → 只读 API 能力清单 → 数据库表结构（含中文标签） → 行为准则"。AI 不需要猜"什么是误报图斑"——语义被显式注入上下文。</li>
+<li><b>能力路由优先级</b>：行为 API → 标准查询 → 只读 SQL → 语义解释。统计类问题（如"五华县今年新增多少固废图斑"）由 AI 自己构造只读 SQL，经只读 SQL 守门：只许 SELECT、只许白名单表、强制 LIMIT、禁多语句、正则拦截危险关键字、记审计日志。</li>
+<li><b>写操作一律不碰</b>：研判、派单等状态变更只走行为 API，AI 只能"建议"，不能直接改库。</li>
+</ul>
+<div class="tip">对应方案三全景旗舰里的 Human-in-the-loop 与大模型辅助判读——届时 VLM 判读结果同样作为 B 类信息进人工研判环节，本体模型不变，只新增行为与规则。</div>
+</div>
+<div class="chapter">
+<h2><span class="no">陆</span>十步流水线与迭代纪律</h2>
+<p class="verse">流水有序，迭代有度。</p>
+<p>十步标准流水线（对应方案 Phase 1 的 9-12 月排期）：</p>
+<ol>
+<li>写七模型 YAML（M1→M5→M3→M2→M7→M5权限→M6→MU）</li>
+<li>登记 manifest</li>
+<li>生成 DDL（waste_sites / images / inspection_tasks）</li>
+<li>注册数据字典（类别、状态、卫星来源）</li>
+<li>实现行为与规则（研判、派单、回传、销号）</li>
+<li>配置角色权限种子（四角色）</li>
+<li>配置流程引擎（图斑生命周期流）</li>
+<li>配置菜单页面（Vue3 路由）</li>
+<li>实现右侧 AI 对话（接语义注册表）</li>
+<li>全链路联调验收——里程碑：12月产出"梅州首张AI固废风险图"</li>
+</ol>
+<p><b>迭代纪律</b>：改需求即改 YAML——Phase 2 加变化检测，只新增变化结果对象、对应行为与规则，旧链不动；模型、样本、代码在 Phase 2 可直接升级复用，与方案的渐进式路径完全同构。</p>
+</div>
+<div class="chapter">
+<h2><span class="no">跋</span>结语 · 边界与实话</h2>
+<p class="verse">地基打得深，楼才立得稳。</p>
+<ul>
+<li><b>适用边界</b>：该方法面向单体同步部署的中小型业务系统，固废系统 Phase 1/2 恰在其射程内；Phase 3 若引入数字孪生大屏、多源传感器实时流，需另行架构评估。</li>
+<li><b>框架外清单</b>：空间索引（PostGIS GiST）与切片性能调优、影像存储选型（MinIO）属实现细节，不进七模型；视觉样式属设计系统，MU 不承载。</li>
+<li><b>门槛实话</b>：多阶段探索、每步人工确认、逐条核对门禁都不是零成本。但固废系统的状态机、跨对象联动（研判→派单→销号）恰恰是最容易在三期之后烂掉的部分——先把语义钉死，学生梯队换了两茬，系统还立得住。</li>
+</ul>
+<p><b>一句话收束</b>：需求探索让业务"被确认"，本体建模让语义"有唯一来源"，应用构建让代码"可生成"，运行时让 AI"不用猜"——这四步走完，梅州固废系统就不是一次性的代码堆，而是一份随需求生长的活资产。</p>
+</div>
+<div class="signature">
+<div class="rule"></div>
+  GIS/遥感副教授 × 软件架构师 · 钟广锐/mzatun
+</div>
+</div>
+
+<!-- essays-and-notes back-nav -->
+<div id="ean-backbar"><a href="../index.html">← 随笔笔记仓</a><a href="../index.html?cat=F" style="color:#0f766e">本篇分类</a><a href="https://mzatun.github.io/fde-business/" target="_blank" rel="noopener" style="color:#475569">FDE 专题库 ↗</a></div>
+<style>
+#ean-backbar{position:fixed;right:16px;bottom:16px;z-index:40;display:flex;gap:2px;align-items:center;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border:1px solid rgba(15,23,42,.14);border-radius:999px;padding:4px 6px;box-shadow:0 6px 22px rgba(15,23,42,.14);font:12.5px/1.4 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+#ean-backbar a{text-decoration:none;padding:5px 9px;border-radius:999px;font-weight:600}
+#ean-backbar a:hover{background:#f1f5f9}
+@media print{#ean-backbar{display:none}}
+</style>
+</body>
+</html>

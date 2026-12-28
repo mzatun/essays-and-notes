@@ -1,0 +1,3020 @@
+<!DOCTYPE html>
+
+<html data-theme="xuan" lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>FDE 掌上业务实战手册 v3.0 · 行动指南与案例融合版 · 钟广锐</title>
+<style>
+:root {
+  --bg: #f7f3ea;
+  --paper: #fffdf8;
+  --surface: #f1eadc;
+  --ink: #22201e;
+  --ink-2: #4b4640;
+  --muted: #7c756c;
+  --line: #e2d9c8;
+  --line-strong: #cfc3ae;
+  --accent: #a83226;
+  --accent-soft: rgba(168, 50, 38, 0.09);
+  --jade: #1d6a5c;
+  --jade-soft: rgba(29, 106, 92, 0.09);
+  --amber: #9a5c12;
+  --amber-soft: rgba(154, 92, 18, 0.10);
+  --shadow: 0 10px 30px -16px rgba(34, 32, 30, 0.16);
+  --font-size: 16px;
+}
+html[data-theme="white"] {
+  --bg: #f3f5f8;
+  --paper: #ffffff;
+  --surface: #f5f7fa;
+  --ink: #18202c;
+  --ink-2: #434f61;
+  --muted: #758296;
+  --line: #e2e8f0;
+  --line-strong: #cbd5e1;
+  --accent: #2563eb;
+  --accent-soft: rgba(37, 99, 235, 0.09);
+  --jade: #0f766e;
+  --jade-soft: rgba(15, 118, 110, 0.09);
+  --amber: #b45309;
+  --amber-soft: rgba(180, 83, 9, 0.10);
+}
+html[data-theme="dark"] {
+  --bg: #141417;
+  --paper: #1c1c21;
+  --surface: #25252c;
+  --ink: #e8e8ec;
+  --ink-2: #b9bac4;
+  --muted: #8b8d9a;
+  --line: #2e2e37;
+  --line-strong: #3f3f4b;
+  --accent: #f59e0b;
+  --accent-soft: rgba(245, 158, 11, 0.14);
+  --jade: #34d399;
+  --jade-soft: rgba(52, 211, 153, 0.12);
+  --amber: #fbbf24;
+  --amber-soft: rgba(251, 191, 36, 0.12);
+  --shadow: 0 12px 32px -16px rgba(0, 0, 0, 0.55);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+body {
+  font-family: "PingFang SC", "Microsoft YaHei", "Segoe UI", system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.78;
+  font-size: var(--font-size);
+  padding-top: 56px;
+  padding-bottom: calc(64px + env(safe-area-inset-bottom));
+  transition: background .2s, color .2s;
+}
+.serif { font-family: "Songti SC", "Noto Serif SC", "STSong", Georgia, serif; }
+
+/* WeChat local file banner */
+#wx-banner {
+  display: none; position: fixed; top: 56px; left: 0; right: 0; z-index: 820;
+  background: #b45309; color: #fff; font-size: 12.5px; padding: 8px 14px;
+  align-items: center; justify-content: space-between; gap: 10px;
+}
+#wx-banner button {
+  background: rgba(255,255,255,.22); border: none; color: #fff; padding: 3px 9px;
+  border-radius: 6px; font-size: 12px; cursor: pointer; white-space: nowrap;
+}
+
+/* Top Toolbar */
+.topbar {
+  position: fixed; top: 0; left: 0; right: 0; height: 56px; z-index: 800;
+  background: var(--paper); border-bottom: 1px solid var(--line);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 12px; gap: 8px;
+}
+.tb-left, .tb-right { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.tb-btn {
+  border: 1px solid var(--line-strong); background: var(--paper); color: var(--ink);
+  font-size: 12.5px; font-weight: 600; padding: 6px 10px; border-radius: 8px;
+  cursor: pointer; display: inline-flex; align-items: center; gap: 4px;
+  white-space: nowrap; transition: all .15s;
+}
+.tb-btn:hover { border-color: var(--accent); color: var(--accent); }
+.tb-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+.tb-btn.search-trigger {
+  background: var(--accent-soft); border-color: var(--accent); color: var(--accent); font-weight: 700;
+}
+.seg-group {
+  display: inline-flex; border: 1px solid var(--line-strong); border-radius: 8px; overflow: hidden;
+}
+.seg-btn {
+  border: none; background: transparent; color: var(--ink-2); font-size: 12px; font-weight: 600;
+  padding: 5px 8px; cursor: pointer; white-space: nowrap;
+}
+.seg-btn.active { background: var(--accent); color: #fff; }
+.tb-badge {
+  background: var(--accent); color: #fff; font-size: 10.5px; padding: 0 5px;
+  border-radius: 99px; min-width: 18px; text-align: center;
+}
+@media (max-width: 680px) {
+  .hide-sm { display: none !important; }
+  .tb-btn { padding: 6px 8px; font-size: 12px; }
+}
+
+/* Main Reader Container */
+.reader-shell { max-width: 860px; margin: 16px auto 24px; padding: 0 14px; }
+.page {
+  display: none; background: var(--paper); border: 1px solid var(--line);
+  border-radius: 14px; padding: 34px 36px 44px; box-shadow: var(--shadow);
+}
+.page.active { display: block; animation: fadeIn .2s ease; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+@media (max-width: 680px) {
+  .reader-shell { margin: 8px auto 16px; padding: 0 8px; }
+  .page { padding: 22px 16px 32px; border-radius: 12px; }
+}
+
+/* Cover Page */
+.cover-hero {
+  border: 1.5px solid var(--line-strong); border-radius: 12px; padding: 26px 24px;
+  background: linear-gradient(135deg, var(--paper) 0%, var(--surface) 100%);
+  position: relative; margin-bottom: 22px;
+}
+.seal {
+  position: absolute; top: 20px; right: 20px; width: 42px; padding: 6px 0;
+  border: 2px solid var(--accent); border-radius: 4px; color: var(--accent);
+  font-weight: 800; font-size: 13px; line-height: 1.25; text-align: center;
+  writing-mode: vertical-rl; letter-spacing: 2px; opacity: .88;
+}
+@media (max-width: 540px) { .seal { display: none; } }
+.cov-kicker {
+  font-size: 11.5px; font-weight: 800; letter-spacing: 2px; color: var(--accent);
+  margin-bottom: 10px;
+}
+.cov-title {
+  font-size: clamp(24px, 4.4vw, 34px); font-weight: 900; line-height: 1.25;
+  margin-bottom: 10px; padding-right: 52px;
+}
+.cov-desc { font-size: 14.5px; color: var(--ink-2); margin-bottom: 16px; max-width: 640px; }
+.cov-stats {
+  display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px;
+}
+.cov-pill {
+  font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 99px;
+  background: var(--paper); border: 1px solid var(--line-strong); color: var(--ink-2);
+}
+.cov-search-bar {
+  display: flex; gap: 8px; margin-bottom: 12px;
+}
+.cov-search-bar input {
+  flex: 1; min-width: 0; padding: 11px 14px; border-radius: 10px;
+  border: 1.5px solid var(--line-strong); background: var(--paper); color: var(--ink);
+  font-size: 14.5px; outline: none;
+}
+.cov-search-bar input:focus { border-color: var(--accent); }
+.cov-search-bar button {
+  padding: 0 18px; border-radius: 10px; border: none; background: var(--accent);
+  color: #fff; font-weight: 700; font-size: 14px; cursor: pointer; white-space: nowrap;
+}
+.chip-row { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 18px; }
+.q-chip {
+  border: 1px solid var(--line-strong); background: var(--paper); color: var(--ink-2);
+  font-size: 12px; font-weight: 600; padding: 5px 10px; border-radius: 99px;
+  cursor: pointer; transition: all .15s;
+}
+.q-chip:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+.cov-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.btn-primary {
+  background: var(--jade); color: #fff; border: none; padding: 10px 20px;
+  border-radius: 10px; font-size: 14px; font-weight: 700; cursor: pointer;
+}
+.btn-outline {
+  background: transparent; color: var(--ink); border: 1px solid var(--line-strong);
+  padding: 10px 16px; border-radius: 10px; font-size: 13.5px; font-weight: 600; cursor: pointer;
+}
+
+/* Cover TOC Grid */
+.cov-vol { margin-bottom: 20px; }
+.cov-vol-t {
+  font-size: 13px; font-weight: 800; color: var(--jade); letter-spacing: .8px;
+  padding-bottom: 6px; border-bottom: 1px solid var(--line); margin-bottom: 10px;
+}
+.cov-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+@media (max-width: 640px) { .cov-grid { grid-template-columns: 1fr; } }
+.cov-card {
+  text-align: left; background: var(--surface); border: 1px solid var(--line);
+  border-radius: 10px; padding: 13px 14px; cursor: pointer; transition: all .15s; color: var(--ink);
+}
+.cov-card:hover { border-color: var(--accent); transform: translateY(-1px); }
+.cov-card-top { display: flex; justify-content: space-between; font-size: 11px; margin-bottom: 6px; }
+.cov-badge { color: var(--accent); font-weight: 800; }
+.cov-rt { color: var(--muted); }
+.cov-card-t { font-size: 14.5px; font-weight: 800; line-height: 1.38; margin-bottom: 5px; }
+.cov-card-s { font-size: 12.5px; color: var(--ink-2); line-height: 1.5; }
+
+/* Chapter Header & 30s Quick Card */
+.ch-masthead {
+  display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px;
+  font-size: 12px; color: var(--muted); padding-bottom: 10px;
+  border-bottom: 1px solid var(--line); margin-bottom: 16px;
+}
+.ch-vol { color: var(--jade); font-weight: 700; }
+.ch-title {
+  font-size: clamp(22px, 3.6vw, 30px); font-weight: 900; line-height: 1.3;
+  margin-bottom: 10px; display: flex; align-items: baseline; gap: 10px;
+}
+.ch-num {
+  font-size: 14px; font-weight: 800; background: var(--accent); color: #fff;
+  padding: 2px 8px; border-radius: 6px; flex-shrink: 0;
+}
+.ch-subtitle { font-size: 15px; color: var(--ink-2); margin-bottom: 12px; }
+.ch-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 18px; }
+.ch-tag {
+  font-size: 11.5px; font-weight: 600; color: var(--ink-2); background: var(--surface);
+  border: 1px solid var(--line); padding: 2px 9px; border-radius: 99px; cursor: pointer;
+}
+.ch-tag:hover { border-color: var(--accent); color: var(--accent); }
+
+.quick-card {
+  background: var(--surface); border: 1.5px solid var(--line-strong);
+  border-left: 4px solid var(--accent); border-radius: 10px; padding: 14px 16px;
+  margin-bottom: 24px;
+}
+.qc-head { font-size: 12.5px; font-weight: 800; color: var(--accent); margin-bottom: 10px; letter-spacing: .6px; }
+.qc-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+@media (max-width: 640px) { .qc-grid { grid-template-columns: 1fr; } }
+.qc-item {
+  background: var(--paper); border: 1px solid var(--line); border-radius: 8px;
+  padding: 9px 11px; font-size: 13px; line-height: 1.6;
+}
+.qc-item.qc-red { border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); background: var(--accent-soft); }
+.qc-k { display: block; font-size: 11px; font-weight: 800; color: var(--muted); margin-bottom: 3px; }
+.qc-red .qc-k { color: var(--accent); }
+.qc-v { color: var(--ink); }
+
+/* Chapter Body Typography & Selection */
+.chapter-body, .chapter-body p, .chapter-body li, .chapter-body td, .chapter-body h2, .chapter-body .rule-item {
+  user-select: text; -webkit-user-select: text;
+}
+.chapter-body p { margin-bottom: 15px; text-align: justify; color: var(--ink); }
+.chapter-body p.lead-drop::first-letter {
+  float: left; font-size: 2.6em; line-height: .9; font-weight: 900;
+  color: var(--accent); padding: 3px 8px 0 0;
+}
+.sec-h { margin: 30px 0 14px; padding-top: 16px; border-top: 1px solid var(--line); }
+.sec-h span { display: block; font-size: 11.5px; font-weight: 800; color: var(--jade); letter-spacing: 1px; margin-bottom: 4px; }
+.sec-h h2 { font-size: clamp(18px, 2.6vw, 22px); font-weight: 800; line-height: 1.35; color: var(--ink); }
+
+/* Figures (SVGs stay crisp in dark mode via light-paper plate) */
+.fig-box {
+  margin: 20px 0; padding: 12px; border-radius: 10px;
+  background: #fcfaf5; border: 1px solid var(--line-strong);
+}
+.fig-box svg { width: 100%; height: auto; display: block; }
+.fig-cap {
+  margin-top: 8px; padding-top: 8px; border-top: 1px dashed #d8cfc0;
+  font-size: 12px; color: #6e675e; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px;
+}
+
+/* Tables */
+.tbl-wrap {
+  overflow-x: auto; margin: 16px 0 20px; border: 1px solid var(--line-strong);
+  border-radius: 9px; -webkit-overflow-scrolling: touch;
+}
+table { width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 520px; }
+th {
+  background: var(--ink); color: var(--paper); text-align: left;
+  padding: 9px 11px; font-weight: 700;
+}
+html[data-theme="dark"] th { background: #2c2c36; color: #f4f4f6; }
+td {
+  padding: 9px 11px; border-bottom: 1px solid var(--line);
+  vertical-align: top; color: var(--ink-2); line-height: 1.6;
+}
+tr:nth-child(even) td { background: var(--surface); }
+td strong { color: var(--ink); }
+
+/* Rules, Stance, Cases, Details, Sim */
+.rule-list { display: flex; flex-direction: column; gap: 9px; margin: 14px 0 20px; }
+.rule-item {
+  background: var(--surface); border-left: 3.5px solid var(--jade);
+  padding: 10px 13px; border-radius: 0 8px 8px 0; font-size: 14px; line-height: 1.65;
+}
+.rule-item b { color: var(--ink); }
+.stance-box {
+  margin: 18px 0; padding: 15px 17px; border-radius: 10px;
+  background: var(--jade-soft); border: 1px solid color-mix(in srgb, var(--jade) 32%, transparent);
+}
+.sb-t { font-size: 12.5px; font-weight: 800; color: var(--jade); margin-bottom: 6px; }
+.stance-box p { margin-bottom: 0; font-size: 14px; color: var(--ink); }
+
+.case-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 16px 0 20px; }
+@media (max-width: 680px) { .case-grid { grid-template-columns: 1fr; } }
+.case-card {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 9px; padding: 14px;
+}
+.c-tag {
+  display: inline-block; font-size: 11px; font-weight: 700; color: var(--jade);
+  background: var(--jade-soft); padding: 2px 8px; border-radius: 99px; margin-bottom: 7px;
+}
+.case-card h4 { font-size: 14.5px; font-weight: 800; margin-bottom: 6px; }
+.case-card p { font-size: 13px; margin-bottom: 0; color: var(--ink-2); text-align: left; }
+
+.fold-box {
+  margin: 18px 0; border: 1px solid var(--line-strong); border-radius: 9px;
+  background: var(--surface); overflow: hidden;
+}
+.fold-box summary {
+  padding: 11px 14px; font-size: 13.5px; font-weight: 700; cursor: pointer;
+  color: var(--ink); list-style: none;
+}
+.fold-body { padding: 0 16px 14px; font-size: 13.5px; color: var(--ink-2); }
+.fold-body ul { padding-left: 18px; margin-top: 6px; }
+.fold-body li { margin-bottom: 6px; }
+
+/* Interactive Simulator in Ch10 */
+.sim-box {
+  margin: 18px 0; padding: 16px; border-radius: 10px;
+  background: var(--surface); border: 1px solid var(--line-strong);
+}
+.sim-tabs { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; }
+.sim-tab {
+  border: 1px solid var(--line-strong); background: var(--paper); color: var(--ink-2);
+  font-size: 12.5px; font-weight: 700; padding: 6px 11px; border-radius: 8px; cursor: pointer;
+}
+.sim-tab.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+.sim-panel { display: none; background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 14px; }
+.sim-panel.active { display: block; }
+.sim-meta { font-size: 12.5px; color: var(--jade); margin-bottom: 8px; }
+.sim-panel p { font-size: 13.5px; margin-bottom: 8px; }
+.sim-brake {
+  margin-bottom: 0 !important; padding: 8px 10px; border-radius: 6px;
+  background: var(--accent-soft); color: var(--accent) !important;
+}
+
+.coda-card {
+  margin-top: 26px; padding: 20px 22px; border-radius: 10px;
+  background: #22201e; color: #f4f1ea;
+}
+.coda-k { font-size: 11.5px; font-weight: 800; letter-spacing: 2px; color: #ffd99b; margin-bottom: 8px; }
+.coda-card p { color: #f4f1ea; font-size: 14.5px; margin-bottom: 10px; }
+.coda-card p:last-child { margin-bottom: 0; }
+.coda-card strong { color: #ffd99b; }
+
+/* Bottom Pagination Bar */
+.bottom-bar {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 780;
+  background: var(--paper); border-top: 1px solid var(--line);
+  padding: 8px 14px calc(8px + env(safe-area-inset-bottom));
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+}
+.nav-btn {
+  border: 1px solid var(--line-strong); background: var(--paper); color: var(--ink);
+  font-size: 13px; font-weight: 700; padding: 7px 14px; border-radius: 8px;
+  cursor: pointer; white-space: nowrap;
+}
+.nav-btn:disabled { opacity: .38; cursor: not-allowed; }
+.prog-wrap { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 0; }
+.prog-text { font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.prog-track { width: 100%; max-width: 280px; height: 5px; background: var(--surface); border-radius: 99px; overflow: hidden; }
+.prog-fill { height: 100%; background: var(--accent); width: 0%; transition: width .2s; }
+
+/* Drawers (TOC & Notes) */
+.backdrop {
+  display: none; position: fixed; inset: 0; z-index: 840;
+  background: rgba(0, 0, 0, .42); backdrop-filter: blur(2px);
+}
+.backdrop.open { display: block; }
+.drawer {
+  position: fixed; top: 0; bottom: 0; width: min(360px, 88vw); z-index: 860;
+  background: var(--paper); display: flex; flex-direction: column;
+  transition: transform .22s ease; box-shadow: var(--shadow);
+}
+.drawer-left { left: 0; transform: translateX(-100%); border-right: 1px solid var(--line); }
+.drawer-right { right: 0; transform: translateX(100%); border-left: 1px solid var(--line); }
+.drawer.open { transform: translateX(0); }
+.drawer-head {
+  padding: 14px 16px; border-bottom: 1px solid var(--line);
+  display: flex; align-items: center; justify-content: space-between;
+}
+.drawer-head h3 { font-size: 15px; font-weight: 800; }
+.drawer-close {
+  border: none; background: var(--surface); color: var(--ink); width: 30px; height: 30px;
+  border-radius: 8px; font-size: 16px; cursor: pointer;
+}
+.drawer-body { flex: 1; overflow-y: auto; padding: 12px; }
+.drawer-foot {
+  padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--line); display: flex; gap: 8px; flex-wrap: wrap;
+}
+.toc-vol { font-size: 11.5px; font-weight: 800; color: var(--jade); margin: 12px 4px 6px; }
+.toc-item {
+  width: 100%; text-align: left; border: 1px solid transparent; background: transparent;
+  padding: 9px 10px; border-radius: 8px; cursor: pointer; display: flex; gap: 9px;
+  align-items: flex-start; color: var(--ink); margin-bottom: 3px;
+}
+.toc-item:hover { background: var(--surface); }
+.toc-item.active { background: var(--accent-soft); border-color: var(--accent); }
+.toc-num { font-size: 11.5px; font-weight: 800; color: var(--accent); min-width: 22px; padding-top: 2px; }
+.toc-main { display: flex; flex-direction: column; gap: 2px; }
+.toc-t { font-size: 13.5px; font-weight: 700; line-height: 1.35; }
+.toc-sub { font-size: 11.5px; color: var(--muted); }
+
+/* Search Modal */
+.modal-wrap {
+  display: none; position: fixed; inset: 0; z-index: 920;
+  background: rgba(0, 0, 0, .5); backdrop-filter: blur(3px);
+  align-items: flex-start; justify-content: center; padding: 48px 12px 20px;
+}
+.modal-wrap.open { display: flex; }
+.search-modal {
+  width: min(720px, 100%); max-height: calc(100vh - 76px);
+  background: var(--paper); border: 1px solid var(--line-strong); border-radius: 14px;
+  display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 22px 50px rgba(0,0,0,.3);
+}
+.sm-top {
+  padding: 12px 14px; border-bottom: 1px solid var(--line);
+  display: flex; align-items: center; gap: 8px;
+}
+.sm-top input {
+  flex: 1; border: 1.5px solid var(--line-strong); background: var(--bg); color: var(--ink);
+  padding: 10px 12px; border-radius: 9px; font-size: 15px; outline: none;
+}
+.sm-top input:focus { border-color: var(--accent); }
+.sm-chips {
+  padding: 9px 14px; border-bottom: 1px solid var(--line); background: var(--surface);
+  display: flex; flex-wrap: wrap; gap: 6px;
+}
+.sm-meta {
+  padding: 7px 14px; font-size: 12px; color: var(--muted); border-bottom: 1px solid var(--line);
+  display: flex; justify-content: space-between;
+}
+.sm-results { flex: 1; overflow-y: auto; padding: 10px 14px; }
+.sr-card {
+  border: 1px solid var(--line); background: var(--paper); border-radius: 10px;
+  padding: 11px 13px; margin-bottom: 9px; cursor: pointer; transition: all .14s;
+}
+.sr-card:hover { border-color: var(--accent); background: var(--surface); }
+.sr-head { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 5px; font-size: 12px; }
+.sr-ch { color: var(--accent); font-weight: 800; }
+.sr-kind { color: var(--jade); font-weight: 700; }
+.sr-snip { font-size: 13.5px; color: var(--ink-2); line-height: 1.6; }
+.sr-snip mark { background: #fde047; color: #18181b; padding: 0 2px; border-radius: 3px; font-weight: 700; }
+.sr-empty { text-align: center; padding: 34px 12px; color: var(--muted); font-size: 14px; }
+
+/* Flash locate highlight */
+@keyframes locatePulse {
+  0% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.7); background: rgba(253, 224, 71, 0.35); }
+  70% { box-shadow: 0 0 0 10px rgba(245, 158, 11, 0); background: rgba(253, 224, 71, 0.22); }
+  100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0); }
+}
+.locate-flash { animation: locatePulse 1.2s ease 2; border-radius: 6px; }
+
+/* Highlights & Annotation Dock */
+.ebook-mark { border-radius: 3px; padding: 0 1px; cursor: pointer; }
+.hl-yellow { background: rgba(253, 224, 71, 0.45); }
+.hl-green { background: rgba(134, 239, 172, 0.42); }
+.hl-blue { background: rgba(147, 197, 253, 0.45); }
+.hl-pink { background: rgba(249, 168, 212, 0.45); }
+.hl-wave { background: transparent; text-decoration: underline wavy #dc2626 1.8px; text-underline-offset: 3px; }
+.ebook-mark.has-note::after { content: "📝"; font-size: 0.78em; margin-left: 2px; }
+
+/* Paragraph annotation mode */
+body.para-mode-on .chapter-body p,
+body.para-mode-on .chapter-body .rule-item {
+  user-select: none; -webkit-user-select: none;
+  border: 1px dashed var(--line-strong); border-radius: 8px;
+  padding: 10px 12px; position: relative; cursor: pointer;
+}
+body.para-mode-on .chapter-body p::before,
+body.para-mode-on .chapter-body .rule-item::before {
+  content: "批注"; position: absolute; top: 4px; right: 6px;
+  font-size: 10px; font-weight: 700; color: var(--accent);
+  background: var(--accent-soft); padding: 1px 6px; border-radius: 99px;
+}
+
+/* Fixed Bottom Annotation Dock */
+#anno-dock {
+  display: none; position: fixed; bottom: 0; left: 0; right: 0; z-index: 900;
+  background: var(--paper); border-top: 2px solid var(--accent);
+  padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+  box-shadow: 0 -8px 24px rgba(0,0,0,.18);
+  align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px;
+}
+#anno-dock.open { display: flex; }
+.swatch {
+  width: 28px; height: 28px; border-radius: 50%; border: 2px solid var(--line-strong);
+  cursor: pointer; display: inline-flex; align-items: center; justify-content: center; font-size: 13px;
+}
+.dock-btn {
+  border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink);
+  font-size: 12.5px; font-weight: 700; padding: 6px 12px; border-radius: 8px; cursor: pointer;
+}
+.dock-btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+/* Note Editor Modal & Confirm Modal */
+.dialog-box {
+  width: min(460px, 100%); background: var(--paper); border: 1px solid var(--line-strong);
+  border-radius: 14px; padding: 18px; box-shadow: 0 20px 44px rgba(0,0,0,.3);
+  margin-top: 12vh;
+}
+.dialog-box h4 { font-size: 15.5px; font-weight: 800; margin-bottom: 8px; }
+.dialog-quote {
+  font-size: 12.5px; color: var(--ink-2); background: var(--surface);
+  border-left: 3px solid var(--accent); padding: 8px 10px; border-radius: 4px;
+  margin-bottom: 10px; max-height: 76px; overflow-y: auto;
+}
+.dialog-box textarea {
+  width: 100%; min-height: 96px; padding: 10px; border-radius: 8px;
+  border: 1.5px solid var(--line-strong); background: var(--bg); color: var(--ink);
+  font-size: 14px; font-family: inherit; resize: vertical; margin-bottom: 12px;
+}
+.dialog-actions { display: flex; justify-content: flex-end; gap: 8px; }
+
+/* Notes Drawer Cards */
+.note-card {
+  border: 1px solid var(--line); background: var(--surface); border-radius: 9px;
+  padding: 10px 12px; margin-bottom: 10px;
+}
+.nc-quote { font-size: 12.5px; color: var(--ink-2); border-left: 3px solid var(--accent); padding-left: 8px; margin-bottom: 6px; }
+.nc-text { font-size: 13.5px; color: var(--ink); margin-bottom: 8px; }
+.nc-foot { display: flex; justify-content: space-between; align-items: center; font-size: 11.5px; color: var(--muted); }
+.nc-ops { display: flex; gap: 6px; }
+.nc-ops button {
+  border: 1px solid var(--line-strong); background: var(--paper); color: var(--ink-2);
+  font-size: 11.5px; padding: 2px 7px; border-radius: 6px; cursor: pointer;
+}
+
+/* Toast */
+#toast {
+  position: fixed; top: 68px; left: 50%; transform: translateX(-50%) translateY(-10px);
+  z-index: 980; background: #18181b; color: #fff; font-size: 13px; font-weight: 600;
+  padding: 8px 16px; border-radius: 99px; opacity: 0; pointer-events: none;
+  transition: all .22s; box-shadow: 0 8px 24px rgba(0,0,0,.28);
+}
+#toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* v3.0 Interactive Veto Gate & Yaohai Role Filter */
+.veto-box {
+  margin: 18px 0;
+  padding: 16px;
+  border-radius: 12px;
+  background: var(--surface);
+  border: 1.5px solid var(--line-strong);
+}
+.veto-head {
+  font-size: 14.5px;
+  font-weight: 800;
+  color: var(--accent);
+  margin-bottom: 4px;
+}
+.veto-sub {
+  font-size: 12.5px;
+  color: var(--muted);
+  margin: 0 0 10px 0 !important;
+}
+.veto-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.veto-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 9px 11px;
+  border-radius: 8px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  font-size: 13.5px;
+  line-height: 1.5;
+  cursor: pointer;
+}
+.veto-item input {
+  margin-top: 3px;
+  width: 16px;
+  height: 16px;
+  accent-color: var(--jade);
+  flex-shrink: 0;
+}
+.veto-result {
+  margin-top: 12px;
+  padding: 11px 13px;
+  border-radius: 8px;
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.55;
+  background: var(--paper);
+  border-left: 4px solid var(--muted);
+  color: var(--ink);
+}
+.veto-result.res-go { border-left-color: var(--jade); background: var(--jade-soft); color: var(--jade); }
+.veto-result.res-warn { border-left-color: var(--amber); background: var(--amber-soft); color: var(--amber); }
+.veto-result.res-stop { border-left-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+
+.role-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 14px 0 16px;
+}
+.rf-btn {
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: var(--paper);
+  color: var(--ink-2);
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all .15s ease;
+}
+.rf-btn.active {
+  background: var(--jade);
+  border-color: var(--jade);
+  color: #ffffff;
+}
+.role-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.role-card {
+  padding: 14px 15px;
+  border-radius: 11px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  box-shadow: 0 2px 10px -6px rgba(0,0,0,0.08);
+}
+.role-card.hidden-rc { display: none; }
+.rc-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.rc-dept {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--muted);
+}
+.rc-badge {
+  font-size: 11px;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+.rc-st-demo { background: var(--jade-soft); color: var(--jade); }
+.rc-st-verified { background: var(--amber-soft); color: var(--amber); }
+.rc-st-H { background: var(--accent-soft); color: var(--accent); }
+.rc-title {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--ink);
+  margin-bottom: 4px;
+}
+.rc-scene {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+.rc-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+.rc-div {
+  margin-top: 3px;
+  padding-top: 6px;
+  border-top: 1px dashed var(--line);
+  color: var(--ink);
+}
+
+</style>
+</head>
+<body>
+<div id="wx-banner">
+<span>检测到微信本地打开，建议点右上角「在浏览器中打开」以获得完整检索与导出体验</span>
+<button onclick="this.parentElement.style.display='none'">知道了</button>
+</div>
+<header class="topbar">
+<div class="tb-left">
+<button class="tb-btn" onclick="openDrawer('toc')">☰ <span class="hide-sm">目录</span></button>
+<button class="tb-btn search-trigger" onclick="openSearch()" title="快捷键 / 或 Ctrl+K">🔍 检索</button>
+<button class="tb-btn hide-sm" onclick="goPage(0)">🏠 首页</button>
+</div>
+<div class="tb-right">
+<div aria-label="护眼主题" class="seg-group" role="group">
+<button class="seg-btn active" data-t="xuan" onclick="setTheme('xuan')">宣纸</button>
+<button class="seg-btn" data-t="white" onclick="setTheme('white')">纯白</button>
+<button class="seg-btn" data-t="dark" onclick="setTheme('dark')">夜间</button>
+</div>
+<button class="tb-btn hide-sm" onclick="adjFont(-1)">A-</button>
+<button class="tb-btn hide-sm" onclick="adjFont(1)">A+</button>
+<button class="tb-btn" id="btn-para" onclick="toggleParaMode()" title="段落点击批注模式">✏️<span class="hide-sm">段落</span></button>
+<button class="tb-btn" onclick="openDrawer('notes')">📑<span class="hide-sm">笔记</span> <span class="tb-badge" id="note-count">0</span></button>
+</div>
+</header>
+<main class="reader-shell" id="reader-shell">
+<!-- Cover Page (Page 0) -->
+<section class="page active" data-page="0" id="page-0">
+<div class="cover-hero">
+<div class="seal">势道法术器</div>
+<div class="cov-kicker">OPC × FDE · 掌上业务实战手册 v3.0（行动指南与案例融合版）</div>
+<h1 class="cov-title serif">FDE 企业 AI 落地与业务语义工程</h1>
+<p class="cov-desc">正式融合《2027 全周期实战行动指南》、一线 P-01~P-08 交付实证、曜海跨境 32 人岗位诊断与三大关停反例：6 卷 14 篇实战篇 + 14 张高清内联 SVG + 掌上 Q0 速判器与岗位四态筛选器 + 全文同义词检索。</p>
+<div class="cov-stats">
+<span class="cov-pill">📚 6 卷 · 14 篇行动与实证</span>
+<span class="cov-pill">🖼️ 14 张高清内联 SVG 架构图</span>
+<span class="cov-pill">🔍 全文 + 同义词毫秒检索</span>
+<span class="cov-pill">✍️ 钟广锐（mzatun）</span>
+</div>
+<div class="cov-search-bar">
+<input id="cover-search-input" onkeydown="if(event.key==='Enter') openSearchWith(this.value)" placeholder="输入关键词秒查：如 行动指南 / 轻契约 / 90天快照 / 曜海跨境 / 关停 / 合同五句…" type="search"/>
+<button onclick="openSearchWith(document.getElementById('cover-search-input').value)">🔍 检索</button>
+</div>
+<div class="chip-row"><button class="q-chip" onclick="openSearchWith(" 三张硬签字")"="" 行动指南="">⚡ 2027 行动指南</button><button class="q-chip" onclick="openSearchWith(" 本体税")"="" 轻契约="" 重本体="">📐 三档选型矩阵</button><button class="q-chip" onclick="openSearchWith(" 减法剔除")"="" 曜海跨境="">🎯 曜海跨境 32人诊断</button><button 50万="" 80万")"="" class="q-chip" onclick="openSearchWith(" 关停="">💥 三大关停反例</button><button 50.0")"="" class="q-chip" onclick="openSearchWith(" 价签="" 报价="">💰 见客户报价与工时</button><button class="q-chip" onclick="openSearchWith(" 合同五句="" 否决门")"="" 红线="">🛑 合同五句与红线</button><button class="q-chip" onclick="openSearchWith(" 代码轨="" 固化")"="" 模型轨="">⚖️ 80/20 双轨判据</button><button 90天="" class="q-chip" onclick="openSearchWith(" p-01")"="" 快照="">⏱️ 90天快照与P-01</button><button class="q-chip" itbp")"="" onclick="openSearchWith(" 一起做="" 带着做="">🤝 三段陪练与ITBP</button><button class="q-chip" onclick="openSearchWith(" 偷偷用")"="" 规则a="" 责任="">🏛️ 责任铁律与激励</button></div>
+<div class="cov-actions">
+<button class="btn-primary" onclick="goPage(1)">⚡ 直达 2027 全周期行动指南</button>
+<button class="btn-outline" onclick="goPage(13)">🎯 曜海跨境 32 人岗位诊断样板</button>
+<button class="btn-outline" onclick="goPage(14)">💥 三大关停反例与责任制度</button>
+</div>
+</div>
+<div class="cov-vol"><div class="cov-vol-t">卷首 · 行动总纲：一页打通立项、落地与续费</div><div class="cov-grid">
+<button class="cov-card" onclick="goPage(1)"><div class="cov-card-top"><span class="cov-badge">00 · 总纲 · 2027 实战</span><span class="cov-rt">7 分钟</span></div><div class="cov-card-t">双师 OPC × FDE 全周期实战行动指南（2027 总纲）</div><div class="cov-card-s">把商业经营骨架、工程轻契约抓手与客户三段陪练焊成一张可随身照做的作战地图</div></button>
+</div></div>
+<div class="cov-vol"><div class="cov-vol-t">卷一 · 势与道：语义主权与经济账</div><div class="cov-grid">
+<button class="cov-card" onclick="goPage(2)"><div class="cov-card-top"><span class="cov-badge">01 · 道 · 主权底座</span><span class="cov-rt">6 分钟</span></div><div class="cov-card-t">语义的所有权：企业数智化与 AI 智能体建设</div><div class="cov-card-s">模型会通缩，唯有沉淀在企业内部的业务语义、判定规则与验收闸门永远复利</div></button>
+<button class="cov-card" onclick="goPage(3)"><div class="cov-card-top"><span class="cov-badge">02 · 道 · 账单意识</span><span class="cov-rt">4 分钟</span></div><div class="cov-card-t">把“智能效率”算成一本经济账</div><div class="cov-card-s">别跟老板聊 Token 和参数量，用四维价值罗盘与月度对账单把技术翻译成利润</div></button>
+</div></div>
+<div class="cov-vol"><div class="cov-vol-t">卷二 · 势与法：现场调研与 2027 错位突围</div><div class="cov-grid">
+<button class="cov-card" onclick="goPage(4)"><div class="cov-card-top"><span class="cov-badge">03 · 法 · 双轨判据</span><span class="cov-rt">6 分钟</span></div><div class="cov-card-t">落地最后一公里：企业 AI 深度调研与双轨判据</div><div class="cov-card-s">卡住企业的三个非技术因素排在前三，模型技术只排第四；80% 交给代码轨，20% 留给模型轨</div></button>
+<button class="cov-card" onclick="goPage(5)"><div class="cov-card-top"><span class="cov-badge">04 · 势 · 错位卡位</span><span class="cov-rt">6 分钟</span></div><div class="cov-card-t">2027 实践研判：大厂 0–80 与县域腰部 80–99 错位突围</div><div class="cov-card-s">直面自家“三大零样本缺口”，从一次性工具单转向双轨语义治理与校企供需护城河</div></button>
+</div></div>
+<div class="cov-vol"><div class="cov-vol-t">卷三 · 法与术：双段商业方案、报价与 0 号 ITBP 驻场</div><div class="cov-grid">
+<button class="cov-card" onclick="goPage(6)"><div class="cov-card-top"><span class="cov-badge">05 · 法 · 真伪分水岭</span><span class="cov-rt">5 分钟</span></div><div class="cov-card-t">真 FDE 实战解构：分水岭、四步落地与“三不”边界</div><div class="cov-card-s">为什么 85.7% 的企业困在“用了但没用好”？划清真 FDE 与传统外包、伪 FDE 的生死线</div></button>
+<button class="cov-card" onclick="goPage(7)"><div class="cov-card-top"><span class="cov-badge">06 · 法 · 双线模型</span><span class="cov-rt">5 分钟</span></div><div class="cov-card-t">外联 FDE × 内培 ITBP：双线模型与 60 天验证</div><div class="cov-card-s">把交接对象从“文档”变成“人”，用内培 ITBP 补齐 FDE 一次性收入与撤场孤儿的三个洞</div></button>
+<button class="cov-card" onclick="goPage(8)"><div class="cov-card-top"><span class="cov-badge">07 · 术 · 成交与红线</span><span class="cov-rt">7 分钟</span></div><div class="cov-card-t">FDE 业务方案 v2.0：三张价签、八步 SOP 与十二条红线</div><div class="cov-card-s">掌上最高频速查篇：客户 A/B 分层、三张并存价签、八步交付与十二条不可逾越的绝对红线</div></button>
+<button class="cov-card" onclick="goPage(9)"><div class="cov-card-top"><span class="cov-badge">08 · 术 · 驻场协议</span><span class="cov-rt">4 分钟</span></div><div class="cov-card-t">专家兼职形态：0 号 ITBP 驻场服务定义</div><div class="cov-card-s">半个全职 ITBP 的钱，买一个双师专家 + 帮企业长出一个未来接班人</div></button>
+</div></div>
+<div class="cov-vol"><div class="cov-vol-t">卷四 · 术与器：场景落地与 Harness 工程闭环</div><div class="cov-grid">
+<button class="cov-card" onclick="goPage(10)"><div class="cov-card-top"><span class="cov-badge">09 · 术与器 · 现场工程</span><span class="cov-rt">5 分钟</span></div><div class="cov-card-t">场景落地五步闭环：隔离沙箱、标杆实战与四条铁律</div><div class="cov-card-s">从“调模型”到“跑 Agent”，用云沙箱、状态记忆和组织上下文扛住真实脏数据</div></button>
+</div></div>
+<div class="cov-vol"><div class="cov-vol-t">卷五 · 道与器：双师闭环、随时态与个人思维 OS</div><div class="cov-grid">
+<button class="cov-card" onclick="goPage(11)"><div class="cov-card-top"><span class="cov-badge">10 · 道与器 · 双师心法</span><span class="cov-rt">7 分钟</span></div><div class="cov-card-t">在“假设”与“账单”之间：双师闭环、随时态与思维 OS v2.0</div><div class="cov-card-s">科学求真 × 技术求能 × 工程求值；思维肌肉常开、体力承诺关紧，用 1+1+1 路由驾驭多核人生</div></button>
+</div></div>
+<div class="cov-vol"><div class="cov-vol-t">卷六 · 实战案例、岗位诊断与关停反例库</div><div class="cov-grid">
+<button class="cov-card" onclick="goPage(12)"><div class="cov-card-top"><span class="cov-badge">11 · 器 · 实证台账</span><span class="cov-rt">6 分钟</span></div><div class="cov-card-t">一线交付实证台账：P-01 至 P-08 工程样本与双栏复盘</div><div class="cov-card-s">小样本真交付不夸大、不粉饰：用真实工时、错判根因与 90 天快照阻断说话</div></button>
+<button class="cov-card" onclick="goPage(13)"><div class="cov-card-top"><span class="cov-badge">12 · 术 · 岗位诊断</span><span class="cov-rt">6 分钟</span></div><div class="cov-card-t">曜海跨境（32人脱敏）岗位优先 FDE 诊断实操样板</div><div class="cov-card-s">TikTok Shop + Amazon FBA + DTC 出海团队：10 大业务模块、四态核实与主动减法示范</div></button>
+<button class="cov-card" onclick="goPage(14)"><div class="cov-card-top"><span class="cov-badge">13 · 势与道 · 制度防线</span><span class="cov-rt">6 分钟</span></div><div class="cov-card-t">三大真实关停复盘与 2027 组织责任制度设计</div><div class="cov-card-s">50 万客服、80 万搜索框与 3 万平台归零的共同死因，以及破解员工「偷偷用 AI」的制度解法</div></button>
+</div></div>
+</section>
+<section class="page chapter-page" data-ch-id="ch00" data-page="1" data-tags="行动指南 三档矩阵 前置否决门 轻契约四件套 80/20双轨 三段陪练 三张硬签字 合同五句" data-title="双师 OPC × FDE 全周期实战行动指南（2027 总纲）" data-vol="卷首 · 行动总纲：一页打通立项、落地与续费" id="page-1">
+<div class="ch-masthead">
+<span class="ch-vol">卷首 · 行动总纲：一页打通立项、落地与续费</span>
+<span class="ch-layer">总纲 · 2027 实战 · 约 7 分钟</span>
+</div>
+<h1 class="ch-title"><span class="ch-num">00</span>双师 OPC × FDE 全周期实战行动指南（2027 总纲）</h1>
+<p class="ch-subtitle">把商业经营骨架、工程轻契约抓手与客户三段陪练焊成一张可随身照做的作战地图</p>
+<div class="ch-tags"><span class="ch-tag" onclick="openSearchWith('行动指南')">#行动指南</span><span class="ch-tag" onclick="openSearchWith('三档矩阵')">#三档矩阵</span><span class="ch-tag" onclick="openSearchWith('前置否决门')">#前置否决门</span><span class="ch-tag" onclick="openSearchWith('轻契约四件套')">#轻契约四件套</span><span class="ch-tag" onclick="openSearchWith('80/20双轨')">#80/20双轨</span><span class="ch-tag" onclick="openSearchWith('三段陪练')">#三段陪练</span><span class="ch-tag" onclick="openSearchWith('三张硬签字')">#三张硬签字</span><span class="ch-tag" onclick="openSearchWith('合同五句')">#合同五句</span></div>
+<div class="quick-card">
+<div class="qc-head">⚡ 30 秒现场速查卡 · 见客户 / 复盘直接调用</div>
+<div class="qc-grid">
+<div class="qc-item"><span class="qc-k">核心判断</span><span class="qc-v">县域与腰部企业 AI 交付主战场在<strong>二档轻契约</strong>（80%代码轨 + 20%模型轨 + 人工闸口），用<strong>三张硬签字</strong>消灭零样本短板。</span></div>
+<div class="qc-item"><span class="qc-k">一句话口径</span><span class="qc-v">“不买大屏、不卖盲盒，我们先用半天算清痛点账，用轻契约四件套在 2–6 周把一个真流程跑通、判卷签字，再陪你们团队自己接手。”</span></div>
+<div class="qc-item"><span class="qc-k">进场第一问</span><span class="qc-v">这个场景的业务签字验收人是谁？如果 AI 判错了，原来由谁负责，现在仍由谁签字兜底？</span></div>
+<div class="qc-item qc-red"><span class="qc-k">🛑 关联红线</span><span class="qc-v">前置否决门：无甲方签字验收人、不开放真实工位与脏数据、无口径责任人，一律降级调研，绝不签交付单。</span></div>
+</div>
+</div>
+<div class="chapter-body" data-ch="ch00">
+<p class="lead-drop">前两版手册解决了“怎么想”和“怎么谈”的问题，但到了真正背着电脑进厂、进跨境团队或县域政企开会时，最需要一张<strong>不用翻长文、按步骤照着打勾就能防踩坑的作战总纲</strong>。本篇把六份深度复盘与一线实证彻底打通：商业节奏按 <strong>L1→L4 阶梯</strong>走，工程质量靠<strong>二档轻契约四件套 + 90 天快照阻断</strong>锁死，客户交接靠<strong>一起做 → 带着做 → 看着做</strong>三段陪练落账。</p>
+<div class="sec-h"><span>01 · 立项定档（防踩坑前置门）</span><h2>企业 AI 交付三档选型矩阵 + 掌上 Q0 速判器</h2></div>
+<p>多源研究（MIT NANDA / RAND / Gartner / McKinsey / Stanford）方向完全一致：多数企业 AI 项目未产出预期价值，根因排序稳定为<strong>组织准备、数据就绪、部署承接在前，模型技术排第四</strong>。开工前先定档，绝不拿重本体的锤子去敲轻契约的钉子。</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th>决策维度</th><th>一档 · 不做语义</th><th>二档 · 轻契约（OPC 主战场）</th><th>三档 · 重本体</th></tr></thead>
+<tbody>
+<tr><td><strong>适用场景</strong></td><td>个人效率、一次性文案/检索</td><td><strong>跨系统规则判定、合规审核、对账与异常分流</strong></td><td>多部门跨系统联动、高频自动写操作</td></tr>
+<tr><td><strong>核心交付物</strong></td><td>提示词模板或现成工具配置</td><td><strong>rules.csv + 封闭世界校验器 + 标准输出单 + 人工闸口</strong></td><td>六要素本体模型 + Harness 平台 + 审计治理</td></tr>
+<tr><td><strong>典型周期与实测</strong></td><td>1–3 天</td><td>单点 1–2 周 / 流水线 2–6 周（4单实测 50–58h / 3.2–4.2万）</td><td>单点跑通 12 个月后视 ROI 选择性升级</td></tr>
+<tr><td><strong>成本收益门</strong></td><td>低成本随用随停</td><td>客户拿真数据亲手测 / 连续 3 周期自动产出</td><td>须过「本体税三问」：年错损 + 对齐人天 &gt; 建模维护税</td></tr>
+<tr><td><strong>伪 FDE 陷阱</strong></td><td>把通用工具培训包装成转型</td><td>只建知识库不做规则校验与台账输出对齐</td><td>花 80 万搭骨架却无人维护口径（沦为搜索框）</td></tr>
+</tbody>
+</table></div>
+<div class="veto-box" id="veto-tool">
+<div class="veto-head">🧭 掌上交互工具 · 立项「前置否决门 + Q0」5 秒速判器</div>
+<p class="veto-sub">见客户现场点选当前已落实条件，系统即时给出接单/降级/止损建议：</p>
+<div class="veto-list">
+<label class="veto-item"><input class="veto-cb" data-key="owner" onchange="evalVetoGate()" type="checkbox"/><span><b>① 判据与验收责任人明确</b>：甲方已指定具体业务负责人对结果签字负责</span></label>
+<label class="veto-item"><input class="veto-cb" data-key="site" onchange="evalVetoGate()" type="checkbox"/><span><b>② 真实工位与脏数据开放</b>：允许进场看一线操作，并提供脱敏真实错例/台账</span></label>
+<label class="veto-item"><input class="veto-cb" data-key="semantic" onchange="evalVetoGate()" type="checkbox"/><span><b>③ 首期语义边界可书面确认</b>：能用 1 页纸写清核心口径、禁止事项与 20 题评测基准</span></label>
+<label class="veto-item"><input class="veto-cb" data-key="roi" onchange="evalVetoGate()" type="checkbox"/><span><b>④ 痛点账算得过本体税</b>：四维罗盘（省钱/提速/靠谱/覆盖）可量化且频次足够</span></label>
+<label class="veto-item"><input class="veto-cb" data-key="handover" onchange="evalVetoGate()" type="checkbox"/><span><b>⑤ 具备内部接手种子人选</b>：甲方有业务/IT 骨干愿意参与「一起做→带着做→看着做」</span></label>
+</div>
+<div class="veto-result" id="veto-result">👆 请勾选现场已确认项，实时生成立项策略判定。</div>
+</div>
+<div class="sec-h"><span>02 · 现场诊断与工程落地</span><h2>双路径收敛 × 80/20 双轨 × 轻契约四件套</h2></div>
+<div class="rule-list">
+<div class="rule-item"><b>第一步 · 岗位四态诊断与主动减法</b>：进场直接下沉到岗位画「输入 → 决策 → 输出 → 下游」，现场打标 <strong>〔H〕待核实 / ✓ 已核实 / ★ Demo 候选 / ✕ 减法剔除</strong>。把强情绪、实物拆箱、高额仲裁坚持人做，火力集中打高噪高重复的 Demo 候选。</div>
+<div class="rule-item"><b>第二步 · 流程 + 口径双路径收敛</b>：业务侧从一线老员工一句「这单一看就不对劲」追问三句——<strong>哪一项不对、多少算不对、依据哪条规定</strong>；数据侧对齐 ERP/MES/平台账单异构字段，最终收敛到唯一输出单。</div>
+<div class="rule-item"><b>第三步 · 80% 代码轨 + 20% 模型轨 + 固化单向阀</b>：精确规则、空值报错、公式核算一律由 AI 编程生成确定性代码运行（边际算力近零，根治 Token 占 80% 成本的算力反噬）；动态模糊推理才调模型，且跑稳的模式单向固化为代码。</div>
+<div class="rule-item"><b>第四步 · 规则防过期 + 15–30 分钟切段 + 人工闸口</b>：每条规则带版本、<code>basis</code>、外部快照号（<strong>超 90 天直接阻断</strong>）、<code>change_log</code> 与旧规停用不删；长任务按 15–30 分钟可靠窗口切段；写操作与最终放行必设人工闸口并考核人工复核率。</div>
+</div>
+<div class="sec-h"><span>03 · 陪练验收与年度硬签字</span><h2>三段陪练焊进 L2→L3→L4，2027 消灭三大零样本</h2></div>
+<p>2026 年复盘暴露出三大零样本短板：<strong>合同级 G1 判卷（20 过 18）、次单自跑工时 ≤ 首单 60%、L4 年度托管费均为 0</strong>。2027 年全部围绕三张硬签字推进，并用 30/60/90 天三闸门守住底线：</p>
+<div class="fig-box">
+<svg aria-label="2027双师OPC与FDE全周期闭环与三张硬签字路线图" role="img" viewbox="0 0 760 305">
+<defs>
+<marker id="m12-arr" markerheight="6" markerwidth="6" orient="auto" refx="8" refy="5" viewbox="0 0 10 10">
+<path d="M2 1L8 5L2 9" fill="none" stroke="#1d6a5c" stroke-linecap="round" stroke-width="1.8"></path>
+</marker>
+<marker id="m12-red" markerheight="6" markerwidth="6" orient="auto" refx="8" refy="5" viewbox="0 0 10 10">
+<path d="M2 1L8 5L2 9" fill="none" stroke="#a83226" stroke-linecap="round" stroke-width="1.8"></path>
+</marker>
+</defs>
+<rect fill="#fcfaf5" height="289" rx="12" stroke="#dfd6c5" stroke-width="1.2" width="744" x="8" y="8"></rect>
+<text fill="#22201e" font-size="13.5" font-weight="800" x="26" y="34">图 12 · 2027 双师 OPC × FDE 全周期实战路线与「三张硬签字」门控</text>
+<text fill="#7a746c" font-size="11" text-anchor="end" x="734" y="34">商业阶梯 × 三段陪练 × 30/60/90 天闸门</text>
+<!-- Stage 1: L1 -->
+<rect fill="#fdf8ec" height="148" rx="9" stroke="#d6b46b" stroke-width="1.2" width="158" x="24" y="52"></rect>
+<text fill="#9a5c12" font-size="12" font-weight="800" x="36" y="74">L1 · 立项定档</text>
+<text fill="#22201e" font-size="10.5" font-weight="700" x="36" y="92">0.5 天免费体检</text>
+<text fill="#5c564f" font-size="10.2" x="36" y="110">• 前置否决门 / Q0四问</text>
+<text fill="#5c564f" font-size="10.2" x="36" y="126">• 三档选型（主切二档）</text>
+<text fill="#5c564f" font-size="10.2" x="36" y="142">• 岗位四态与减法剔除</text>
+<text fill="#5c564f" font-size="10.2" x="36" y="158">• 开工语义确认留字</text>
+<rect fill="#f6e7c5" height="21" rx="4" width="138" x="34" y="170"></rect>
+<text fill="#9a5c12" font-size="10" font-weight="700" text-anchor="middle" x="103" y="184">无签字验收人 = 降级调研</text>
+<line marker-end="url(#m12-arr)" stroke="#1d6a5c" stroke-width="1.8" x1="184" x2="204" y1="126" y2="126"></line>
+<!-- Stage 2: L2 -->
+<rect fill="#eef6f3" height="148" rx="9" stroke="#8eb8ad" stroke-width="1.3" width="166" x="208" y="52"></rect>
+<text fill="#1d6a5c" font-size="12" font-weight="800" x="220" y="74">Q1 · L2 首场景（2–8万）</text>
+<text fill="#22201e" font-size="10.5" font-weight="700" x="220" y="92">陪练①：一起做</text>
+<text fill="#5c564f" font-size="10.2" x="220" y="110">• 80%代码轨 + 20%模型轨</text>
+<text fill="#5c564f" font-size="10.2" x="220" y="126">• 轻契约四件套 + 90天阻断</text>
+<text fill="#5c564f" font-size="10.2" x="220" y="142">• 15–30分钟切段 + 人工闸口</text>
+<text fill="#5c564f" font-size="10.2" x="220" y="158">• 30天看复核率与判据引用</text>
+<rect fill="#1d6a5c" height="21" rx="4" width="146" x="218" y="170"></rect>
+<text fill="#ffffff" font-size="10" font-weight="700" text-anchor="middle" x="291" y="184">硬签字①：G1判卷20过18</text>
+<line marker-end="url(#m12-arr)" stroke="#1d6a5c" stroke-width="1.8" x1="376" x2="396" y1="126" y2="126"></line>
+<!-- Stage 3: L3 -->
+<rect fill="#eef6f3" height="148" rx="9" stroke="#8eb8ad" stroke-width="1.3" width="166" x="400" y="52"></rect>
+<text fill="#1d6a5c" font-size="12" font-weight="800" x="412" y="74">Q2 · L3 交接（3–6万）</text>
+<text fill="#22201e" font-size="10.5" font-weight="700" x="412" y="92">陪练②③：带着做→看着做</text>
+<text fill="#5c564f" font-size="10.2" x="412" y="110">• 甲方接手人独立跑通全流</text>
+<text fill="#5c564f" font-size="10.2" x="412" y="126">• 次单自跑工时 ≤ 首单60%</text>
+<text fill="#5c564f" font-size="10.2" x="412" y="142">• 60天看错误/返工基线</text>
+<text fill="#5c564f" font-size="10.2" x="412" y="158">• 60天不达标坚决止损</text>
+<rect fill="#1d6a5c" height="21" rx="4" width="146" x="410" y="170"></rect>
+<text fill="#ffffff" font-size="10" font-weight="700" text-anchor="middle" x="483" y="184">硬签字②：L3换人可跑单</text>
+<line marker-end="url(#m12-red)" stroke="#a83226" stroke-width="1.8" x1="568" x2="588" y1="126" y2="126"></line>
+<!-- Stage 4: L4 -->
+<rect fill="#fdf2ef" height="148" rx="9" stroke="#d89d95" stroke-width="1.3" width="144" x="592" y="52"></rect>
+<text fill="#a83226" font-size="12" font-weight="800" x="604" y="74">Q3 · L4 年费</text>
+<text fill="#22201e" font-size="10.5" font-weight="700" x="604" y="92">2–4 万/年 托管</text>
+<text fill="#5c564f" font-size="10.2" x="604" y="110">• 连续3期月度对账单</text>
+<text fill="#5c564f" font-size="10.2" x="604" y="126">• 90天本体税落年度账</text>
+<text fill="#5c564f" font-size="10.2" x="604" y="142">• 规则巡检与国标补规</text>
+<text fill="#5c564f" font-size="10.2" x="604" y="158">• 吃20–30%信任预算</text>
+<rect fill="#a83226" height="21" rx="4" width="124" x="602" y="170"></rect>
+<text fill="#ffffff" font-size="10" font-weight="700" text-anchor="middle" x="664" y="184">硬签字③：首份L4年费</text>
+<!-- Bottom Dual-Teacher Loop -->
+<rect fill="#ffffff" height="68" rx="9" stroke="#d5cbb8" stroke-width="1.2" width="712" x="24" y="214"></rect>
+<text fill="#22201e" font-size="11.5" font-weight="800" x="38" y="236">双师教学回流与梯队爬坡（严守高校合规四红线）</text>
+<text fill="#4b4640" font-size="10.8" x="38" y="256">梯队爬坡：2/10（脱敏复现） → 4/10（实验课铁三角2.0） → 6/10（正规校企实习跟班） → 企业内部 ITBP</text>
+<text fill="#1d6a5c" font-size="10.5" font-weight="700" x="38" y="273">五段闭环：① 教学发现 → ② 科研验证 → ③ 工程固化 → ④ 企业交付 → ⑤ 脱敏回流教学（每例必写可借鉴/不可照搬双栏）</text>
+</svg>
+<div class="fig-cap"><span>图 12 · 2027 全周期实战路线、三段陪练与三张硬签字门控</span><span>目标：吃下 20%–30% 信任预算</span></div></div>
+<div class="sec-h"><span>04 · 随身红线卡</span><h2>开工、签约与高校双师不可逾越的五组底线</h2></div>
+<div class="rule-list">
+<div class="rule-item"><b>责任归属两条铁律</b>：规则 A——原来谁负责，Agent 化后<strong>仍由谁负责</strong>；规则 B——岗位已取消则由<strong>批准该数字人投产的组织岗位</strong>负责；签字人必须具备验证该输出的能力，杜绝形式签字。</div>
+<div class="rule-item"><b>五句敢写进合同的话</b>：① 不承诺裁员人数与未经实测效果数字；② 不接无明确甲方签字验收人的项目；③ 需求变更书面确认并另报价；④ 数据不出客户环境，源码/文档/培训全交付；⑤ 结束后不绑架常驻，维护按年按需。</div>
+<div class="rule-item"><b>五不做止损铁律</b>：不接无现场盲盒单、不做通用红海工具、不卖低价通用培训、不承诺固定 ROI、不同时开多条 L3 养成线。</div>
+<div class="rule-item"><b>交付六条底线</b>：先确认语义再动手、正文零制作痕迹、先读内容再定形式、强烈否定即停工（先复述再改）、成果即证据（不拿演示当经营、不拿文件数充成果数、不把方案说成上线）、能力即契约。</div>
+<div class="rule-item"><b>高校双师合规四红线</b>：商业交付书面报备并以合规主体开票、学生参与走正规校企实习基地、绝不借学校名义招生收费、绝不把学生当廉价交付劳力。</div>
+</div>
+</div>
+</section>
+<section class="page chapter-page" data-ch-id="ch01" data-page="2" data-tags="语义所有权 六要素本体 三处悬空 G1-G3闸门 合同底线 Core-1" data-title="语义的所有权：企业数智化与 AI 智能体建设" data-vol="卷一 · 势与道：语义主权与经济账" id="page-2">
+<div class="ch-masthead">
+<span class="ch-vol">卷一 · 势与道：语义主权与经济账</span>
+<span class="ch-layer">道 · 主权底座 · 约 6 分钟</span>
+</div>
+<h1 class="ch-title"><span class="ch-num">01</span>语义的所有权：企业数智化与 AI 智能体建设</h1>
+<p class="ch-subtitle">模型会通缩，唯有沉淀在企业内部的业务语义、判定规则与验收闸门永远复利</p>
+<div class="ch-tags"><span class="ch-tag" onclick="openSearchWith('语义所有权')">#语义所有权</span><span class="ch-tag" onclick="openSearchWith('六要素本体')">#六要素本体</span><span class="ch-tag" onclick="openSearchWith('三处悬空')">#三处悬空</span><span class="ch-tag" onclick="openSearchWith('G1-G3闸门')">#G1-G3闸门</span><span class="ch-tag" onclick="openSearchWith('合同底线')">#合同底线</span><span class="ch-tag" onclick="openSearchWith('Core-1')">#Core-1</span></div>
+<div class="quick-card">
+<div class="qc-head">⚡ 30 秒现场速查卡 · 见客户 / 复盘直接调用</div>
+<div class="qc-grid">
+<div class="qc-item"><span class="qc-k">核心判断</span><span class="qc-v">企业 AI 落地不是“买更强的模型”，而是夺回并显性化自身的<strong>业务语义所有权</strong>。</span></div>
+<div class="qc-item"><span class="qc-k">一句话口径</span><span class="qc-v">“模型每三个月就会更新贬值，只有把你们老师傅脑子里的口径、规则、例外和验收标准写成可机检的本体资产，AI 才会越用越稳。”</span></div>
+<div class="qc-item"><span class="qc-k">进场第一问</span><span class="qc-v">如果今天把外部模型换一家，你们沉淀下来的业务规则、样本库和审批流还能原样跑通吗？</span></div>
+<div class="qc-item qc-red"><span class="qc-k">🛑 关联红线</span><span class="qc-v">绝不把 Demo 对话框当上线系统；未明确 G1（20 题过 18）判卷口径前绝不开工。</span></div>
+</div>
+</div>
+<div class="chapter-body" data-ch="ch01">
+<p class="lead-drop">走进珠三角或粤东的中小企业会议室，最常听到的一句话是：“我们花钱买了大模型账号，也搭了知识库，怎么一线员工用两天就不用了？”很多人第一反应是模型还不够聪明、提示词不够长。但在过去一年走过 33 个真实业务切口后，我看到的真相恰恰相反：<strong>卡死企业 AI 落地的，从来不是模型智商，而是企业把最值钱的“业务语义所有权”拱手让给了黑盒。</strong></p>
+<div class="sec-h"><span>01 · 结构解剖（Core-1 本体与结构视角）</span><h2>为什么买了模型却用不起来？三处悬空与六要素本体</h2></div>
+<p>用工程架构的眼光把企业数智化拆开，你会发现绝大多数“烂尾 AI 项目”都死在<strong>三处悬空</strong>上：第一是<strong>语义悬空</strong>，同一个“合格订单”或“异常成本”，销售、财务、车间各有各的口头口径，模型只能靠猜；第二是<strong>工程悬空</strong>，成果停留在网页对话框，没接进 ERP、工单与权限闸门；第三是<strong>权责悬空</strong>，AI 判错了谁签字、谁兜底没写清，一线员工自然不敢把真业务交出去。</p>
+<p>解开这三处悬空的唯一抓手，不是继续堆砌提示词，而是用<strong>六要素业务本体</strong>把隐性经验翻成机器可读、人类可审的硬资产：<strong>业务对象、关系拓扑、判定规则、执行动作、权责边界、评测反例库</strong>。同时必须清醒地计算<strong>“本体税”</strong>——并非所有场景都值得建重本体；只有高频、高错代价、跨岗位流转的核心环节，才值得投入语义建模。</p>
+<div class="fig-box">
+<svg aria-label="企业数智化三处悬空与六要素业务本体架构图" role="img" viewbox="0 0 760 300">
+<defs>
+<marker id="m01-arr" markerheight="6" markerwidth="6" orient="auto" refx="8" refy="5" viewbox="0 0 10 10">
+<path d="M2 1L8 5L2 9" fill="none" stroke="#a83226" stroke-linecap="round" stroke-width="1.8"></path>
+</marker>
+<marker id="m01-jade" markerheight="6" markerwidth="6" orient="auto" refx="8" refy="5" viewbox="0 0 10 10">
+<path d="M2 1L8 5L2 9" fill="none" stroke="#1d6a5c" stroke-linecap="round" stroke-width="1.8"></path>
+</marker>
+</defs>
+<rect fill="#fcfaf5" height="284" rx="12" stroke="#dfd6c5" stroke-width="1.2" width="744" x="8" y="8"></rect>
+<text fill="#22201e" font-size="13.5" font-weight="800" x="26" y="34">图 1 · 企业 AI 落地的“三处悬空”与六要素业务本体底座</text>
+<text fill="#7a746c" font-size="11" text-anchor="end" x="734" y="34">Core-1 本体与结构视角</text>
+<!-- Left: Three Islands -->
+<rect fill="#fdf2ef" height="224" rx="10" stroke="#d89d95" stroke-width="1.2" width="235" x="24" y="50"></rect>
+<text fill="#a83226" font-size="12.5" font-weight="800" x="40" y="72">三处悬空（为何买了模型用不起来）</text>
+<rect fill="#ffffff" height="52" rx="7" stroke="#e4c2bc" width="207" x="38" y="84"></rect>
+<text fill="#22201e" font-size="12" font-weight="700" x="48" y="103">悬空 ① 语义悬空</text>
+<text fill="#5c564f" font-size="11" x="48" y="122">隐性经验在老师傅脑里，AI 读不懂口径</text>
+<rect fill="#ffffff" height="52" rx="7" stroke="#e4c2bc" width="207" x="38" y="146"></rect>
+<text fill="#22201e" font-size="12" font-weight="700" x="48" y="165">悬空 ② 工程悬空</text>
+<text fill="#5c564f" font-size="11" x="48" y="184">只有 Demo 对话框，没接进真实系统闸门</text>
+<rect fill="#ffffff" height="52" rx="7" stroke="#e4c2bc" width="207" x="38" y="208"></rect>
+<text fill="#22201e" font-size="12" font-weight="700" x="48" y="227">悬空 ③ 权责悬空</text>
+<text fill="#5c564f" font-size="11" x="48" y="246">出错没人签字兜底，撤场即变系统孤儿</text>
+<!-- Arrow -->
+<line marker-end="url(#m01-arr)" stroke="#a83226" stroke-width="2" x1="265" x2="303" y1="162" y2="162"></line>
+<text fill="#a83226" font-size="10.5" font-weight="700" text-anchor="middle" x="284" y="152">语义</text>
+<text fill="#a83226" font-size="10.5" font-weight="700" text-anchor="middle" x="284" y="178">落地</text>
+<!-- Right: Six-Element Ontology + Gates -->
+<rect fill="#eef6f3" height="224" rx="10" stroke="#8eb8ad" stroke-width="1.3" width="424" x="312" y="50"></rect>
+<text fill="#1d6a5c" font-size="12.5" font-weight="800" x="328" y="72">六要素业务本体（守住企业语义所有权）</text>
+<g fill="#22201e" font-size="11.5" font-weight="700">
+<rect fill="#ffffff" height="48" rx="7" stroke="#9ec4b9" width="122" x="328" y="84"></rect>
+<text text-anchor="middle" x="389" y="104">1. 业务对象</text>
+<text fill="#5c564f" font-size="10.5" font-weight="400" text-anchor="middle" x="389" y="121">订单/工单/物料/地块</text>
+<rect fill="#ffffff" height="48" rx="7" stroke="#9ec4b9" width="122" x="462" y="84"></rect>
+<text text-anchor="middle" x="523" y="104">2. 关系拓扑</text>
+<text fill="#5c564f" font-size="10.5" font-weight="400" text-anchor="middle" x="523" y="121">归属/依赖/因果约束</text>
+<rect fill="#ffffff" height="48" rx="7" stroke="#9ec4b9" width="122" x="596" y="84"></rect>
+<text text-anchor="middle" x="657" y="104">3. 判定规则</text>
+<text fill="#5c564f" font-size="10.5" font-weight="400" text-anchor="middle" x="657" y="121">口径/阈值/例外处理</text>
+<rect fill="#ffffff" height="48" rx="7" stroke="#9ec4b9" width="122" x="328" y="142"></rect>
+<text text-anchor="middle" x="389" y="162">4. 执行动作</text>
+<text fill="#5c564f" font-size="10.5" font-weight="400" text-anchor="middle" x="389" y="179">校验/派单/生成/拦截</text>
+<rect fill="#ffffff" height="48" rx="7" stroke="#9ec4b9" width="122" x="462" y="142"></rect>
+<text text-anchor="middle" x="523" y="162">5. 权责边界</text>
+<text fill="#5c564f" font-size="10.5" font-weight="400" text-anchor="middle" x="523" y="179">谁审批/谁复核/谁兜底</text>
+<rect fill="#ffffff" height="48" rx="7" stroke="#9ec4b9" width="122" x="596" y="142"></rect>
+<text text-anchor="middle" x="657" y="162">6. 评测反例库</text>
+<text fill="#5c564f" font-size="10.5" font-weight="400" text-anchor="middle" x="657" y="179">脏数据/Bad Case 判卷</text>
+</g>
+<!-- Bottom Gates bar -->
+<rect fill="#1d6a5c" height="58" rx="8" width="390" x="328" y="202"></rect>
+<text fill="#ffffff" font-size="12" font-weight="800" text-anchor="middle" x="523" y="224">三道硬验收闸门（写进合同，不凭感觉签字）</text>
+<text fill="#d9efe9" font-size="11" text-anchor="middle" x="523" y="246">G1 判卷验收（20 题过 18）  ·  G2 资产交接（D1–D5 五件套）  ·  G3 换人可跑测试</text>
+</svg>
+<div class="fig-cap"><span>图 1 · 三处悬空诊断与六要素业务本体架构</span><span>对齐：Core-1 / Core-3</span></div></div>
+<div class="sec-h"><span>02 · 双师实证（四个分母与真实伤疤）</span><h2>先看清自己站在哪一号分母，再谈可靠性与闸门</h2></div>
+<p>在真实交付现场，最忌讳拿大厂实验室的“理想分母”去套县域和腰部企业的现实。我们按数据与流程成熟度把现场分成四个分母：只有不到 5% 的头部企业具备洁净数据湖，绝大多数中小企业处于“微信群发 Excel + 老师傅口头拍板”的真实分母里。在我们的历史实证中，单靠脚本自动化就曾在一个真实项目里查出 <strong>9 处结构错误</strong>，而历史语义评测曾查出 <strong>13 处语义错误（对比人工审阅 0 处发现）</strong>——这说明：<strong>把确定性校验做硬，比空谈大模型幻觉治理值钱十倍。</strong></p>
+<div class="tbl-wrap"><table>
+<thead><tr><th>验收闸门</th><th>检验对象</th><th>可签字的硬口径</th><th>防踩坑说明</th></tr></thead>
+<tbody>
+<tr><td><strong>G1 · 判卷闸门</strong></td><td>核心场景准确率</td><td>真脏数据抽取 20 题，至少答对 18 题（90%+）</td><td>严禁用合成洁净数据冒充验收集</td></tr>
+<tr><td><strong>G2 · 资产闸门</strong></td><td>可复用交付包</td><td>移交 D1–D5 五件套（对象规则、脚本/Skill、评测集、操作卡、复核清单）</td><td>绝不只交一个黑盒网页链接</td></tr>
+<tr><td><strong>G3 · 换人闸门</strong></td><td>组织自持能力</td><td>换掉一名原跟班人员，新接手者在文档指引下仍能跑通第 2 场景</td><td>这是区分真交接与伪培训的唯一标尺</td></tr>
+</tbody>
+</table></div>
+<div class="sec-h"><span>03 · 人本收口与合同底线</span><h2>我们敢写进合同的六句真话</h2></div>
+<div class="rule-list">
+<div class="rule-item"><b>01 · 模型是乘数，语义是被乘数</b>：业务口径没理清之前，绝不靠换更贵的模型碰运气。</div>
+<div class="rule-item"><b>02 · 靠谱大于聪明，伤疤大于样板</b>：先给客户看系统在哪些边界会出错，再谈能省多少钱。</div>
+<div class="rule-item"><b>03 · 资产所有权归企业</b>：本体表、规则脚本、评测反例库全部明文交付，不搞黑盒绑架。</div>
+<div class="rule-item"><b>04 · 旁路试跑先行</b>：未经真实脏数据双轨验证，绝不直接写入客户生产主库。</div>
+<div class="rule-item"><b>05 · 判卷签字才算完</b>：所有效果承诺必须落到具体样本集与业务负责人签字单上。</div>
+<div class="rule-item"><b>06 · 判断权永远归人</b>：高风险、强合规与例外裁决，必须保留人工确认闸门。</div>
+</div>
+<details class="fold-box">
+<summary>📚 展开查看：证据口径分级纪律（V1 / V2 / V3）</summary>
+<div class="fold-body">
+<p>全手册严格执行三级证据口径，对外沟通与合同谈判绝不混用：</p>
+<ul>
+<li><strong>V1（自有实存 / 官方原文）</strong>：团队 33 例交付实证、4 条垂直系统线（林翼巡、小型水库 12 份文档、固废遥感 10 份文档、建筑外墙双光复检）、四案例首期结算（3.6/4.2/3.9/3.2 万）、国家政策与官方博客全文。对外引用自述案例须注明“未经第三方审计”。</li>
+<li><strong>V2（公开交叉报道 / 行业行情）</strong>：头部企业公开案例（徐工、飞鹤、比亚迪）、行业市场规模与培训行情。仅作趋势与参照，绝不直接写进客户保底承诺。</li>
+<li><strong>V3（内部结构推演）</strong>：如 B 类客户三年 19 万收入推演、分层营收门槛。仅供内部决策与定价锚定，不对外陈述为既成事实。</li>
+</ul>
+</div>
+</details>
+</div>
+</section>
+<section class="page chapter-page" data-ch-id="ch02" data-page="3" data-tags="智能效率 四维价值罗盘 ROI 经济账 单任务成本 DAA Core-4" data-title="把“智能效率”算成一本经济账" data-vol="卷一 · 势与道：语义主权与经济账" id="page-3">
+<div class="ch-masthead">
+<span class="ch-vol">卷一 · 势与道：语义主权与经济账</span>
+<span class="ch-layer">道 · 账单意识 · 约 4 分钟</span>
+</div>
+<h1 class="ch-title"><span class="ch-num">02</span>把“智能效率”算成一本经济账</h1>
+<p class="ch-subtitle">别跟老板聊 Token 和参数量，用四维价值罗盘与月度对账单把技术翻译成利润</p>
+<div class="ch-tags"><span class="ch-tag" onclick="openSearchWith('智能效率')">#智能效率</span><span class="ch-tag" onclick="openSearchWith('四维价值罗盘')">#四维价值罗盘</span><span class="ch-tag" onclick="openSearchWith('ROI')">#ROI</span><span class="ch-tag" onclick="openSearchWith('经济账')">#经济账</span><span class="ch-tag" onclick="openSearchWith('单任务成本')">#单任务成本</span><span class="ch-tag" onclick="openSearchWith('DAA')">#DAA</span><span class="ch-tag" onclick="openSearchWith('Core-4')">#Core-4</span></div>
+<div class="quick-card">
+<div class="qc-head">⚡ 30 秒现场速查卡 · 见客户 / 复盘直接调用</div>
+<div class="qc-grid">
+<div class="qc-item"><span class="qc-k">核心判断</span><span class="qc-v">客户从不为“大模型技术先进”买单，只为<strong>单任务降本、耗时压缩、风险降低和日活规模</strong>买单。</span></div>
+<div class="qc-item"><span class="qc-k">一句话口径</span><span class="qc-v">“咱们不聊 Token 也不聊参数，就看这一张账单：对账从 2 人 3 天压到 1 小时，投 5 万每月省 1 万，5 个月回本。”</span></div>
+<div class="qc-item"><span class="qc-k">进场第一问</span><span class="qc-v">这个岗位目前完成一单业务需要几个人、几个小时、出错一次赔多少钱？</span></div>
+<div class="qc-item qc-red"><span class="qc-k">🛑 关联红线</span><span class="qc-v">严禁拿未验证的理论压缩率做口头保底；必须与客户财务/业务共填基线账本。</span></div>
+</div>
+</div>
+<div class="chapter-body" data-ch="ch02">
+<p class="lead-drop">技术人员进企业做方案，最容易犯的致命错误，是把 PPT 的前十页都用来讲模型架构、参数量和推理速度。老板表面点头，心里只有一句潜台词：<strong>“你讲了半小时，到底能帮我省几个人、避几个坑、几个月回本？”</strong>如果我们自己都算不清这本经济账，交付就永远只能在低价工具层打转。</p>
+<div class="sec-h"><span>01 · 认知转换（Core-4 账单意识）</span><h2>先换脑子：抛弃三个技术视角，换上三把业务尺子</h2></div>
+<div class="tbl-wrap"><table>
+<thead><tr><th>认知维度</th><th>要抛弃的技术视角</th><th>改用的业务算账视角</th><th>现场直接可用的话术</th></tr></thead>
+<tbody>
+<tr><td><strong>价值单元</strong></td><td>Token 消耗量 / 模型参数量</td><td><strong>单任务成本</strong>（成功做完一单花几块钱）</td><td>“客服月费 3000 元处理 1 万次，单次 0.3 元，比人工省 80%。”</td></tr>
+<tr><td><strong>效率标尺</strong></td><td>推理速度 Tokens/s</td><td><strong>耗时压缩率 &amp; 人效</strong></td><td>“对账从 2 人 3 天压到 1 小时，错误率从 5% 降到 0.1%。”</td></tr>
+<tr><td><strong>普惠门槛</strong></td><td>API 并发限制 / 账号总数</td><td><strong>日活智能体数 DAA &amp; 回本周期</strong></td><td>“5 个销售每天都在用，每人每天多打 20 个有效电话。”</td></tr>
+</tbody>
+</table></div>
+<div class="sec-h"><span>02 · 结构工具</span><h2>FDE-AI 四维价值罗盘与企业自填账本</h2></div>
+<p>为了让技术团队、业务部门和老板在同一张桌子上说同一种语言，我们将“智能效率”拆解为<strong>成本、速度、质量、规模</strong>四个象限。谈需求时，绝不同时承诺四个象限全满，而是先让客户圈出最痛的 1–2 个主象限，作为合同验收的锚点。</p>
+<div class="fig-box">
+<svg aria-label="FDE-AI 四维价值罗盘示意图" role="img" viewbox="0 0 760 310">
+<rect fill="#fcfaf5" height="294" rx="12" stroke="#dfd6c5" stroke-width="1.2" width="744" x="8" y="8"></rect>
+<text fill="#22201e" font-size="13.5" font-weight="800" x="26" y="34">图 2 · FDE-AI 四维价值罗盘：把技术指标翻译成老板能拍板的经济账</text>
+<!-- Center Cross -->
+<line stroke="#cfc5b4" stroke-dasharray="5 4" stroke-width="1.5" x1="380" x2="380" y1="54" y2="282"></line>
+<line stroke="#cfc5b4" stroke-dasharray="5 4" stroke-width="1.5" x1="40" x2="720" y1="168" y2="168"></line>
+<!-- Q1: Cost -->
+<rect fill="#fdf2ef" height="102" rx="10" stroke="#d89d95" stroke-width="1.2" width="322" x="36" y="54"></rect>
+<text fill="#a83226" font-size="13" font-weight="800" x="52" y="78">① 成本维 · 算清单任务成本与 ROI</text>
+<text fill="#3a3530" font-size="11.5" x="52" y="100">• 抛弃 Token 单价，改算「完成一单花几块钱」</text>
+<text fill="#3a3530" font-size="11.5" x="52" y="119">• 指标：单任务成本 · ROI · 回本周期（月）</text>
+<text fill="#a83226" font-size="11" font-weight="700" x="52" y="139">口语：投 5 万月省 1 万，5 个月回本，之后纯利</text>
+<!-- Q2: Speed -->
+<rect fill="#eef6f3" height="102" rx="10" stroke="#8eb8ad" stroke-width="1.2" width="322" x="402" y="54"></rect>
+<text fill="#1d6a5c" font-size="13" font-weight="800" x="418" y="78">② 速度维 · 耗时压缩与人力释放</text>
+<text fill="#3a3530" font-size="11.5" x="418" y="100">• 抛弃 Tokens/s，改算「从几小时压到几分钟」</text>
+<text fill="#3a3530" font-size="11.5" x="418" y="119">• 指标：耗时压缩率 · 人力释放率 · 一次通过率</text>
+<text fill="#1d6a5c" font-size="11" font-weight="700" x="418" y="139">口语：对账 2 人 3 天 → 1 小时，报价 2h → 5 分钟</text>
+<!-- Q3: Quality -->
+<rect fill="#fdf8ec" height="102" rx="10" stroke="#d6b46b" stroke-width="1.2" width="322" x="36" y="180"></rect>
+<text fill="#9a5c12" font-size="13" font-weight="800" x="52" y="204">③ 质量维 · 准确率、合规与可用率</text>
+<text fill="#3a3530" font-size="11.5" x="52" y="226">• 不谈盲目 100%，用抽检准确率与差错率兜底</text>
+<text fill="#3a3530" font-size="11.5" x="52" y="245">• 指标：准确率/幻觉率 · 合规风险降幅 · 可用率</text>
+<text fill="#9a5c12" font-size="11" font-weight="700" x="52" y="265">口语：合同漏审 8%→0.5%，避一次纠纷省几十万</text>
+<!-- Q4: Scale -->
+<rect fill="#eff3fb" height="102" rx="10" stroke="#99b1de" stroke-width="1.2" width="322" x="402" y="180"></rect>
+<text fill="#234d9c" font-size="13" font-weight="800" x="418" y="204">④ 规模维 · DAA 日活与场景覆盖</text>
+<text fill="#3a3530" font-size="11.5" x="418" y="226">• 不问买了多少账号，只问每天几个人真在用</text>
+<text fill="#3a3530" font-size="11.5" x="418" y="245">• 指标：日活智能体数 DAA · 覆盖率 · 员工驾驭率</text>
+<text fill="#234d9c" font-size="11" font-weight="700" x="418" y="265">口语：10 个店长每天都在用，让普通文员干专家活</text>
+<!-- Center Badge -->
+<circle cx="380" cy="168" fill="#22201e" r="34" stroke="#f7f3ea" stroke-width="3"></circle>
+<text fill="#ffffff" font-size="11.5" font-weight="800" text-anchor="middle" x="380" y="164">智能效率</text>
+<text fill="#ffd99b" font-size="10.5" text-anchor="middle" x="380" y="180">经济账本</text>
+</svg>
+<div class="fig-cap"><span>图 2 · FDE-AI 四维价值罗盘（成本 / 速度 / 质量 / 规模）</span><span>见客户算账必备</span></div></div>
+<div class="tbl-wrap"><table>
+<thead><tr><th>罗盘象限</th><th>核心指标</th><th>业务语言公式</th><th>客户听得懂的算账话术</th></tr></thead>
+<tbody>
+<tr><td><strong>成本维</strong></td><td>单任务成本 / ROI / 回本周期</td><td>月总成本 ÷ 月成功任务数；总投入 ÷ 月净收益</td><td>投 5 万、月省 1 万，5 个月回本，之后全是纯利。</td></tr>
+<tr><td><strong>速度维</strong></td><td>耗时压缩率 / 人力释放率 / 一次通过率</td><td>(原耗时 − AI 耗时) ÷ 原耗时</td><td>报价单 2 小时→5 分钟，把销售还给客户；会计腾出 60% 精力做筹划。</td></tr>
+<tr><td><strong>质量维</strong></td><td>抽检准确率 / 合规风险降幅 / 可用率</td><td>抽检正确数 ÷ 抽检总数；AI 后差错 ÷ AI 前差错</td><td>合同漏审 8%→0.5%，避开一次纠纷省下几十万；促销 99.9% 在线。</td></tr>
+<tr><td><strong>规模维</strong></td><td>日活智能体数 DAA / 场景覆盖率</td><td>每日真实调用人数；已用环节 ÷ 总环节</td><td>10 个店长每天真在用，让普通文员也能干出专家的活。</td></tr>
+</tbody>
+</table></div>
+<div class="sec-h"><span>03 · 落地三步与刹车</span><h2>怎么把账本签下来？</h2></div>
+<div class="rule-list">
+<div class="rule-item"><b>第一步 · 锁基线</b>：开工前和业务负责人一起把“当前耗时、人工成本、历史差错率”写进纸面，没有基线就无法证明价值。</div>
+<div class="rule-item"><b>第二步 · 跑月度对账单</b>：上线后第 30 天拉一次真实运行日志，按四维公式自动算出单月省时与差错降幅，作为续费与扩二期的铁证。</div>
+<div class="rule-item"><b>第三步 · 守诚实红线</b>：绝不把“理论最快速度”吹成“全员平均提效”；任何省下的工时，只有转化为新增营收或实打实的加班/外包缩减，才算真 ROI。</div>
+</div>
+</div>
+</section>
+<section class="page chapter-page" data-ch-id="ch03" data-page="4" data-tags="双轨判据 代码轨 模型轨 固化单向阀 产出乘数 Harness 幻觉治理 根因排序" data-title="落地最后一公里：企业 AI 深度调研与双轨判据" data-vol="卷二 · 势与法：现场调研与 2027 错位突围" id="page-4">
+<div class="ch-masthead">
+<span class="ch-vol">卷二 · 势与法：现场调研与 2027 错位突围</span>
+<span class="ch-layer">法 · 双轨判据 · 约 6 分钟</span>
+</div>
+<h1 class="ch-title"><span class="ch-num">03</span>落地最后一公里：企业 AI 深度调研与双轨判据</h1>
+<p class="ch-subtitle">卡住企业的三个非技术因素排在前三，模型技术只排第四；80% 交给代码轨，20% 留给模型轨</p>
+<div class="ch-tags"><span class="ch-tag" onclick="openSearchWith('双轨判据')">#双轨判据</span><span class="ch-tag" onclick="openSearchWith('代码轨')">#代码轨</span><span class="ch-tag" onclick="openSearchWith('模型轨')">#模型轨</span><span class="ch-tag" onclick="openSearchWith('固化单向阀')">#固化单向阀</span><span class="ch-tag" onclick="openSearchWith('产出乘数')">#产出乘数</span><span class="ch-tag" onclick="openSearchWith('Harness')">#Harness</span><span class="ch-tag" onclick="openSearchWith('幻觉治理')">#幻觉治理</span><span class="ch-tag" onclick="openSearchWith('根因排序')">#根因排序</span></div>
+<div class="quick-card">
+<div class="qc-head">⚡ 30 秒现场速查卡 · 见客户 / 复盘直接调用</div>
+<div class="qc-grid">
+<div class="qc-item"><span class="qc-k">核心判断</span><span class="qc-v">精确、可枚举、强审计的活（约 80%）必须交给<strong>代码轨</strong>；只有开放、动态、多目标权衡的活（约 20%）才交给<strong>模型轨</strong>。</span></div>
+<div class="qc-item"><span class="qc-k">一句话口径</span><span class="qc-v">“别让大模型去算加减法和对账单！我们用 AI 帮您生成确定性代码来跑精确环节，让大模型只干意图理解和例外分诊。”</span></div>
+<div class="qc-item"><span class="qc-k">进场第一问</span><span class="qc-v">这个环节的判定规则能不能提前枚举清楚？如果算错了，是不是必须能追责到具体哪一行逻辑？</span></div>
+<div class="qc-item qc-red"><span class="qc-k">🛑 关联红线</span><span class="qc-v">绝不把财务校验、政务合规、审批流这类强审计确定性任务直接交给概率型大模型裸跑。</span></div>
+</div>
+</div>
+<div class="chapter-body" data-ch="ch03">
+<p class="lead-drop">国务院国发〔2025〕11 号文已经把时间表定死：<strong>2027 年智能体普及率超 70%，2030 年超 90%</strong>（V1）。政策热、模型热，但企业现场却是另一番景象——五家国内外机构用五种口径测算，指向同一个冷酷方向：<strong>绝大多数企业 AI 试点卡在“点上有亮点、面上拉不通”的最后一公里。</strong>为什么？因为大家都在拼命卷排第四的技术，却绕开了排在前三的真障碍。</p>
+<div class="sec-h"><span>01 · 根因解剖（Core-1 &amp; Core-3）</span><h2>卡住企业的根因四阶排序：模型技术只排第四</h2></div>
+<div class="tbl-wrap"><table>
+<thead><tr><th>排序</th><th>根因层级</th><th>现场典型症状</th><th>FDE 破局动作</th></tr></thead>
+<tbody>
+<tr><td><strong>第 1 位</strong></td><td><strong>业务语义与流程断点</strong></td><td>标准不统一、脏数据满天飞、老师傅经验未显性化</td><td>先建六要素本体，不急着买平台</td></tr>
+<tr><td><strong>第 2 位</strong></td><td><strong>组织激励与权责错配</strong></td><td>一线怕被替代不愿教 AI，出错却要业务部门背锅</td><td>把 AI 定位成“减负副驾”，明确人审闸门与收益分配</td></tr>
+<tr><td><strong>第 3 位</strong></td><td><strong>工程化与验收缺位</strong></td><td>只做 Demo 不接系统，没有评测集和退出机制</td><td>引入 G1 判卷、旁路试跑与五件套交接</td></tr>
+<tr><td><strong>第 4 位</strong></td><td><strong>模型能力与算力限制</strong></td><td>长文本遗忘、复杂推理偶发幻觉</td><td>靠<strong>双轨判据 + Harness 护栏</strong>架构消化，而非干等新模型</td></tr>
+</tbody>
+</table></div>
+<div class="sec-h"><span>02 · 核心架构法则</span><h2>产出乘数模型 × 双轨判据 × 固化单向阀</h2></div>
+<p>在真实工程里，<strong>大模型能力只是乘数，业务语义清晰度才是被乘数</strong>。更关键的是，一线交付必须严格执行<strong>双轨判据</strong>：不要企图用概率型大模型包打天下，而要让 AI 编程工具生成精确的确定性代码/脚本/MCP 去接管约 80% 的规则稳定环节，只把约 20% 语义开放、例外频发的环节留给模型轨动态推理。并且通过<strong>固化单向阀</strong>，每当模型轨跑出一批高频稳定模式，就立即固化下沉到代码轨——越跑越稳、边际成本趋近于零。</p>
+<div class="fig-box">
+<svg aria-label="产出乘数模型与双轨判据固化单向阀示意图" role="img" viewbox="0 0 760 305">
+<defs>
+<marker id="m03-arr" markerheight="6" markerwidth="6" orient="auto" refx="8" refy="5" viewbox="0 0 10 10">
+<path d="M2 1L8 5L2 9" fill="none" stroke="#22201e" stroke-linecap="round" stroke-width="1.6"></path>
+</marker>
+</defs>
+<rect fill="#fcfaf5" height="289" rx="12" stroke="#dfd6c5" stroke-width="1.2" width="744" x="8" y="8"></rect>
+<text fill="#22201e" font-size="13.5" font-weight="800" x="26" y="34">图 3 · 产出乘数公式 × 双轨判据（80% 代码轨 / 20% 模型轨）与固化单向阀</text>
+<!-- Top Formula Banner -->
+<rect fill="#22201e" height="44" rx="8" width="708" x="26" y="48"></rect>
+<text fill="#ffffff" font-size="13" font-weight="700" text-anchor="middle" x="380" y="75">真实产出 = <tspan fill="#ffd99b">业务语义清晰度（被乘数）</tspan> × <tspan fill="#7be0c8">大模型能力（乘数）</tspan>  —  被乘数为 0，模型再强仍是 0</text>
+<!-- Left: Code Track -->
+<rect fill="#eef6f3" height="170" rx="10" stroke="#1d6a5c" stroke-width="1.4" width="320" x="26" y="108"></rect>
+<rect fill="#1d6a5c" height="32" rx="10" width="320" x="26" y="108"></rect>
+<text fill="#ffffff" font-size="12.5" font-weight="800" text-anchor="middle" x="186" y="129">代码轨 · 确定性执行（行业经验约 80%）</text>
+<text fill="#22201e" font-size="11.5" font-weight="700" x="42" y="160">适用条件：规则可枚举 · 口径唯一 · 强审计追责</text>
+<text fill="#47525e" font-size="11.5" x="42" y="182">• 订单核对、财务校验、报表汇总、审批流</text>
+<text fill="#47525e" font-size="11.5" x="42" y="202">• 载体：AI 生成代码 → 确定性脚本 / API / MCP</text>
+<text fill="#47525e" font-size="11.5" x="42" y="222">• 特征：生成一次、反复精确运行，边际成本 ≈ 0</text>
+<rect fill="#ffffff" height="28" rx="6" stroke="#8eb8ad" width="288" x="42" y="236"></rect>
+<text fill="#1d6a5c" font-size="11" font-weight="700" text-anchor="middle" x="186" y="254">核心原则：凡能写死成代码的，绝不交给模型猜</text>
+<!-- Middle: One-way Valve -->
+<rect fill="#fdf2ef" height="94" rx="8" stroke="#a83226" stroke-width="1.3" width="44" x="358" y="144"></rect>
+<text fill="#a83226" font-size="11" font-weight="800" text-anchor="middle" x="380" y="170">固化</text>
+<text fill="#a83226" font-size="11" font-weight="800" text-anchor="middle" x="380" y="186">单向</text>
+<text fill="#a83226" font-size="11" font-weight="800" text-anchor="middle" x="380" y="202">阀</text>
+<text fill="#a83226" font-size="14" font-weight="800" text-anchor="middle" x="380" y="226">◀══</text>
+<!-- Right: Model Track -->
+<rect fill="#fdf8ec" height="170" rx="10" stroke="#b46918" stroke-width="1.4" width="320" x="414" y="108"></rect>
+<rect fill="#b46918" height="32" rx="10" width="320" x="414" y="108"></rect>
+<text fill="#ffffff" font-size="12.5" font-weight="800" text-anchor="middle" x="574" y="129">模型轨 · 动态语义推理（行业经验约 20%）</text>
+<text fill="#22201e" font-size="11.5" font-weight="700" x="430" y="160">适用条件：输入开放 · 多目标权衡 · 例外频发</text>
+<text fill="#47525e" font-size="11.5" x="430" y="182">• 复杂客诉分诊、多源研判、非标文档理解</text>
+<text fill="#47525e" font-size="11.5" x="430" y="202">• 载体：意图路由 + Harness 校验 + 沙箱记忆</text>
+<text fill="#47525e" font-size="11.5" x="430" y="222">• 特征：必须配置信度阈值 + 人工复核兜底</text>
+<rect fill="#ffffff" height="28" rx="6" stroke="#d6b46b" width="288" x="430" y="236"></rect>
+<text fill="#9a5c12" font-size="11" font-weight="700" text-anchor="middle" x="574" y="254">演进规律：高频稳定模式持续向左固化进代码轨</text>
+</svg>
+<div class="fig-cap"><span>图 3 · 产出乘数公式 × 双轨判据与固化单向阀</span><span>工程防幻觉核心法则</span></div></div>
+<div class="tbl-wrap"><table>
+<thead><tr><th>判据维度</th><th>代码轨（AI 编程生成 → 精确运行）</th><th>模型轨（大模型动态调用与推理）</th></tr></thead>
+<tbody>
+<tr><td><strong>规则可否枚举</strong></td><td><strong>可以</strong>：边界清晰、口径唯一（订单核对、报表汇总、财务校验、空结果上报、审批流）</td><td><strong>不可以</strong>：输入语义开放、多目标权衡、例外频发（复杂客诉分诊、动态排产博弈、多源研判）</td></tr>
+<tr><td><strong>精确与审计</strong></td><td><strong>强刚需</strong>：出错必须追责到具体代码行</td><td>允许概率性输出，但必配置信度阈值与人工复核兜底</td></tr>
+<tr><td><strong>经验占比与成本</strong></td><td>行业经验约占 <strong>80%</strong>；生成一次反复运行，边际推理成本 ≈ 0</td><td>行业经验约占 <strong>20%</strong>；按调用计费，靠本体与护栏压幻觉</td></tr>
+<tr><td><strong>典型载体</strong></td><td>确定性脚本 / 轻量应用 / 标准 API / MCP 工具服务</td><td>智能体编排层 / 自然语言意图路由 / 复杂上下文节点</td></tr>
+</tbody>
+</table></div>
+<div class="sec-h"><span>03 · 把幻觉关进笼子</span><h2>本体 + Harness 工程 + 沙箱记忆三位一体</h2></div>
+<p>不要等一个“永不犯错的模型”，要用架构把不确定性关进笼子：第一层用<strong>业务本体</strong>限定概念词典和合法值域；第二层用<strong>Harness 工程（校验护栏）</strong>对模型输出做格式校验、规则断言、跨表勾稽与自动重试拦截；第三层用<strong>沙箱记忆</strong>确保每次任务在隔离容器运行、中间状态可回溯、坏例自动回流评测集。</p>
+<div class="stance-box">
+<div class="sb-t">现场防踩坑 · 四问定轨速查</div>
+<p>遇到任何新需求，先问四句：① 输入是否结构化？② 规则能否写死成 if/else 或查表？③ 算错是否涉及资金/合规红线？④ 是否高频重复？——<strong>只要第 ② 或第 ③ 题答“是”，立刻归入代码轨，绝不交给大模型裸算！</strong></p>
+</div>
+</div>
+</section>
+<section class="page chapter-page" data-ch-id="ch04" data-page="5" data-tags="2027规划 错位突围 0-80与80-99 县域腰部 四大主力产品 退出线 家底体检 Core-6" data-title="2027 实践研判：大厂 0–80 与县域腰部 80–99 错位突围" data-vol="卷二 · 势与法：现场调研与 2027 错位突围" id="page-5">
+<div class="ch-masthead">
+<span class="ch-vol">卷二 · 势与法：现场调研与 2027 错位突围</span>
+<span class="ch-layer">势 · 错位卡位 · 约 6 分钟</span>
+</div>
+<h1 class="ch-title"><span class="ch-num">04</span>2027 实践研判：大厂 0–80 与县域腰部 80–99 错位突围</h1>
+<p class="ch-subtitle">直面自家“三大零样本缺口”，从一次性工具单转向双轨语义治理与校企供需护城河</p>
+<div class="ch-tags"><span class="ch-tag" onclick="openSearchWith('2027规划')">#2027规划</span><span class="ch-tag" onclick="openSearchWith('错位突围')">#错位突围</span><span class="ch-tag" onclick="openSearchWith('0-80与80-99')">#0-80与80-99</span><span class="ch-tag" onclick="openSearchWith('县域腰部')">#县域腰部</span><span class="ch-tag" onclick="openSearchWith('四大主力产品')">#四大主力产品</span><span class="ch-tag" onclick="openSearchWith('退出线')">#退出线</span><span class="ch-tag" onclick="openSearchWith('家底体检')">#家底体检</span><span class="ch-tag" onclick="openSearchWith('Core-6')">#Core-6</span></div>
+<div class="quick-card">
+<div class="qc-head">⚡ 30 秒现场速查卡 · 见客户 / 复盘直接调用</div>
+<div class="qc-grid">
+<div class="qc-item"><span class="qc-k">核心判断</span><span class="qc-v">大厂正在迅速吞噬 0–80 分的通用平台与底座，双师 FDE 真正的复利主场在县域与腰部“双甲方”的 <strong>80–99 分最后一公里</strong>。</span></div>
+<div class="qc-item"><span class="qc-k">一句话口径</span><span class="qc-v">“通用大模型和办公平台大厂都做好了，但它们不会派人蹲在你们车间和业务线上理清脏数据、签判卷验收单——这就是我们的价值。”</span></div>
+<div class="qc-item"><span class="qc-k">进场第一问</span><span class="qc-v">我们今年接的这一单，是停在 3.6 万一次性工具层，还是能沉淀出行业标准件并长出 L3 交接或复购？</span></div>
+<div class="qc-item qc-red"><span class="qc-k">🛑 关联红线</span><span class="qc-v">砍掉纯通用提示词培训、纯套壳对话机器人、以及无复用件且无法覆盖两倍成本的跨行定制单。</span></div>
+</div>
+</div>
+<div class="chapter-body" data-ch="ch04">
+<p class="lead-drop">2026 年底，OpenAI 官方报告披露了一组刺眼的数据：企业级 Token 消耗占比飙升至 <strong>76%</strong>，但前沿组织与普通企业在 AI 产出上的差距已经拉大到 <strong>8.1 倍至 19.9 倍</strong>（V1）。国内火山引擎豆包 DAU 突破 1200 万、飞书+豆包合并 ARR 迈向 65 亿（V2）。一边是热火朝天的通用底座，一边是县域和腰部企业冷清的真实产线——这道“热模型、冷产线”的裂谷，恰恰划出了我们 2027 年的生存坐标。</p>
+<div class="sec-h"><span>01 · 战略卡位（Core-6 反求诸己与错位卡位）</span><h2>不与大厂争 0–80 底座，深耕 80–99 现场主权</h2></div>
+<p>任何小团队去跟大厂拼通用平台、拼 Agent 商店、拼低价 SaaS 都是自杀。大厂的商业模式决定了它们只能吃标准化程度最高的 0–80 分；而腰部与县域企业真正卡脖子的，是<strong>80–99 分的现场脏数据、非标流程、部门重叠与“做完没人接”</strong>。叠加高校双师身份（嘉应学院“供给端”学生梯队 + 区域产教研合作“需求端”信任背书），我们天然拥有纯外包公司和大厂代理商都抄不走的错位生态位。</p>
+<div class="fig-box">
+<svg aria-label="2027 大厂 0-80 底座与县域腰部 80-99 错位卡位图" role="img" viewbox="0 0 760 285">
+<rect fill="#fcfaf5" height="269" rx="12" stroke="#dfd6c5" stroke-width="1.2" width="744" x="8" y="8"></rect>
+<text fill="#22201e" font-size="13.5" font-weight="800" x="26" y="34">图 4 · 2027 错位突围：大厂吃 0–80 通用底座，双师 FDE 守 80–99 现场主权</text>
+<!-- 0-80 Bar -->
+<rect fill="#f0f1f4" height="106" rx="10" stroke="#b9c0ca" stroke-width="1.2" width="420" x="26" y="54"></rect>
+<text fill="#47525e" font-size="12.5" font-weight="800" x="42" y="78">0 — 80 分 · 通用模型与大平台底座（大厂红海 · 不硬碰）</text>
+<text fill="#5a6573" font-size="11.5" x="42" y="102">• 豆包 / 飞书 / 钉钉 / 云大厂通用 Agent 平台</text>
+<text fill="#5a6573" font-size="11.5" x="42" y="122">• 价格战、算力战、标准化 SaaS 插件（剧烈技术通缩区）</text>
+<text fill="#a83226" font-size="11" font-weight="700" x="42" y="144">退出线：砍掉纯通用提示词课、纯套壳聊天机器人、无脏数据兜底外包</text>
+<!-- 80-99 Bar -->
+<rect fill="#eef6f3" height="106" rx="10" stroke="#1d6a5c" stroke-width="1.8" width="274" x="460" y="54"></rect>
+<text fill="#1d6a5c" font-size="12.5" font-weight="800" x="476" y="78">80 — 99 分 · 我们的主场（高复利区）</text>
+<text fill="#22201e" font-size="11.5" x="476" y="102">• 县域 + 腰部“双甲方”现场语义</text>
+<text fill="#22201e" font-size="11.5" x="476" y="122">• 脏数据清洗 + 行业本体 + 判卷验收</text>
+<text fill="#1d6a5c" font-size="11" font-weight="700" x="476" y="144">护城河：高校讲台（供）× 企业现场（需）</text>
+<!-- 4 Main Products -->
+<text fill="#22201e" font-size="12" font-weight="800" x="26" y="186">2027 四大主力产品矩阵（从一次性工具 3.6 万 → 能力沉淀与持续服务）</text>
+<g font-size="11.5">
+<rect fill="#ffffff" height="62" rx="8" stroke="#d89d95" stroke-width="1.2" width="170" x="26" y="198"></rect>
+<text fill="#a83226" font-weight="800" x="38" y="219">① FDE 现场诊断包</text>
+<text fill="#5c564f" font-size="10.5" x="38" y="238">L1 破题 + 2.5D 诊断台</text>
+<text fill="#5c564f" font-size="10.5" x="38" y="252">明确“先不做什么”</text>
+<rect fill="#ffffff" height="62" rx="8" stroke="#8eb8ad" stroke-width="1.2" width="170" x="206" y="198"></rect>
+<text fill="#1d6a5c" font-weight="800" x="218" y="219">② 双轨首场景交付</text>
+<text fill="#5c564f" font-size="10.5" x="218" y="238">L2 本体+代码轨+判卷</text>
+<text fill="#5c564f" font-size="10.5" x="218" y="252">G1 20 题过 18 签字</text>
+<rect fill="#ffffff" height="62" rx="8" stroke="#d6b46b" stroke-width="1.2" width="170" x="386" y="198"></rect>
+<text fill="#9a5c12" font-weight="800" x="398" y="219">③ L3 交接与 ITBP 驻场</text>
+<text fill="#5c564f" font-size="10.5" x="398" y="238">带出客户种子 + 五件套</text>
+<text fill="#5c564f" font-size="10.5" x="398" y="252">尾款绑“换人可跑”</text>
+<rect fill="#ffffff" height="62" rx="8" stroke="#99b1de" stroke-width="1.2" width="168" x="566" y="198"></rect>
+<text fill="#234d9c" font-weight="800" x="578" y="219">④ 行业包与 L4 年费</text>
+<text fill="#5c564f" font-size="10.5" x="578" y="238">GIS/林业/质检标准件</text>
+<text fill="#5c564f" font-size="10.5" x="578" y="252">季度复盘 + 坏例修复</text>
+</g>
+</svg>
+<div class="fig-cap"><span>图 4 · 0–80 通用底座 vs 80–99 主场错位卡位与 2027 四大主力产品</span><span>合并原 Ch05/Ch06 战略核心</span></div></div>
+<div class="sec-h"><span>02 · 诚实大体检（V1 一手家底 vs 迫切缺口）</span><h2>敢于摊开伤疤：直面我们的三大“零样本”缺口</h2></div>
+<p>战略规划最怕自我感动。把自有实存账本摊开，我们的优势很扎实，但短板同样尖锐到必须立刻动手术：</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th>体检维度</th><th>已验证自有家底（V1 一手实存）</th><th>2027 必须攻克的硬缺口</th></tr></thead>
+<tbody>
+<tr><td><strong>【动流程】</strong></td><td>4 条垂直系统线（林翼巡、小型水库 12 份文档、固废遥感 10 份文档、建筑外墙双光复检）；4 个实测工具单（结算 3.2–4.2 万）。</td><td>四单全落工具层，无复购；<strong>同类次单工时 ≤ 首单 60%</strong> 实证为 0；存在 19 项撤场遗留未闭环。</td></tr>
+<tr><td><strong>【上下文】</strong></td><td>已沉淀业务语义表、脚本自动校验（查出 9 处结构错）与语义评测（查出 13 处语义错）。</td><td>评测体系自评仅 <strong>2.5/5</strong>；缺标准化“组织上下文 + 状态记忆包”独立售卖件。</td></tr>
+<tr><td><strong>【安全与验收】</strong></td><td>确立 G1（20 题过 18）、G2（五件套交接）、G3（换人测试）闸门标准。</td><td><strong>三大零样本</strong>：合同级判卷验收 = 0、L3 能力交接 = 0、年度维护合同 = 0；学生梯队自评仅 2/10。</td></tr>
+</tbody>
+</table></div>
+<div class="sec-h"><span>03 · 硬修订与收口</span><h2>2027 作业体系 v3.1 → v4.0 五处硬修订与组织铁律</h2></div>
+<div class="rule-list">
+<div class="rule-item"><b>修订 1 · 合同必带判卷附件</b>：2027 起，所有 L2 及以上项目必须附上 20–30 题真实脏数据判卷条款，彻底清零“口头验收”。</div>
+<div class="rule-item"><b>修订 2 · 强推“同类次单 ≤ 60% 工时”</b>：每做完一单必须拆出可复用积木（本体模板 + 校验脚本 + Skill 包），否则不接下一单。</div>
+<div class="rule-item"><b>修订 3 · 严守一条退出线</b>：主动退出纯通用 AI 扫盲课与无语义沉淀的一次性外包开发，把精力锁死在四大主力产品上。</div>
+<div class="rule-item"><b>修订 4 · 学生梯队进“影子层”</b>：通过嘉应学院大创与实验课培养技术梯队，学生负责数据清洗、脚本原型与评测跑批，绝不直接作为签约主体面对客户。</div>
+<div class="rule-item"><b>修订 5 · 三个里程碑硬核验</b>：M1 定价可辩护（≥2 份含判卷合同 + 1 份可公开战例）；M2 交接可复制（2 家客户完成 L3）；M3 第二个人可派（“我不在场”交付 ≥2 次）。</div>
+</div>
+</div>
+</section>
+<section class="page chapter-page" data-ch-id="ch05" data-page="6" data-tags="真FDE 传统IT外包 三段式陪练 三不边界 双路径沉淀 同行沙龙" data-title="真 FDE 实战解构：分水岭、四步落地与“三不”边界" data-vol="卷三 · 法与术：双段商业方案、报价与 0 号 ITBP 驻场" id="page-6">
+<div class="ch-masthead">
+<span class="ch-vol">卷三 · 法与术：双段商业方案、报价与 0 号 ITBP 驻场</span>
+<span class="ch-layer">法 · 真伪分水岭 · 约 5 分钟</span>
+</div>
+<h1 class="ch-title"><span class="ch-num">05</span>真 FDE 实战解构：分水岭、四步落地与“三不”边界</h1>
+<p class="ch-subtitle">为什么 85.7% 的企业困在“用了但没用好”？划清真 FDE 与传统外包、伪 FDE 的生死线</p>
+<div class="ch-tags"><span class="ch-tag" onclick="openSearchWith('真FDE')">#真FDE</span><span class="ch-tag" onclick="openSearchWith('传统IT外包')">#传统IT外包</span><span class="ch-tag" onclick="openSearchWith('三段式陪练')">#三段式陪练</span><span class="ch-tag" onclick="openSearchWith('三不边界')">#三不边界</span><span class="ch-tag" onclick="openSearchWith('双路径沉淀')">#双路径沉淀</span><span class="ch-tag" onclick="openSearchWith('同行沙龙')">#同行沙龙</span></div>
+<div class="quick-card">
+<div class="qc-head">⚡ 30 秒现场速查卡 · 见客户 / 复盘直接调用</div>
+<div class="qc-grid">
+<div class="qc-item"><span class="qc-k">核心判断</span><span class="qc-v">传统 IT 外包卖“写完代码就走”，真 FDE 卖<strong>“把业务语义沉淀进组织 + 带着客户把活接过去”</strong>。</span></div>
+<div class="qc-item"><span class="qc-k">一句话口径</span><span class="qc-v">“我们不是来做一锤子买卖的外包公司，也不是来卖标准软件的代理商；我们蹲在业务现场，帮你们把经验变系统，再手把手教你们自己的人接管。”</span></div>
+<div class="qc-item"><span class="qc-k">进场第一问</span><span class="qc-v">你们想要的是“买一套别人定好流程的软件”，还是“把你们自己独有的业务诀窍变成 AI 资产”？</span></div>
+<div class="qc-item qc-red"><span class="qc-k">🛑 关联红线</span><span class="qc-v">严守“三不边界”：不碰无业务负责人的空转项目、不接无脏数据的纯画饼大屏、不签无限期免费运维。</span></div>
+</div>
+</div>
+<div class="chapter-body" data-ch="ch05">
+<p class="lead-drop">行业调研显示，超过 <strong>85.7%</strong> 的企业虽然已经接入或采购了各类 AI 工具，却仍深陷“用了但没用好”的泥潭（V2）。很多老板来找我时，下意识把 FDE（前沿部署工程师）当成“更懂 AI 的高价外包程序员”——如果不在第一次见面就把这层误解撕破，后面 100% 会陷入无穷无尽的需求扯皮和低价内卷。</p>
+<div class="sec-h"><span>01 · 正本清源（Core-1 &amp; Core-3）</span><h2>真 FDE vs 传统 IT 外包 vs 伪 FDE：一张表看穿分水岭</h2></div>
+<div class="tbl-wrap"><table>
+<thead><tr><th>对比维度</th><th>传统 IT 外包</th><th>伪 FDE（提示词拼装客）</th><th>真 FDE（双师业务语义工程）</th></tr></thead>
+<tbody>
+<tr><td><strong>进场第一动作</strong></td><td>要需求文档，按人天报价</td><td>拉个工作流节点，套个大模型 API</td><td><strong>剥方案壳、看真脏数据、建业务语义口径</strong></td></tr>
+<tr><td><strong>核心交付物</strong></td><td>一堆很快没人懂的定制代码</td><td>一个换个问法就报错的脆皮 Demo</td><td><strong>六要素本体 + 双轨系统 + 评测集 + 交接包</strong></td></tr>
+<tr><td><strong>验收逻辑</strong></td><td>功能点清单点勾</td><td>演示现场“看起来很酷”</td><td><strong>G1 判卷（20 过 18）+ 经济账 + 换人可跑</strong></td></tr>
+<tr><td><strong>撤场后果</strong></td><td>客户被厂商锁定，改一行要加钱</td><td>模型一升级或换人，工作流直接废掉</td><td><strong>资产归客户组织，内部种子能独立跑第 2 场景</strong></td></tr>
+</tbody>
+</table></div>
+<div class="sec-h"><span>02 · 沉淀机制与移交路径</span><h2>双路径语义沉淀 × 三段式陪练移交</h2></div>
+<p>业务语义怎么真正变成 AI 的大脑？靠单向访谈一定失真，必须走<strong>双路径咬合</strong>：<strong>路径 A 自上而下</strong>，通过访谈业务骨干把对象、关系、规则、权责画出来；<strong>路径 B 自下而上</strong>，直接把企业过去 3 个月的真实单据、扯皮记录和出错案例灌进沙箱跑一遍，用真实伤疤倒逼规则补洞。</p>
+<p>跑通之后，怎么避免“人一走系统就凉”？靠<strong>三段式陪练移交</strong>——从“一起做（占位）”，过渡到“带着做（跟班主导第 2 场景）”，最后进入“看着做（换人测试过关、退回季度复盘）”。</p>
+<div class="fig-box">
+<svg aria-label="业务语义双路径沉淀与三段式陪练移交图" role="img" viewbox="0 0 760 265">
+<defs>
+<marker id="m05-arr" markerheight="6" markerwidth="6" orient="auto" refx="8" refy="5" viewbox="0 0 10 10">
+<path d="M2 1L8 5L2 9" fill="none" stroke="#1d6a5c" stroke-linecap="round" stroke-width="1.7"></path>
+</marker>
+</defs>
+<rect fill="#fcfaf5" height="249" rx="12" stroke="#dfd6c5" stroke-width="1.2" width="744" x="8" y="8"></rect>
+<text fill="#22201e" font-size="13.5" font-weight="800" x="26" y="34">图 5 · 真 FDE 落地：业务语义双路径沉淀 × 三段式陪练移交</text>
+<!-- Dual paths -->
+<rect fill="#eef6f3" height="72" rx="8" stroke="#8eb8ad" width="340" x="26" y="50"></rect>
+<text fill="#1d6a5c" font-size="12" font-weight="800" x="42" y="72">路径 A · 自上而下（本体建模）</text>
+<text fill="#47525e" font-size="11" x="42" y="92">访谈老板与业务骨干 → 抽离对象/关系/规则/权责</text>
+<text fill="#47525e" font-size="11" x="42" y="110">防止“只见局部工具、不见全局口径”</text>
+<rect fill="#fdf8ec" height="72" rx="8" stroke="#d6b46b" width="340" x="394" y="50"></rect>
+<text fill="#9a5c12" font-size="12" font-weight="800" x="410" y="72">路径 B · 自下而上（伤疤与脏数据反哺）</text>
+<text fill="#47525e" font-size="11" x="410" y="92">直接跑真实历史单据与 Bad Case → 倒逼规则补洞</text>
+<text fill="#47525e" font-size="11" x="410" y="110">防止“纸上本体很优雅、一进现场就报错”</text>
+<!-- 3-stage handover -->
+<text fill="#22201e" font-size="12" font-weight="800" x="26" y="150">三段式陪练移交（把能力长在客户组织里，而非绑在顾问身上）</text>
+<rect fill="#ffffff" height="76" rx="8" stroke="#1d6a5c" stroke-width="1.3" width="214" x="26" y="164"></rect>
+<text fill="#1d6a5c" font-size="12.5" font-weight="800" x="40" y="186">阶段 1 · 一起做（占位）</text>
+<text fill="#47525e" font-size="11" x="40" y="206">FDE 主导首场景落地</text>
+<text fill="#47525e" font-size="11" x="40" y="224">客户种子全程并岗提 Bad Case</text>
+<line marker-end="url(#m05-arr)" stroke="#1d6a5c" stroke-width="2" x1="244" x2="268" y1="202" y2="202"></line>
+<rect fill="#ffffff" height="76" rx="8" stroke="#b46918" stroke-width="1.3" width="214" x="273" y="164"></rect>
+<text fill="#9a5c12" font-size="12.5" font-weight="800" x="287" y="186">阶段 2 · 带着做（交接）</text>
+<text fill="#47525e" font-size="11" x="287" y="206">客户跟班独立跑第 2 场景</text>
+<text fill="#47525e" font-size="11" x="287" y="224">FDE 负责评审规则与判卷兜底</text>
+<line marker-end="url(#m05-arr)" stroke="#1d6a5c" stroke-width="2" x1="491" x2="515" y1="202" y2="202"></line>
+<rect fill="#ffffff" height="76" rx="8" stroke="#a83226" stroke-width="1.3" width="214" x="520" y="164"></rect>
+<text fill="#a83226" font-size="12.5" font-weight="800" x="534" y="186">阶段 3 · 看着做（撤场）</text>
+<text fill="#47525e" font-size="11" x="534" y="206">通过“换人可跑”硬验收</text>
+<text fill="#47525e" font-size="11" x="534" y="224">退回 L4 季度复盘与年费支持</text>
+</svg>
+<div class="fig-cap"><span>图 5 · 业务语义双路径沉淀与“一起做—带着做—看着做”三段式陪练</span><span>对外讲解真 FDE 必用图</span></div></div>
+<div class="sec-h"><span>03 · 敢划边界才显专业</span><h2>避开企业 AI 转型三大深坑的“三不”边界</h2></div>
+<div class="rule-list">
+<div class="rule-item"><b>一不 · 不接“一把手不授权、业务没人认账”的项目</b>：只有 IT 部门自嗨、业务骨干不肯出面提供 Bad Case 的单子，交付率几乎为零。</div>
+<div class="rule-item"><b>二不 · 不做“一步到位的大而全智慧平台”</b>：凡是开口就要“打通全公司数据建智能中台”的，一律用 Core-2 切回单个高频痛点跑最小闭环。</div>
+<div class="rule-item"><b>三不 · 不卖“黑盒依赖”，拒绝无限期免费兜底</b>：所有规则明文交付，撤场边界与年费维护范围在签约前白纸黑字写清。</div>
+</div>
+</div>
+</section>
+<section class="page chapter-page" data-ch-id="ch06" data-page="7" data-tags="ITBP 外联FDE 内培ITBP 种子筛选 Bad Case 三年19万 60天验证" data-title="外联 FDE × 内培 ITBP：双线模型与 60 天验证" data-vol="卷三 · 法与术：双段商业方案、报价与 0 号 ITBP 驻场" id="page-7">
+<div class="ch-masthead">
+<span class="ch-vol">卷三 · 法与术：双段商业方案、报价与 0 号 ITBP 驻场</span>
+<span class="ch-layer">法 · 双线模型 · 约 5 分钟</span>
+</div>
+<h1 class="ch-title"><span class="ch-num">06</span>外联 FDE × 内培 ITBP：双线模型与 60 天验证</h1>
+<p class="ch-subtitle">把交接对象从“文档”变成“人”，用内培 ITBP 补齐 FDE 一次性收入与撤场孤儿的三个洞</p>
+<div class="ch-tags"><span class="ch-tag" onclick="openSearchWith('ITBP')">#ITBP</span><span class="ch-tag" onclick="openSearchWith('外联FDE')">#外联FDE</span><span class="ch-tag" onclick="openSearchWith('内培ITBP')">#内培ITBP</span><span class="ch-tag" onclick="openSearchWith('种子筛选')">#种子筛选</span><span class="ch-tag" onclick="openSearchWith('Bad Case')">#Bad Case</span><span class="ch-tag" onclick="openSearchWith('三年19万')">#三年19万</span><span class="ch-tag" onclick="openSearchWith('60天验证')">#60天验证</span></div>
+<div class="quick-card">
+<div class="qc-head">⚡ 30 秒现场速查卡 · 见客户 / 复盘直接调用</div>
+<div class="qc-grid">
+<div class="qc-item"><span class="qc-k">核心判断</span><span class="qc-v">ITBP 不是凭空造的新词，而是企业既有编制；<strong>外联 FDE 负责把第一仗打赢，内培 ITBP 负责让客户自己长出打第二仗的人。</strong></span></div>
+<div class="qc-item"><span class="qc-k">一句话口径</span><span class="qc-v">“光给您做完第一个场景不够，我们顺手在实战里帮您带出 1–2 个懂业务的内部种子，以后第 2、第 3 个场景你们自己就能跑，不用次次花大钱请外援。”</span></div>
+<div class="qc-item"><span class="qc-k">进场第一问</span><span class="qc-v">如果第二个场景让你们自己的人来做，你觉得现在最差什么？</span></div>
+<div class="qc-item qc-red"><span class="qc-k">🛑 关联红线</span><span class="qc-v">绝不做“三天结课拿证书”的传统培训班；首场景两周内一条有效 Bad Case 都提不出的组织，绝不卖 L3 交接包。</span></div>
+</div>
+</div>
+<div class="chapter-body" data-ch="ch06">
+<p class="lead-drop">复盘我们自己过往的四笔实测交付，暴露出三个绕不开的商业短板：第一，全部落在 3.2–4.2 万工具层，做完即结束，没有复购；第二，撤场后客户侧遗留问题无人跟进，半年后变“系统孤儿”；第三，每接一单还是自己从头扛，边际工时降不下来。怎么补齐这三个洞？答案不是把销售话术练得更圆滑，而是把交付终点从“交文档”升级为<strong>“外联 FDE × 内培 ITBP”双线结构</strong>。</p>
+<div class="sec-h"><span>01 · 先把三个词彻底分开</span><h2>FDE（外联） vs ITBP 养成（内培） vs 传统 AI 培训</h2></div>
+<div class="tbl-wrap"><table>
+<thead><tr><th>对比维度</th><th>外联 FDE</th><th>内培 ITBP 养成（L3）</th><th>传统 AI 应用培训</th></tr></thead>
+<tbody>
+<tr><td><strong>真实买家</strong></td><td>业务部门负责人</td><td>总经理 / HR / 信息化负责人</td><td>HR / 部门主管</td></tr>
+<tr><td><strong>买的是什么</strong></td><td>一个跑通并省钱的系统</td><td><strong>一个能自己接着干的角色</strong></td><td>员工会用几个工具</td></tr>
+<tr><td><strong>验收标准</strong></td><td>业务负责人按判卷签字</td><td><strong>换人后第 2 场景仍能跑通</strong></td><td>满意度打分 / 结课作品</td></tr>
+<tr><td><strong>付费逻辑</strong></td><td>省下的工时与错判成本</td><td>不再依赖外部，后续自己做</td><td>人力资本福利投入</td></tr>
+<tr><td><strong>典型周期</strong></td><td>1–6 周</td><td>2–6 个月（伴随真实项目）</td><td>1–3 天</td></tr>
+</tbody>
+</table></div>
+<div class="sec-h"><span>02 · 六家企业一手实证与三层价值阶梯</span><h2>ITBP 怎么长出来的？单笔 3.6 万如何跃升为三年 19 万</h2></div>
+<p>公开实证（V1）已经把路径写得很清楚：<strong>广发银行</strong>从研发选派 70 余名骨干驻点业务部门；<strong>三棵树</strong>在财务中心内设 ITBP，CFO 直言“价值不在技术，而在准确理解业务意图”；<strong>视源股份</strong>在零代码铺开后形成“IT 做教练、ITBP 做搭建、一线做反馈”；<strong>中控技术</strong>社招 5–10 年经验 ITBP 开出 1.5–2.5 万 × 14 薪。共同规律只有一条：<strong>真正的 ITBP 从来不是招进来就有，而是在真实项目里长出来的。</strong></p>
+<div class="fig-box">
+<svg aria-label="外联 FDE 与内培 ITBP 双线收入结构与三层价值阶梯图" role="img" viewbox="0 0 760 280">
+<rect fill="#fcfaf5" height="264" rx="12" stroke="#dfd6c5" stroke-width="1.2" width="744" x="8" y="8"></rect>
+<text fill="#22201e" font-size="13.5" font-weight="800" x="26" y="34">图 6 · 外联 FDE × 内培 ITBP：从一次性 3.6 万工具单到三年 19 万复利结构（V3 推演）</text>
+<!-- Left: Old single shot -->
+<rect fill="#fdf2ef" height="196" rx="10" stroke="#d89d95" stroke-width="1.2" width="205" x="26" y="56"></rect>
+<text fill="#a83226" font-size="12.5" font-weight="800" text-anchor="middle" x="128" y="80">现状痛点（单笔即结束）</text>
+<rect fill="#a83226" height="52" rx="6" width="152" x="52" y="156"></rect>
+<text fill="#ffffff" font-size="13" font-weight="800" text-anchor="middle" x="128" y="179">单笔 3.2–4.2 万</text>
+<text fill="#ffd9d4" font-size="10.5" text-anchor="middle" x="128" y="197">中位 3.6 万 · 无复购</text>
+<text fill="#5c564f" font-size="11" text-anchor="middle" x="128" y="114">撤场即成系统孤儿</text>
+<text fill="#5c564f" font-size="11" text-anchor="middle" x="128" y="133">边际工时降不下来</text>
+<text fill="#a83226" font-size="10.5" text-anchor="middle" x="128" y="232">V1 实存四单特征</text>
+<!-- Right: 3-layer stack -->
+<rect fill="#eef6f3" height="196" rx="10" stroke="#8eb8ad" stroke-width="1.3" width="482" x="252" y="56"></rect>
+<text fill="#1d6a5c" font-size="12.5" font-weight="800" x="270" y="80">双线三层叠加（B 类多场景客户 · 三年结构推演 19 万）</text>
+<!-- Stacked visual bars -->
+<rect fill="#1d6a5c" height="106" rx="8" width="135" x="270" y="98"></rect>
+<text fill="#ffffff" font-size="12" font-weight="800" text-anchor="middle" x="337" y="128">L2 首场景交付</text>
+<text fill="#ffd99b" font-size="18" font-weight="800" text-anchor="middle" x="337" y="154">6 万</text>
+<text fill="#d9efe9" font-size="10.5" text-anchor="middle" x="337" y="176">工具/项目层级中位</text>
+<text fill="#d9efe9" font-size="10.5" text-anchor="middle" x="337" y="192">G1 判卷签字</text>
+<text fill="#1d6a5c" font-size="18" font-weight="800" text-anchor="middle" x="415" y="156">+</text>
+<rect fill="#b46918" height="106" rx="8" width="135" x="426" y="98"></rect>
+<text fill="#ffffff" font-size="12" font-weight="800" text-anchor="middle" x="493" y="128">L3 能力交接包</text>
+<text fill="#fff2d6" font-size="18" font-weight="800" text-anchor="middle" x="493" y="154">4 万</text>
+<text fill="#ffebd0" font-size="10.5" text-anchor="middle" x="493" y="176">2–3 月 · 跟班 2 人</text>
+<text fill="#ffebd0" font-size="10.5" text-anchor="middle" x="493" y="192">尾款绑“换人可跑”</text>
+<text fill="#1d6a5c" font-size="18" font-weight="800" text-anchor="middle" x="571" y="156">+</text>
+<rect fill="#234d9c" height="106" rx="8" width="135" x="582" y="98"></rect>
+<text fill="#ffffff" font-size="12" font-weight="800" text-anchor="middle" x="649" y="128">L4 年费 × 3 年</text>
+<text fill="#dbeafe" font-size="18" font-weight="800" text-anchor="middle" x="649" y="154">9 万</text>
+<text fill="#dbeafe" font-size="10.5" text-anchor="middle" x="649" y="176">3 万/年 · 季度复盘</text>
+<text fill="#dbeafe" font-size="10.5" text-anchor="middle" x="649" y="192">坏例修复与规则复核</text>
+<text fill="#1d6a5c" font-size="11.5" font-weight="700" text-anchor="middle" x="493" y="232">筛选种子的唯一真信号：首场景两周内提 ≥ 3 条有效 Bad Case（不靠面试测评）</text>
+</svg>
+<div class="fig-cap"><span>图 6 · 单笔工具交付（3.6 万）vs 双线三层叠加（19 万 V3 推演）</span><span>补齐原 Ch08 缺失配图</span></div></div>
+<div class="sec-h"><span>03 · 零废话选人法与 60 天止损验证</span><h2>怎么识别真“种子”？不面试、不测评，只看两周内提的 Bad Case</h2></div>
+<div class="tbl-wrap"><table>
+<thead><tr><th>首场景前两周现场表现</th><th>角色判定</th><th>下一步动作</th></tr></thead>
+<tbody>
+<tr><td>提了 <strong>≥ 3 条有效 Bad Case</strong>（说清错在哪、错在哪个环节）</td><td><strong>真种子（Seed）</strong></td><td>直接定为 L3 交接跟班，不用面试、不用测评。</td></tr>
+<tr><td>提了意见，但都是“感觉不太对、不够智能”</td><td><strong>使用者（User）</strong></td><td>继续当用户使用，但不投培养成本——判断不了对错。</td></tr>
+<tr><td>两周内一条问题都没提</td><td><strong>组织未就绪</strong></td><td><strong>只做 L2 + 维护包，坚决不卖 L3</strong>。这比任何问卷都准。</td></tr>
+</tbody>
+</table></div>
+<div class="stance-box">
+<div class="sb-t">60 天最小验证动作与硬止损（Core-6 主动收敛）</div>
+<p><strong>W1</strong> 挑 2 家老客户只问一句“若第 2 场景你们自己做差什么”，若都说没有第 2 场景则立即暂停；<strong>W2</strong> 写出 L3 一页 A4 交接卡（五件交付物 + 换人可跑验收）；<strong>W3–4</strong> 找 1 家 B 类候选试跑 3–4 万试点（客户要求先教会再谈钱则直接回 L2 收尾）；<strong>W5–8</strong> 实测工时对比，若第 2 场景我方工时降幅不到 40%，果断降级为附带服务，不单报价。</p>
+</div>
+</div>
+</section>
+<section class="page chapter-page" data-ch-id="ch07" data-page="8" data-tags="报价 三张价签 客户分层 八步SOP 十二条红线 A类客户 B类客户 遇事速查" data-title="FDE 业务方案 v2.0：三张价签、八步 SOP 与十二条红线" data-vol="卷三 · 法与术：双段商业方案、报价与 0 号 ITBP 驻场" id="page-8">
+<div class="ch-masthead">
+<span class="ch-vol">卷三 · 法与术：双段商业方案、报价与 0 号 ITBP 驻场</span>
+<span class="ch-layer">术 · 成交与红线 · 约 7 分钟</span>
+</div>
+<h1 class="ch-title"><span class="ch-num">07</span>FDE 业务方案 v2.0：三张价签、八步 SOP 与十二条红线</h1>
+<p class="ch-subtitle">掌上最高频速查篇：客户 A/B 分层、三张并存价签、八步交付与十二条不可逾越的绝对红线</p>
+<div class="ch-tags"><span class="ch-tag" onclick="openSearchWith('报价')">#报价</span><span class="ch-tag" onclick="openSearchWith('三张价签')">#三张价签</span><span class="ch-tag" onclick="openSearchWith('客户分层')">#客户分层</span><span class="ch-tag" onclick="openSearchWith('八步SOP')">#八步SOP</span><span class="ch-tag" onclick="openSearchWith('十二条红线')">#十二条红线</span><span class="ch-tag" onclick="openSearchWith('A类客户')">#A类客户</span><span class="ch-tag" onclick="openSearchWith('B类客户')">#B类客户</span><span class="ch-tag" onclick="openSearchWith('遇事速查')">#遇事速查</span></div>
+<div class="quick-card">
+<div class="qc-head">⚡ 30 秒现场速查卡 · 见客户 / 复盘直接调用</div>
+<div class="qc-grid">
+<div class="qc-item"><span class="qc-k">核心判断</span><span class="qc-v">先给客户分 <strong>A 类（单场景，只做 L2）</strong> 与 <strong>B 类（多场景，进 L2→L3→L4 或驻场）</strong>，再掏对应的那张价签。</span></div>
+<div class="qc-item"><span class="qc-k">一句话口径</span><span class="qc-v">“客户压月费到 1 万以下怎么办？缩工时包，绝不降单价——降单价等于承认自己是按天算钱的讲师。”</span></div>
+<div class="qc-item"><span class="qc-k">进场第一问</span><span class="qc-v">除了今天聊的这个活，您公司还有哪 2 个以上岗位想让 AI 干？做完之后具体由谁（姓名+职务）接着管？</span></div>
+<div class="qc-item qc-red"><span class="qc-k">🛑 关联红线</span><span class="qc-v">首付款必须 ≥ 40%；无复核机制不进主库；跨行业无复用件不接（除非报价覆盖两倍成本）。</span></div>
+</div>
+</div>
+<div class="chapter-body" data-ch="ch07">
+<p class="lead-drop">这一篇是整本业务手册里<strong>见客户前 5 分钟最该翻开的一页</strong>。它把原业务方案 v2.0 中最核心的商业规则全部压实成可直接对照的表格：先用四杠杆（低客单 × 高复用 × 教学杠杆 × 新增关系杠杆）定方向，再用 A/B 分层滤客户，最后按三张价签、八步 SOP 和十二条红线严格执行。</p>
+<div class="sec-h"><span>01 · 客户分层与进场三问</span><h2>先分层，再谈卖什么：A 类绝不硬卖 L3</h2></div>
+<div class="fig-box">
+<svg aria-label="A/B 客户分层路由与八步闭环 SOP 流程图" role="img" viewbox="0 0 760 295">
+<defs>
+<marker id="m07-arr" markerheight="6" markerwidth="6" orient="auto" refx="8" refy="5" viewbox="0 0 10 10">
+<path d="M2 1L8 5L2 9" fill="none" stroke="#47525e" stroke-linecap="round" stroke-width="1.6"></path>
+</marker>
+</defs>
+<rect fill="#fcfaf5" height="279" rx="12" stroke="#dfd6c5" stroke-width="1.2" width="744" x="8" y="8"></rect>
+<text fill="#22201e" font-size="13.5" font-weight="800" x="26" y="34">图 7 · FDE 业务方案 v2.0：A/B 客户分层路由 × 八步闭环 SOP</text>
+<!-- A/B Customer Split -->
+<rect fill="#fdf8ec" height="82" rx="8" stroke="#d6b46b" width="345" x="26" y="48"></rect>
+<text fill="#9a5c12" font-size="12" font-weight="800" x="40" y="69">A 类 · 单场景型（营收 &lt;5000 万 · 1–2 个场景）</text>
+<text fill="#47525e" font-size="11" x="40" y="89">诉求：把事做完别烦我 → 只做 L2 + 维护包，做完就走</text>
+<text fill="#a83226" font-size="11" font-weight="700" x="40" y="109">硬纪律：绝不硬卖 L3 交接（没有第二个战场，学完即退化）</text>
+<rect fill="#eef6f3" height="82" rx="8" stroke="#1d6a5c" width="345" x="389" y="48"></rect>
+<text fill="#1d6a5c" font-size="12" font-weight="800" x="403" y="69">B 类 · 多场景型（营收 ≥1 亿 · 3–10 人信息部）</text>
+<text fill="#47525e" font-size="11" x="403" y="89">诉求：把能力长在组织里 → L2 → L3 交接 → L4 年费 / 驻场</text>
+<text fill="#1d6a5c" font-size="11" font-weight="700" x="403" y="109">三年价值：项目 + 月费 + 年费，单客 18–30 万</text>
+<!-- 8-Step SOP -->
+<text fill="#22201e" font-size="12" font-weight="800" x="26" y="154">八步闭环 SOP（v2.0 核心升级：原「撤场」拆分为 06 交接 + 07 撤场换人测试）</text>
+<!-- Row 1: 00-03 -->
+<g font-size="11" text-anchor="middle">
+<rect fill="#ffffff" height="44" rx="7" stroke="#cfc5b4" width="160" x="26" y="166"></rect>
+<text fill="#22201e" font-weight="800" x="106" y="185">00 诊断 · 01 对齐</text>
+<text fill="#5c564f" font-size="10" x="106" y="201">一页初诊表 + 边界确认</text>
+<line marker-end="url(#m07-arr)" stroke="#47525e" stroke-width="1.5" x1="188" x2="206" y1="188" y2="188"></line>
+<rect fill="#ffffff" height="44" rx="7" stroke="#cfc5b4" width="160" x="210" y="166"></rect>
+<text fill="#22201e" font-weight="800" x="290" y="185">02 选点 · 03 度量</text>
+<text fill="#5c564f" font-size="10" x="290" y="201">锁定最小切口 + 评测集</text>
+<line marker-end="url(#m07-arr)" stroke="#47525e" stroke-width="1.5" x1="372" x2="390" y1="188" y2="188"></line>
+<rect fill="#ffffff" height="44" rx="7" stroke="#cfc5b4" width="160" x="394" y="166"></rect>
+<text fill="#22201e" font-weight="800" x="474" y="185">04 旁路试跑</text>
+<text fill="#5c564f" font-size="10" x="474" y="201">真脏数据跑通，不碰主库</text>
+<line marker-end="url(#m07-arr)" stroke="#47525e" stroke-width="1.5" x1="556" x2="574" y1="188" y2="188"></line>
+<rect fill="#eef6f3" height="44" rx="7" stroke="#1d6a5c" stroke-width="1.3" width="156" x="578" y="166"></rect>
+<text fill="#1d6a5c" font-weight="800" x="656" y="185">05 判卷验收 (G1)</text>
+<text fill="#1d6a5c" font-size="10" x="656" y="201">20 题过 18 · 负责人签字</text>
+<!-- Row 2: 06-08 -->
+<rect fill="#fdf2ef" height="46" rx="7" stroke="#a83226" stroke-width="1.4" width="224" x="26" y="224"></rect>
+<text fill="#a83226" font-weight="800" x="138" y="243">06 能力交接（v2.0 新增）</text>
+<text fill="#5c564f" font-size="10" x="138" y="260">五件套交具体的人 · 跟班独立跑第 2 场景</text>
+<line marker-end="url(#m07-arr)" stroke="#47525e" stroke-width="1.5" x1="254" x2="274" y1="247" y2="247"></line>
+<rect fill="#fdf2ef" height="46" rx="7" stroke="#a83226" stroke-width="1.4" width="218" x="278" y="224"></rect>
+<text fill="#a83226" font-weight="800" x="387" y="243">07 撤场验证（G3 换人可跑）</text>
+<text fill="#5c564f" font-size="10" x="387" y="260">换掉跟班仍走通 → 转入 L4 维护年费</text>
+<line marker-end="url(#m07-arr)" stroke="#47525e" stroke-width="1.5" x1="500" x2="520" y1="247" y2="247"></line>
+<rect fill="#22201e" height="46" rx="7" width="210" x="524" y="224"></rect>
+<text fill="#ffd99b" font-weight="800" x="629" y="243">08 资产沉淀（反孤岛）</text>
+<text fill="#e4ddd0" font-size="10" x="629" y="260">拆三块积木 + 交接包模板升版</text>
+</g>
+</svg>
+<div class="fig-cap"><span>图 7 · A/B 客户分层路由与八步闭环 SOP（拆出 06 交接 + 07 撤场换人测试）</span><span>补齐原 Ch09 缺失配图</span></div></div>
+<div class="tbl-wrap"><table>
+<thead><tr><th>进场必问三题</th><th>合格答案（可进 B 类 / L3）</th><th>不合格信号（立刻收敛回 L2）</th></tr></thead>
+<tbody>
+<tr><td>① 除了这个，还有几个想让 AI 干的活？</td><td>能说出 2 个以上，且说清部门、岗位、频次</td><td>“先把这个做好再说” → <strong>只做 L2</strong></td></tr>
+<tr><td>② 这件事做完了，具体谁接着管？</td><td>说得出具体姓名与现有职务</td><td>“到时候再说” → <strong>不接 L3</strong></td></tr>
+<tr><td>③ 如果这个人离职，还有人会用吗？</td><td>能说出第二人，或接受“换人可跑”验收</td><td>纯单点依赖 → L3 必先解决人的问题</td></tr>
+</tbody>
+</table></div>
+<div class="sec-h"><span>02 · 三张价签并存速查表（直接对着报价）</span><h2>项目制 × 月度驻场 × L3/L4 年费</h2></div>
+<div class="tbl-wrap"><table>
+<thead><tr><th>商业形态</th><th>标准价签区间</th><th>适用客户</th><th>收款与验收绑定</th></tr></thead>
+<tbody>
+<tr><td><strong>① 项目制</strong>（沿用 v1.0）</td><td>工具 <strong>5–15k</strong> / 项目 <strong>20–80k</strong> / 系统 <strong>30–150k</strong><br/>维护包：首付的 <strong>20–30%/年</strong></td><td>A 类为主，B 类首单</td><td>5:5 或 4:4:2 分期；<strong>首付款 ≥ 40%</strong>；G1 20 题过 18 签字</td></tr>
+<tr><td><strong>② 月度驻场</strong>（新增）</td><td>顾问档 <strong>8–12k/月</strong>（8–12h）<br/>驻场档 <strong>12–18k/月</strong>（16–24h，含 1 场景）<br/>共建档 <strong>20–30k/月</strong></td><td><strong>仅 B 类</strong></td><td>月付；含约定工时，超出按次计费；大场景交付另计</td></tr>
+<tr><td><strong>③ 交接与年费</strong>（升级）</td><td>L3 能力交接包 <strong>3–6 万</strong>（一次性）<br/>L4 年度支持 <strong>2–4 万/年</strong></td><td>B 类主力，A 类可单买 L4</td><td>交接包 5:5，<strong>尾款死绑“换人可跑”</strong>；年费预付</td></tr>
+</tbody>
+</table></div>
+<div class="sec-h"><span>03 · 十二条绝对红线（原九条 + 驻场/养成新增三条）</span><h2>踩一条就可能把一年利润吐回去</h2></div>
+<div class="rule-list">
+<div class="rule-item"><b>红线 01 · 无真实脏数据样本绝不承诺准确率与 ROI</b>（严禁拿洁净 Demo 签保底）。</div>
+<div class="rule-item"><b>红线 02 · 首付款低于 40% 不进场启动开发</b>（杜绝白嫖方案与尾款扯皮）。</div>
+<div class="rule-item"><b>红线 03 · 跨行业且无任何可复用积木的单子不接</b>（除非报价能覆盖两倍真实成本）。</div>
+<div class="rule-item"><b>红线 04 · 未经旁路双轨验证，绝不直接写入客户核心生产主库</b>。</div>
+<div class="rule-item"><b>红线 05 · A 类单场景客户坚决不硬卖 L3 交接包</b>（没有第二战场，必砸口碑）。</div>
+<div class="rule-item"><b>红线 06 · 客户压月费到 1 万以下时，只缩工时包、绝不降小时单价</b>。</div>
+<div class="rule-item"><b>红线 07 · 驻场必须签 6–12 个月明确退出条款，绝不接开放式无限期驻场</b>。</div>
+<div class="rule-item"><b>红线 08 · 绝不把“招聘到岗”或“保证选对人”写进合同</b>（只卖画像标准与面试题库）。</div>
+<div class="rule-item"><b>红线 09 · 岗位责权利与编制调整只出书面“建议”，不单收费、不进验收</b>。</div>
+<div class="rule-item"><b>红线 10 · 高校学生只在影子层参与研发与评测，绝不作为签约主体进客户现场</b>。</div>
+<div class="rule-item"><b>红线 11 · 所有交付物明文归属客户组织，严禁以黑盒锁定胁迫续费</b>。</div>
+<div class="rule-item"><b>红线 12 · V2 二手行情与 V3 内部推演数字，严禁直接写进对外合同与客户保底承诺</b>。</div>
+</div>
+<div class="sec-h"><span>04 · 现场遇事一页速查（贴墙版）</span><h2>客户抛出刁钻问题时，照这条回</h2></div>
+<div class="tbl-wrap"><table>
+<thead><tr><th>现场遇到的情况</th><th>标准应对动作</th></tr></thead>
+<tbody>
+<tr><td>客户只有一个场景，却问要不要买交接包</td><td>明确建议只做 L2 + 维护包，做完就走，省钱省心。</td></tr>
+<tr><td>客户问“能不能帮我招个懂 AI 的 ITBP”</td><td>“我们能帮您写画像、出面试题库、帮把关，但不接招聘到岗。”</td></tr>
+<tr><td>交付完客户随口说“我找人接着管”</td><td>当场追问具体姓名与职务；说不出来，就是 L3 交接的真实刚需。</td></tr>
+<tr><td>客户担心“跟班学会了离职怎么办”</td><td>拿“换人可跑”验收标准说话：沉淀的是组织资产，不是个人私产。</td></tr>
+</tbody>
+</table></div>
+</div>
+</section>
+<section class="page chapter-page" data-ch-id="ch08" data-page="9" data-tags="0号ITBP 驻场服务 Fractional CIO 占位交接退出 选人边界 月费算账" data-title="专家兼职形态：0 号 ITBP 驻场服务定义" data-vol="卷三 · 法与术：双段商业方案、报价与 0 号 ITBP 驻场" id="page-9">
+<div class="ch-masthead">
+<span class="ch-vol">卷三 · 法与术：双段商业方案、报价与 0 号 ITBP 驻场</span>
+<span class="ch-layer">术 · 驻场协议 · 约 4 分钟</span>
+</div>
+<h1 class="ch-title"><span class="ch-num">08</span>专家兼职形态：0 号 ITBP 驻场服务定义</h1>
+<p class="ch-subtitle">半个全职 ITBP 的钱，买一个双师专家 + 帮企业长出一个未来接班人</p>
+<div class="ch-tags"><span class="ch-tag" onclick="openSearchWith('0号ITBP')">#0号ITBP</span><span class="ch-tag" onclick="openSearchWith('驻场服务')">#驻场服务</span><span class="ch-tag" onclick="openSearchWith('Fractional CIO')">#Fractional CIO</span><span class="ch-tag" onclick="openSearchWith('占位交接退出')">#占位交接退出</span><span class="ch-tag" onclick="openSearchWith('选人边界')">#选人边界</span><span class="ch-tag" onclick="openSearchWith('月费算账')">#月费算账</span></div>
+<div class="quick-card">
+<div class="qc-head">⚡ 30 秒现场速查卡 · 见客户 / 复盘直接调用</div>
+<div class="qc-grid">
+<div class="qc-item"><span class="qc-k">核心判断</span><span class="qc-v">中型企业直接花 15–22 万/年招全职 ITBP 风险极高；<strong>月费 8,000–12,000 元请“0 号 ITBP”兼职驻场，先跑通场景再长出人，顺序才对。</strong></span></div>
+<div class="qc-item"><span class="qc-k">一句话口径</span><span class="qc-v">“花半个全职员工的预算，既不用承担招错人辞不掉的风险，又能前 3 个月跑出真场景、后 3 个月把你们自己的接班人带出来。”</span></div>
+<div class="qc-item"><span class="qc-k">进场第一问</span><span class="qc-v">你们现在最缺的是“花 20 万招一个还没见过实战的专职岗”，还是“先用 6 个月把 2 个场景跑通并把岗位标准摸出来”？</span></div>
+<div class="qc-item qc-red"><span class="qc-k">🛑 关联红线</span><span class="qc-v">只卖赋能与选人标准，不接招聘到岗，不碰人事编制权，6–12 个月必须带退出机制。</span></div>
+</div>
+</div>
+<div class="chapter-body" data-ch="ch08">
+<p class="lead-drop">不少年营收过亿的腰部企业老板跟我吐槽：“我也知道要设 AI 负责人或 ITBP，但在地方城市开 20 万一年，要么招不到懂业务又懂 AI 的人，要么招进来半年干不出活还辞不掉。”这恰恰说明，<strong>企业建 ITBP 的顺序往往搞反了——不是先设编制再找活干，而是先由“0 号 ITBP（外部专家兼职驻场）”把活跑通、把岗位标准打磨出来，再交接给内部长出来的种子。</strong></p>
+<div class="sec-h"><span>01 · 权责四分法（Core-3 事前划清契约）</span><h2>四个模块拆清楚：哪两块卖、哪一块只建议、哪一块坚决不接</h2></div>
+<div class="fig-box">
+<svg aria-label="0 号 ITBP 驻场四模块边界与三阶段退出图" role="img" viewbox="0 0 760 275">
+<rect fill="#fcfaf5" height="259" rx="12" stroke="#dfd6c5" stroke-width="1.2" width="744" x="8" y="8"></rect>
+<text fill="#22201e" font-size="13.5" font-weight="800" x="26" y="34">图 8 · 0 号 ITBP 驻场：四模块硬边界 × “占位—交接—退出”三阶段</text>
+<!-- 4 modules -->
+<g font-size="11.5">
+<rect fill="#eef6f3" height="80" rx="8" stroke="#1d6a5c" stroke-width="1.4" width="170" x="26" y="48"></rect>
+<text fill="#1d6a5c" font-weight="800" x="38" y="69">✅ 卖 · 业务 AI 赋能</text>
+<text fill="#47525e" font-size="10.5" x="38" y="89">核心壁垒（33 例实证）</text>
+<text fill="#47525e" font-size="10.5" x="38" y="106">帮客户把真实场景跑通</text>
+<rect fill="#fdf8ec" height="80" rx="8" stroke="#b46918" stroke-width="1.3" width="170" x="206" y="48"></rect>
+<text fill="#9a5c12" font-weight="800" x="218" y="69">⚠️ 限卖 · 选人标准</text>
+<text fill="#47525e" font-size="10.5" x="218" y="89">给画像、面试题库、评估</text>
+<text fill="#a83226" font-size="10.5" x="218" y="106">不承诺“一定选对人”</text>
+<rect fill="#f0f1f4" height="80" rx="8" stroke="#8e98a8" stroke-width="1.2" width="170" x="386" y="48"></rect>
+<text fill="#47525e" font-weight="800" x="398" y="69">📝 只建议 · 责权利</text>
+<text fill="#47525e" font-size="10.5" x="398" y="89">不动客户编制与汇报线</text>
+<text fill="#47525e" font-size="10.5" x="398" y="106">不单收费、不写进验收</text>
+<rect fill="#fdf2ef" height="80" rx="8" stroke="#a83226" stroke-width="1.4" width="168" x="566" y="48"></rect>
+<text fill="#a83226" font-weight="800" x="578" y="69">🛑 不接 · 招聘到岗</text>
+<text fill="#47525e" font-size="10.5" x="578" y="89">无 HR 渠道与雇主品牌</text>
+<text fill="#a83226" font-size="10.5" x="578" y="106">绝不把不可控写入合同</text>
+</g>
+<!-- 3 stages + cost anchor -->
+<rect fill="#ffffff" height="106" rx="10" stroke="#cfc5b4" width="708" x="26" y="144"></rect>
+<text fill="#22201e" font-size="12" font-weight="800" x="42" y="168">驻场退出路径（签 6–12 个月明确退出条款 · 月费 8,000–12,000 元 = 半个全职 ITBP 的钱）</text>
+<rect fill="#eef6f3" height="54" rx="7" stroke="#8eb8ad" width="214" x="42" y="182"></rect>
+<text fill="#1d6a5c" font-size="11.5" font-weight="800" x="54" y="202">一 · 占位（1–3 月）</text>
+<text fill="#47525e" font-size="10.5" x="54" y="221">跑通 1–2 场景 + 场景清单 + 用人标准</text>
+<rect fill="#fdf8ec" height="54" rx="7" stroke="#d6b46b" width="214" x="272" y="182"></rect>
+<text fill="#9a5c12" font-size="11.5" font-weight="800" x="284" y="202">二 · 交接（2–3 月）</text>
+<text fill="#47525e" font-size="10.5" x="284" y="221">跟班 1 人并岗 + 四件交付 + 独立第 2 景</text>
+<rect fill="#fdf2ef" height="54" rx="7" stroke="#d89d95" width="216" x="502" y="182"></rect>
+<text fill="#a83226" font-size="11.5" font-weight="800" x="514" y="202">三 · 退出（之后）</text>
+<text fill="#47525e" font-size="10.5" x="514" y="221">唯一验收：换人仍能跑通 → 退季度复盘</text>
+</svg>
+<div class="fig-cap"><span>图 8 · 0 号 ITBP 四模块权责边界与“占位—交接—退出”三阶段</span><span>补齐原 Ch10 缺失配图</span></div></div>
+<div class="sec-h"><span>02 · 替客户算清这笔账</span><h2>为什么月费 8,000–12,000 元是地方腰部企业的黄金定价带？</h2></div>
+<p>参照 2026 年海外 Fractional CIO（兼职首席信息官）行情，顾问档 $4,000–6,000/月、运营档 $7,000–10,000/月（V1）；回到梅州及同类区域中型企业现实账本，定价必须死死锚定“招一个全职 ITBP 的年成本”：</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th>企业可选方案</th><th>年度综合成本</th><th>老板心里最真实的那句话</th></tr></thead>
+<tbody>
+<tr><td>社招一个全职 ITBP（区域中型企业）</td><td><strong>15–22 万/年</strong></td><td>人到位了，但要带、要试错，干不成还辞不掉，沉没成本太高。</td></tr>
+<tr><td>请外部专家驻场（月费 2 万+）</td><td><strong>24 万+/年</strong></td><td>比我自己招一个全职还贵，凭什么？</td></tr>
+<tr><td><strong>请“0 号 ITBP”兼职驻场（8,000–12,000/月）</strong></td><td><strong>10–14 万/年</strong></td><td><strong>半个全职的钱，买一个双师专家 + 一个未来的人，账算得过来！</strong></td></tr>
+</tbody>
+</table></div>
+<div class="sec-h"><span>03 · 对外 A4 服务说明与六条驻场纪律</span><h2>占位 → 交接 → 退出，唯一验收是“换人仍能跑通”</h2></div>
+<div class="tbl-wrap"><table>
+<thead><tr><th>阶段</th><th>周期</th><th>客户实打实拿到的交付物</th></tr></thead>
+<tbody>
+<tr><td><strong>一 · 占位</strong></td><td>1–3 月</td><td>1–2 个真实场景跑通（G1 判卷验收）+ 企业场景优先级清单 +《这个岗位到底要什么人》判断标准</td></tr>
+<tr><td><strong>二 · 交接</strong></td><td>2–3 月</td><td>客户跟班 1 人并岗 + 四件交付（对象规则、可复用资产、判断标准、复核清单）+ 跟班独立完成第 2 场景</td></tr>
+<tr><td><strong>三 · 退出</strong></td><td>6 个月后</td><td><strong>唯一验收标准：换人仍能跑通</strong>；通过后正式退出驻场，转入 L4 季度复盘年费</td></tr>
+</tbody>
+</table></div>
+<div class="stance-box">
+<div class="sb-t">驻场六条底线（签约前当面讲透）</div>
+<p>① 约定每月固定工时（如顾问档 8–12h / 驻场档 16–24h），超出按次计费；② 不坐班打卡，不混入客户内部日常行政杂务；③ 不代签任何资金/人事审批单；④ 招聘渠道归客户 HR，我方只出 JD 与面试题库；⑤ 必签退出里程碑，不把企业变成长期拐杖；⑥ 驻场期间沉淀的通用方法脱敏回流资产库，客户专有数据严格保密。</p>
+</div>
+</div>
+</section>
+<section class="page chapter-page" data-ch-id="ch09" data-page="10" data-tags="场景落地 云沙箱 状态记忆 组织上下文 五步闭环 四条铁律 徐工 飞鹤 比亚迪" data-title="场景落地五步闭环：隔离沙箱、标杆实战与四条铁律" data-vol="卷四 · 术与器：场景落地与 Harness 工程闭环" id="page-10">
+<div class="ch-masthead">
+<span class="ch-vol">卷四 · 术与器：场景落地与 Harness 工程闭环</span>
+<span class="ch-layer">术与器 · 现场工程 · 约 5 分钟</span>
+</div>
+<h1 class="ch-title"><span class="ch-num">09</span>场景落地五步闭环：隔离沙箱、标杆实战与四条铁律</h1>
+<p class="ch-subtitle">从“调模型”到“跑 Agent”，用云沙箱、状态记忆和组织上下文扛住真实脏数据</p>
+<div class="ch-tags"><span class="ch-tag" onclick="openSearchWith('场景落地')">#场景落地</span><span class="ch-tag" onclick="openSearchWith('云沙箱')">#云沙箱</span><span class="ch-tag" onclick="openSearchWith('状态记忆')">#状态记忆</span><span class="ch-tag" onclick="openSearchWith('组织上下文')">#组织上下文</span><span class="ch-tag" onclick="openSearchWith('五步闭环')">#五步闭环</span><span class="ch-tag" onclick="openSearchWith('四条铁律')">#四条铁律</span><span class="ch-tag" onclick="openSearchWith('徐工')">#徐工</span><span class="ch-tag" onclick="openSearchWith('飞鹤')">#飞鹤</span><span class="ch-tag" onclick="openSearchWith('比亚迪')">#比亚迪</span></div>
+<div class="quick-card">
+<div class="qc-head">⚡ 30 秒现场速查卡 · 见客户 / 复盘直接调用</div>
+<div class="qc-grid">
+<div class="qc-item"><span class="qc-k">核心判断</span><span class="qc-v">企业级 Agent 不是多接几个 API，而是必须补齐<strong>隔离沙箱、状态记忆、组织上下文</strong>三块工程地基。</span></div>
+<div class="qc-item"><span class="qc-k">一句话口径</span><span class="qc-v">“别一上来就做全公司平台；挑一个最痛的岗位动作，按五步闭环在沙箱里跑出第一份月度对账单，再横向复制。”</span></div>
+<div class="qc-item"><span class="qc-k">进场第一问</span><span class="qc-v">如果让 Agent 跑这个任务，中途断了怎么续？处理过的中间文件存哪？不同部门的数据怎么保证绝不串库？</span></div>
+<div class="qc-item qc-red"><span class="qc-k">🛑 关联红线</span><span class="qc-v">不碰无边界的大平台幻想；不跳过脏数据沙箱试跑；没有人工兜底闸门绝不自动外发。</span></div>
+</div>
+</div>
+<div class="chapter-body" data-ch="ch09">
+<p class="lead-drop">2025 年大家还在比谁的提示词写得巧，2026–2027 年，企业现场的范式已经彻底切换：<strong>从“人机聊天调模型”进入“长周期自主跑 Agent”。</strong>一旦让 AI 连续执行 10 步以上的真实任务，过去对话框里藏得住的所有工程隐患都会瞬间炸开——数据串库、状态丢失、上下文遗忘。这一篇给出进场就能直接照着干的工程底座与五步闭环。</p>
+<div class="sec-h"><span>01 · 工程底座（Core-5 资产固化与护栏）</span><h2>企业跑 Agent 的三项硬要求 × FDE 五步闭环</h2></div>
+<div class="fig-box">
+<svg aria-label="智能体三项工程底座与 FDE 场景五步闭环图" role="img" viewbox="0 0 760 285">
+<defs>
+<marker id="m09-arr" markerheight="6" markerwidth="6" orient="auto" refx="8" refy="5" viewbox="0 0 10 10">
+<path d="M2 1L8 5L2 9" fill="none" stroke="#1d6a5c" stroke-linecap="round" stroke-width="1.6"></path>
+</marker>
+</defs>
+<rect fill="#fcfaf5" height="269" rx="12" stroke="#dfd6c5" stroke-width="1.2" width="744" x="8" y="8"></rect>
+<text fill="#22201e" font-size="13.5" font-weight="800" x="26" y="34">图 9 · 从“调模型”到“跑 Agent”：三项工程底座 × 场景五步闭环</text>
+<!-- 3 Engineering Pillars -->
+<rect fill="#eff3fb" height="74" rx="8" stroke="#99b1de" width="224" x="26" y="48"></rect>
+<text fill="#234d9c" font-size="12" font-weight="800" x="40" y="70">① 隔离沙箱（防串数据）</text>
+<text fill="#47525e" font-size="10.5" x="40" y="90">独立容器/云沙箱运行</text>
+<text fill="#47525e" font-size="10.5" x="40" y="108">任务结束释放算力，状态不丢</text>
+<rect fill="#eef6f3" height="74" rx="8" stroke="#8eb8ad" width="224" x="268" y="48"></rect>
+<text fill="#1d6a5c" font-size="12" font-weight="800" x="282" y="70">② 状态记忆（可回溯）</text>
+<text fill="#47525e" font-size="10.5" x="282" y="90">会话进度、中间文件、产物留痕</text>
+<text fill="#47525e" font-size="10.5" x="282" y="108">出错可定位到具体节点与版本</text>
+<rect fill="#fdf8ec" height="74" rx="8" stroke="#d6b46b" width="224" x="510" y="48"></rect>
+<text fill="#9a5c12" font-size="12" font-weight="800" x="524" y="70">③ 组织上下文（知识供给）</text>
+<text fill="#47525e" font-size="10.5" x="524" y="90">散落文档/表/口径整理为本体</text>
+<text fill="#47525e" font-size="10.5" x="524" y="108">配 Harness 护栏把幻觉关进笼子</text>
+<!-- 5-Step Loop -->
+<text fill="#22201e" font-size="12" font-weight="800" x="26" y="150">FDE 场景交付五步闭环（拒绝一步到位造大平台）</text>
+<g font-size="11" text-anchor="middle">
+<rect fill="#ffffff" height="58" rx="8" stroke="#1d6a5c" stroke-width="1.3" width="124" x="26" y="164"></rect>
+<text fill="#1d6a5c" font-weight="800" x="88" y="186">1. 痛点画像</text>
+<text fill="#5c564f" font-size="10" x="88" y="205">锁高频耗时/高错点</text>
+<line marker-end="url(#m09-arr)" stroke="#1d6a5c" stroke-width="1.6" x1="152" x2="170" y1="193" y2="193"></line>
+<rect fill="#ffffff" height="58" rx="8" stroke="#1d6a5c" stroke-width="1.3" width="124" x="174" y="164"></rect>
+<text fill="#1d6a5c" font-weight="800" x="236" y="186">2. 沙箱搭原型</text>
+<text fill="#5c564f" font-size="10" x="236" y="205">真脏数据跑通闭环</text>
+<line marker-end="url(#m09-arr)" stroke="#1d6a5c" stroke-width="1.6" x1="300" x2="318" y1="193" y2="193"></line>
+<rect fill="#ffffff" height="58" rx="8" stroke="#1d6a5c" stroke-width="1.3" width="124" x="322" y="164"></rect>
+<text fill="#1d6a5c" font-weight="800" x="384" y="186">3. 对账验收</text>
+<text fill="#5c564f" font-size="10" x="384" y="205">四维罗盘算 ROI</text>
+<line marker-end="url(#m09-arr)" stroke="#1d6a5c" stroke-width="1.6" x1="448" x2="466" y1="193" y2="193"></line>
+<rect fill="#ffffff" height="58" rx="8" stroke="#1d6a5c" stroke-width="1.3" width="124" x="470" y="164"></rect>
+<text fill="#1d6a5c" font-weight="800" x="532" y="186">4. 固化代码轨</text>
+<text fill="#5c564f" font-size="10" x="532" y="205">稳定规则沉淀脚本</text>
+<line marker-end="url(#m09-arr)" stroke="#1d6a5c" stroke-width="1.6" x1="596" x2="614" y1="193" y2="193"></line>
+<rect fill="#22201e" height="58" rx="8" width="116" x="618" y="164"></rect>
+<text fill="#ffd99b" font-weight="800" x="676" y="186">5. 陪练交接</text>
+<text fill="#e4ddd0" font-size="10" x="676" y="205">资产归客户组织</text>
+</g>
+<text fill="#a83226" font-size="11" font-weight="700" text-anchor="middle" x="380" y="252">标杆参照（V2）：徐工维保 3 万→5000 元（降本 6 倍） · 飞鹤排产 3 小时→分钟级 · 比亚迪研发周期缩近 30%</text>
+</svg>
+<div class="fig-cap"><span>图 9 · 智能体三项工程底座（沙箱 / 记忆 / 上下文）× 场景五步闭环</span><span>补齐原 Ch11 架构与标杆对照图</span></div></div>
+<div class="tbl-wrap"><table>
+<thead><tr><th>工程新要求</th><th>客户真正的业务诉求</th><th>FDE 标准交付动作</th></tr></thead>
+<tbody>
+<tr><td><strong>隔离环境</strong></td><td>不同部门、不同任务绝不能串数据、串状态</td><td>为每类任务配独立云沙箱/容器，算力用完即释放，但核心状态不丢</td></tr>
+<tr><td><strong>状态延续</strong></td><td>做到哪一步、读了哪张表、改了什么都要留痕</td><td>落一套“任务记忆”机制：上下文、中间产物、报错日志全链路可回溯</td></tr>
+<tr><td><strong>知识供给</strong></td><td>散落在微信、Excel、ERP 里的经验要能被调用</td><td>用本体与知识引擎把多源非标数据整理成 Agent 可调用的“组织上下文”</td></tr>
+</tbody>
+</table></div>
+<div class="sec-h"><span>02 · 双师实证对照</span><h2>外部标杆（V2）与自有实战（V1）如何相互印证？</h2></div>
+<div class="case-grid">
+<div class="case-card">
+<span class="c-tag">V2 公开标杆 · 制造维保</span>
+<h4>徐工制造：降本 6 倍</h4>
+<p>将非标维保视频制作流水线化，周期压缩至约 1 周，单条成本由约 <strong>3 万元降至约 5,000 元</strong>——切中“成本维 + 速度维”双象限。</p>
+</div>
+<div class="case-card">
+<span class="c-tag">V2 公开标杆 · 排产研发</span>
+<h4>飞鹤排产 &amp; 比亚迪研发</h4>
+<p>飞鹤生产排产从 <strong>3 小时压到分钟级</strong>；比亚迪将 AI 嵌入软件研发全链路（SDLC），整体交付周期缩短<strong>近 30%</strong>。</p>
+</div>
+<div class="case-card">
+<span class="c-tag">V1 自有实战 · 垂直深耕</span>
+<h4>林翼巡 / 标签合规 / 跨境单</h4>
+<p>在林业低空巡检、食品标签合规审核、餐饮成本异常与电商订单核对中，一律用<strong>代码轨跑精确校验 + 本体管口径</strong>，用最小闭环扛住真实脏数据。</p>
+</div>
+</div>
+<div class="sec-h"><span>03 · 写进指导书的四条铁律</span><h2>任何场景落地前，逐条打勾</h2></div>
+<div class="rule-list">
+<div class="rule-item"><b>铁律 1 · 场景切口要窄到能在一周内见真血</b>：宁可把“一张退货判定单”做到 95% 准确，也不把“全公司智能客服”做到 60%。</div>
+<div class="rule-item"><b>铁律 2 · 脏数据必须第一天进沙箱</b>：客户给的完美样例毫无意义，直接要过去 30 天报错最多、扯皮最凶的历史单据。</div>
+<div class="rule-item"><b>铁律 3 · 跑通即固化，绝不让模型重复花冤枉钱</b>：只要某个判断步骤连续跑稳，立刻用固化单向阀写成确定性脚本或 MCP 工具。</div>
+<div class="rule-item"><b>铁律 4 · 每做完一个场景，必须反哺资产库与教学案例</b>：严格执行反孤岛条款，把经验拆成可复用的 Skill、评测集与课堂实训模块。</div>
+</div>
+</div>
+</section>
+<section class="page chapter-page" data-ch-id="ch10" data-page="11" data-tags="科学·技术·工程 双师闭环 随时态 四步反射弧 三道刹车闸 L0-L3谱系 势道法术器 1+1+1路由 大睡理论 技术通缩" data-title="在“假设”与“账单”之间：双师闭环、随时态与思维 OS v2.0" data-vol="卷五 · 道与器：双师闭环、随时态与个人思维 OS" id="page-11">
+<div class="ch-masthead">
+<span class="ch-vol">卷五 · 道与器：双师闭环、随时态与个人思维 OS</span>
+<span class="ch-layer">道与器 · 双师心法 · 约 7 分钟</span>
+</div>
+<h1 class="ch-title"><span class="ch-num">10</span>在“假设”与“账单”之间：双师闭环、随时态与思维 OS v2.0</h1>
+<p class="ch-subtitle">科学求真 × 技术求能 × 工程求值；思维肌肉常开、体力承诺关紧，用 1+1+1 路由驾驭多核人生</p>
+<div class="ch-tags"><span class="ch-tag" onclick="openSearchWith('科学·技术·工程')">#科学·技术·工程</span><span class="ch-tag" onclick="openSearchWith('双师闭环')">#双师闭环</span><span class="ch-tag" onclick="openSearchWith('随时态')">#随时态</span><span class="ch-tag" onclick="openSearchWith('四步反射弧')">#四步反射弧</span><span class="ch-tag" onclick="openSearchWith('三道刹车闸')">#三道刹车闸</span><span class="ch-tag" onclick="openSearchWith('L0-L3谱系')">#L0-L3谱系</span><span class="ch-tag" onclick="openSearchWith('势道法术器')">#势道法术器</span><span class="ch-tag" onclick="openSearchWith('1+1+1路由')">#1+1+1路由</span><span class="ch-tag" onclick="openSearchWith('大睡理论')">#大睡理论</span><span class="ch-tag" onclick="openSearchWith('技术通缩')">#技术通缩</span></div>
+<div class="quick-card">
+<div class="qc-head">⚡ 30 秒现场速查卡 · 见客户 / 复盘直接调用</div>
+<div class="qc-grid">
+<div class="qc-item"><span class="qc-k">核心判断</span><span class="qc-v">技术实现层会剧烈通缩（该睡果断睡），但<strong>问题定义权、业务语义主权、三层翻译力与交付信用</strong>永远复利（一天不能睡）。</span></div>
+<div class="qc-item"><span class="qc-k">一句话口径</span><span class="qc-v">“我既站在高校讲台守住原理与反例，又蹲在企业现场扛过脏数据与账单——我是‘假设’与‘账单’之间的翻译官。”</span></div>
+<div class="qc-item"><span class="qc-k">进场第一问</span><span class="qc-v">眼前这件事的主镜片是谁验收、算谁的账？我有没有把“随时能想明白”错签成了“无限体力兜底”？</span></div>
+<div class="qc-item qc-red"><span class="qc-k">🛑 关联红线</span><span class="qc-v">三道刹车闸：不免费体力兜底、无脏数据不承诺 ROI、只做可交接资产；每阶段只允许 1–2 条主攻线。</span></div>
+</div>
+</div>
+<div class="chapter-body" data-ch="ch10">
+<p class="lead-drop">前阵子科技圈疯传“大睡理论”——新模型跑得太快，今天熬夜写的插件过两个月就被原生吞噬，不如大睡一觉。作为同时站在高校讲台（假设权）与企业现场（验证场）的双师型交付者，我的判断很直接：<strong>模型每 24 天可以升级一次，但人的问题定义权、业务语义所有权与交付信用，从来没有自动升级包。</strong>这一篇，把“科学·技术·工程闭环”、“随时有 FDE 的四步反射弧”与最新定稿的<strong>《多画像思维操作系统 v2.0》</strong>融为一炉，作为整本业务手册的心法总闸。</p>
+<div class="sec-h"><span>01 · 三层咬合齿轮（Core-4）</span><h2>科学 · 技术 · 工程不是阶梯，是反向拉动的齿轮</h2></div>
+<p>很多人以为成果转化是“科学 → 技术 → 工程”的单向瀑布，结果论文写了一堆，现场一个用不了。真实世界是反向咬合的：<strong>工程层的真实账单定义技术切口，技术层的瓶颈划定科学探索的边界。</strong>双师真正的不可替代性，就在于能用企业一线“伤疤案例”反哺课堂，再用高校的结构化抽象（本体与原理）反哺企业诊断，避免沦为纯外包。</p>
+<div class="fig-box">
+<svg aria-label="科学·技术·工程三层咬合齿轮与双师翻译官闭环图" role="img" viewbox="0 0 760 270">
+<defs>
+<marker id="m10-arr" markerheight="6" markerwidth="6" orient="auto" refx="8" refy="5" viewbox="0 0 10 10">
+<path d="M2 1L8 5L2 9" fill="none" stroke="#a83226" stroke-linecap="round" stroke-width="1.7"></path>
+</marker>
+</defs>
+<rect fill="#fcfaf5" height="254" rx="12" stroke="#dfd6c5" stroke-width="1.2" width="744" x="8" y="8"></rect>
+<text fill="#22201e" font-size="13.5" font-weight="800" x="26" y="34">图 10 · 科学 · 技术 · 工程三层咬合齿轮：工程账单反向定义技术与科学边界</text>
+<!-- 3 interlocking boxes -->
+<rect fill="#eff3fb" height="122" rx="10" stroke="#234d9c" stroke-width="1.4" width="218" x="26" y="54"></rect>
+<text fill="#234d9c" font-size="13" font-weight="800" text-anchor="middle" x="135" y="78">科学层 · 求真（假设权）</text>
+<text fill="#47525e" font-size="11" x="40" y="102">• 产出：论文、机理、边界反例</text>
+<text fill="#47525e" font-size="11" x="40" y="122">• 容错：高容错，允许证伪失败</text>
+<text fill="#47525e" font-size="11" x="40" y="142">• 场景：高校科研、算法探索</text>
+<text fill="#a83226" font-size="10.5" font-weight="700" x="40" y="164">禁忌：拿未验证假设去签商业保底</text>
+<rect fill="#fdf8ec" height="122" rx="10" stroke="#b46918" stroke-width="1.4" width="218" x="271" y="54"></rect>
+<text fill="#9a5c12" font-size="13" font-weight="800" text-anchor="middle" x="380" y="78">技术层 · 求能（原型力）</text>
+<text fill="#47525e" font-size="11" x="285" y="102">• 产出：Skill、工具链、MCP</text>
+<text fill="#47525e" font-size="11" x="285" y="122">• 特征：2–6 个月剧烈技术通缩</text>
+<text fill="#47525e" font-size="11" x="285" y="142">• 策略：能力 ID 稳定，工具可替换</text>
+<text fill="#9a5c12" font-size="10.5" font-weight="700" x="285" y="164">铁律：只做最小可验证原型</text>
+<rect fill="#eef6f3" height="122" rx="10" stroke="#1d6a5c" stroke-width="1.5" width="218" x="516" y="54"></rect>
+<text fill="#1d6a5c" font-size="13" font-weight="800" text-anchor="middle" x="625" y="78">工程层 · 求值（账单权）</text>
+<text fill="#47525e" font-size="11" x="530" y="102">• 产出：ROI 账单、G1–G3 交付</text>
+<text fill="#47525e" font-size="11" x="530" y="122">• 容错：低容错，真脏数据扛压</text>
+<text fill="#47525e" font-size="11" x="530" y="142">• 场景：企业现场、签字验收</text>
+<text fill="#1d6a5c" font-size="10.5" font-weight="700" x="530" y="164">核心：工程账单反向定义技术需求</text>
+<!-- Reverse pull arrow -->
+<path d="M 625 182 L 625 206 L 135 206 L 135 182" fill="none" marker-end="url(#m10-arr)" stroke="#a83226" stroke-width="2"></path>
+<rect fill="#a83226" height="26" rx="13" width="330" x="215" y="193"></rect>
+<text fill="#ffffff" font-size="11.5" font-weight="700" text-anchor="middle" x="380" y="210">反向拉动：现场账单 → 定义技术切口 → 划定科学边界</text>
+<text fill="#22201e" font-size="11.5" font-weight="700" text-anchor="middle" x="380" y="244">双师定位：不是学术派也不是纯外包，是“假设”与“账单”之间的翻译官（Core-4）</text>
+</svg>
+<div class="fig-cap"><span>图 10 · 科学·技术·工程三层咬合齿轮与双师翻译官闭环</span><span>合并原 Ch12/Ch13 核心心法</span></div></div>
+<div class="sec-h"><span>02 · 随时有 FDE 的状态与能力（Core-6）</span><h2>思维肌肉常开（四步反射弧）× 体力承诺关紧（三道刹车闸）</h2></div>
+<p>进入“随时有 FDE”的状态，意味着哪怕在同行饭局、沙龙聊天或业主随口抱怨的 10 分钟里，你的大脑都能自动跑完一遍<strong>四步反射弧</strong>：滤方案壳 → 找语义断点 → 定 L0–L3 最轻切口 → 锁验收标准。但越是敏捷，越必须装紧<strong>三道刹车闸</strong>，否则就会从“随时有洞察”滑向“随时被白嫖、无限透支精力”。</p>
+<div class="fig-box">
+<svg aria-label="随时有 FDE 四步反射弧与三道刹车闸图" role="img" viewbox="0 0 760 280">
+<defs>
+<marker id="m11-arr" markerheight="6" markerwidth="6" orient="auto" refx="8" refy="5" viewbox="0 0 10 10">
+<path d="M2 1L8 5L2 9" fill="none" stroke="#1d6a5c" stroke-linecap="round" stroke-width="1.6"></path>
+</marker>
+</defs>
+<rect fill="#fcfaf5" height="264" rx="12" stroke="#dfd6c5" stroke-width="1.2" width="744" x="8" y="8"></rect>
+<text fill="#22201e" font-size="13.5" font-weight="800" x="26" y="34">图 11 · “随时有 FDE”：思维肌肉常开（四步反射弧）× 体力承诺关紧（三道刹车闸）</text>
+<!-- 4-step reflex arc -->
+<g font-size="11.5" text-anchor="middle">
+<rect fill="#eef6f3" height="72" rx="8" stroke="#1d6a5c" stroke-width="1.3" width="162" x="26" y="52"></rect>
+<text fill="#1d6a5c" font-weight="800" x="107" y="74">① 滤方案壳</text>
+<text fill="#47525e" font-size="10.5" x="107" y="94">剥掉“上 AI/做大屏”</text>
+<text fill="#47525e" font-size="10.5" x="107" y="111">还原岗位原话事实</text>
+<line marker-end="url(#m11-arr)" stroke="#1d6a5c" stroke-width="1.6" x1="191" x2="209" y1="88" y2="88"></line>
+<rect fill="#eef6f3" height="72" rx="8" stroke="#1d6a5c" stroke-width="1.3" width="162" x="213" y="52"></rect>
+<text fill="#1d6a5c" font-weight="800" x="294" y="74">② 找语义断点</text>
+<text fill="#47525e" font-size="10.5" x="294" y="94">卡在口径模糊还是</text>
+<text fill="#47525e" font-size="10.5" x="294" y="111">脏数据/权责断点？</text>
+<line marker-end="url(#m11-arr)" stroke="#1d6a5c" stroke-width="1.6" x1="378" x2="396" y1="88" y2="88"></line>
+<rect fill="#eef6f3" height="72" rx="8" stroke="#1d6a5c" stroke-width="1.3" width="162" x="400" y="52"></rect>
+<text fill="#1d6a5c" font-weight="800" x="481" y="74">③ 定最轻切口</text>
+<text fill="#47525e" font-size="10.5" x="481" y="94">按 L0→L3 分级出招</text>
+<text fill="#47525e" font-size="10.5" x="481" y="111">不是每次都造一艘船</text>
+<line marker-end="url(#m11-arr)" stroke="#1d6a5c" stroke-width="1.6" x1="565" x2="583" y1="88" y2="88"></line>
+<rect fill="#eef6f3" height="72" rx="8" stroke="#1d6a5c" stroke-width="1.3" width="147" x="587" y="52"></rect>
+<text fill="#1d6a5c" font-weight="800" x="660" y="74">④ 锁验收标准</text>
+<text fill="#47525e" font-size="10.5" x="660" y="94">先定判卷口径与边界</text>
+<text fill="#47525e" font-size="10.5" x="660" y="111">未确认绝不开工</text>
+</g>
+<!-- 3 Brakes -->
+<rect fill="#fdf2ef" height="110" rx="10" stroke="#a83226" stroke-width="1.4" width="708" x="26" y="144"></rect>
+<text fill="#a83226" font-size="12.5" font-weight="800" x="42" y="168">🛑 必须装上的「三道刹车闸」（防止随时态滑向无限透支）</text>
+<rect fill="#ffffff" height="60" rx="7" stroke="#d89d95" width="214" x="42" y="180"></rect>
+<text fill="#22201e" font-size="11.5" font-weight="800" x="54" y="200">刹车 ① 不免费体力兜底</text>
+<text fill="#5c564f" font-size="10.5" x="54" y="218">脑子可以随时出 L0 一页纸，</text>
+<text fill="#5c564f" font-size="10.5" x="54" y="232">手绝不替客户无限写代码救火</text>
+<rect fill="#ffffff" height="60" rx="7" stroke="#d89d95" width="214" x="272" y="180"></rect>
+<text fill="#22201e" font-size="11.5" font-weight="800" x="284" y="200">刹车 ② 无脏数据不承诺 ROI</text>
+<text fill="#5c564f" font-size="10.5" x="284" y="218">严禁用合成微 Demo 冒充实证，</text>
+<text fill="#5c564f" font-size="10.5" x="284" y="232">真样本未到场绝不签准确率保底</text>
+<rect fill="#ffffff" height="60" rx="7" stroke="#d89d95" width="216" x="502" y="180"></rect>
+<text fill="#22201e" font-size="11.5" font-weight="800" x="514" y="200">刹车 ③ 只做可交接系统</text>
+<text fill="#5c564f" font-size="10.5" x="514" y="218">交付物必须沉淀为本体/Skill，</text>
+<text fill="#5c564f" font-size="10.5" x="514" y="232">护住四个自由与精力主权</text>
+</svg>
+<div class="fig-cap"><span>图 11 · “随时态”四步反射弧 × 三道刹车闸</span><span>护住精力主权与四个自由</span></div></div>
+<div class="tbl-wrap"><table>
+<thead><tr><th>交付梯队</th><th>典型轻重形态</th><th>适用场景</th><th>投入节奏</th><th>证据与边界要求</th></tr></thead>
+<tbody>
+<tr><td><strong>L0 · 破题</strong></td><td>一页 A4 需求与边界交接卡</td><td>沙龙交流、业主初聊、滤伪需求</td><td>10–30 分钟</td><td>标注原话/观察/假设三源隔离</td></tr>
+<tr><td><strong>L1 · 诊断</strong></td><td>2.5D 诊断工作台 + A4 调研对比表</td><td>进场前案头基线与现场访谈核对</td><td>1–3 天</td><td>区分案头预测与现场笔录</td></tr>
+<tr><td><strong>L2 · 沉淀</strong></td><td>标准化 Skill 资产包 / 本体图谱</td><td>高频重复流程沉淀为团队工具</td><td>3–7 天</td><td>附 SKILL.md、脚本与自检清单</td></tr>
+<tr><td><strong>L2+ · 教学</strong></td><td>离线互动 HTML 课件 / 实验手册</td><td>产教研融合、内训与大创指导</td><td>1–2 周</td><td>含真实数据集与双层排错注释</td></tr>
+<tr><td><strong>L3 · 闭环</strong></td><td>最小可用 PoC / 人机协同工作流</td><td>真痛点与脏数据就位后的落地</td><td>2–6 周</td><td>G1 判卷签字，严禁合成数据冒充</td></tr>
+</tbody>
+</table></div>
+<div class="sec-h"><span>03 · 随身推演台（1+1+1 多视角路由实战）</span><h2>点选 4 类高频现场场景，3 秒呼出破题路由与刹车线</h2></div>
+<div class="sim-box">
+<div class="sim-tabs" role="tablist">
+<button class="sim-tab active" data-sim="s1" onclick="switchSim('s1')">① 老板要“上 AI 大屏”</button>
+<button class="sim-tab" data-sim="s2" onclick="switchSim('s2')">② 县域产业升级方案</button>
+<button class="sim-tab" data-sim="s3" onclick="switchSim('s3')">③ 交付后客户要“教团队”</button>
+<button class="sim-tab" data-sim="s4" onclick="switchSim('s4')">④ 高负荷多线并行焦虑</button>
+</div>
+<div class="sim-panel active" id="sim-s1">
+<div class="sim-meta"><b>1+1+1 路由</b>：主镜片 [1 商业 FDE] + 副镜片 [2 工程技术]</div>
+<p><strong>四步反射弧</strong>：① 剥掉“大屏/大模型”壳，问清最痛的岗位错判点；② 查清是口径断点还是数据缺失；③ 压成 L0 一页初诊卡 + L2 单场景切口；④ 要求客户先出 30 条历史脏数据再谈报价。</p>
+<p class="sim-brake">🛑 <strong>刹车动作</strong>：绝不在没看脏数据前报一口价或承诺准确率；A 类单场景客户做完 L2 就收口。</p>
+</div>
+<div class="sim-panel" id="sim-s2">
+<div class="sim-meta"><b>1+1+1 路由</b>：主镜片 [1 商业 FDE] + 副镜片 [4 教学育人 &amp; 5 社会咨政]</div>
+<p><strong>四步反射弧</strong>：① 用 Core-3 拆开“政府宏观展示”与“企业一线痛点”；② 锁一个 L1/L2 最小切口（如特色农产品标签合规/低空巡检）；③ 向上提炼“县域不做底座、做特色语义节点”的咨政报告；④ 向下拆成学生可跑的实训模块，一鱼三吃但不混账。</p>
+<p class="sim-brake">🛑 <strong>刹车动作</strong>：商业验收按账单算，科研与教学按育人算，绝不拿学术探索容错率签商业保底。</p>
+</div>
+<div class="sim-panel" id="sim-s3">
+<div class="sim-meta"><b>1+1+1 路由</b>：主镜片 [1 商业 FDE] + 副镜片 [4 教学学习]</div>
+<p><strong>四步反射弧</strong>：① 追问“除了这个还有哪 2 个场景、具体谁接管”；② 看首场景两周内是否有人提 ≥3 条有效 Bad Case 锁定真种子；③ 报 L3 交接包（3–6 万）或 0 号 ITBP 驻场（8–12k/月）；④ 用“换人可跑”绑尾款。</p>
+<p class="sim-brake">🛑 <strong>刹车动作</strong>：绝不降单价变身传统讲师；没有第二战场或没人提 Bad Case，坚决不卖 L3。</p>
+</div>
+<div class="sim-panel" id="sim-s4">
+<div class="sim-meta"><b>1+1+1 路由</b>：主镜片 [6 生活与自我安顿] + 副镜片 [Core-6 动态刹车]</div>
+<p><strong>四步反射弧</strong>：① 识别是否把“能看懂”变成了“什么都要亲手做成体系”；② 用大睡理论手术刀切掉 30% 注定通缩的工具折腾；③ 本阶段只保留 1–2 条主攻线，其余赛道合法进入休眠态（dormant）；④ 守住四个自由的动态协调与周期性自我解构。</p>
+<p class="sim-brake">🛑 <strong>刹车动作</strong>：思维肌肉常开，体力承诺关紧；宁可拉刹车，不靠肉身无限兜底。</p>
+</div>
+</div>
+<div class="coda-card">
+<div class="coda-k">手册收口 · OPC × FDE 终极铁律</div>
+<p>工具每天都在通缩，模型每季都在换代，但<strong>扎根真实泥土的业务语义、经得起脏数据毒打的工程契约、以及“靠谱大于聪明、伤疤大于样板”的交付信用</strong>，永远属于你自己。</p>
+<p>把这本手册装在手机里：见客户前翻 30 秒速查卡，谈报价前核一遍三张价签与十二条红线，收工后把新的伤疤记进批注抽屉——<strong>每跑通一次，就沉淀成下一次的复利。</strong></p>
+</div>
+</div>
+</section>
+<section class="page chapter-page" data-ch-id="ch11" data-page="12" data-tags="P-01跨境索赔 P-02食品标签 P-03餐饮工作台 P-08模型训练 90天快照 工时实测 双栏复盘" data-title="一线交付实证台账：P-01 至 P-08 工程样本与双栏复盘" data-vol="卷六 · 实战案例、岗位诊断与关停反例库" id="page-12">
+<div class="ch-masthead">
+<span class="ch-vol">卷六 · 实战案例、岗位诊断与关停反例库</span>
+<span class="ch-layer">器 · 实证台账 · 约 6 分钟</span>
+</div>
+<h1 class="ch-title"><span class="ch-num">11</span>一线交付实证台账：P-01 至 P-08 工程样本与双栏复盘</h1>
+<p class="ch-subtitle">小样本真交付不夸大、不粉饰：用真实工时、错判根因与 90 天快照阻断说话</p>
+<div class="ch-tags"><span class="ch-tag" onclick="openSearchWith('P-01跨境索赔')">#P-01跨境索赔</span><span class="ch-tag" onclick="openSearchWith('P-02食品标签')">#P-02食品标签</span><span class="ch-tag" onclick="openSearchWith('P-03餐饮工作台')">#P-03餐饮工作台</span><span class="ch-tag" onclick="openSearchWith('P-08模型训练')">#P-08模型训练</span><span class="ch-tag" onclick="openSearchWith('90天快照')">#90天快照</span><span class="ch-tag" onclick="openSearchWith('工时实测')">#工时实测</span><span class="ch-tag" onclick="openSearchWith('双栏复盘')">#双栏复盘</span></div>
+<div class="quick-card">
+<div class="qc-head">⚡ 30 秒现场速查卡 · 见客户 / 复盘直接调用</div>
+<div class="qc-grid">
+<div class="qc-item"><span class="qc-k">核心判断</span><span class="qc-v">工具级轻契约实测交付周期 <strong>50–58 小时、结算 3.2–4.2 万元</strong>；决定线上稳不稳的不是提示词，而是<strong>快照防过期与边界签字</strong>。</span></div>
+<div class="qc-item"><span class="qc-k">一句话口径</span><span class="qc-v">“我们在跨境索赔初测时 24 单错过 5 单，靠加 90 天外部规则快照阻断与四岗边界签字，复测打到 0 错判、0 单错过索赔窗口。”</span></div>
+<div class="qc-item"><span class="qc-k">进场第一问</span><span class="qc-v">这个案例里哪几条规则依赖外部平台/国标政策？它的生效日期和超期阻断周期怎么设？</span></div>
+<div class="qc-item qc-red"><span class="qc-k">🛑 关联红线</span><span class="qc-v">严禁拿脱敏演示样例（如 P-03 餐饮工作台）当真实经营战果；每例复盘必须同时写「可借鉴」与「不可照搬」。</span></div>
+</div>
+</div>
+<div class="chapter-body" data-ch="ch11">
+<p class="lead-drop">做同行交流或见企业老板，最容易失信于人的不是没有大厂案例，而是把「方案当上线」「把演示数据当经营结果」。本篇按 <strong>P1 实证（有验收/规则集/测试报告）</strong> 与 <strong>脱敏原型</strong> 严格分栏，浓缩四条工具级完整工时账单与四个核心工程切片，并附上「轻契约四件套」的真实踩坑修复路径。</p>
+<div class="sec-h"><span>01 · 四单工具级完整工时与结算实测（V1 一手台账）</span><h2>OPC 二档轻契约的真实人效与定价锚</h2></div>
+<div class="tbl-wrap"><table>
+<thead><tr><th>脱敏交付案例</th><th>实测总工时</th><th>首期结算</th><th>核心交付形态与验收抓手</th></tr></thead>
+<tbody>
+<tr><td><strong>恒声项目</strong></td><td>50.0 h</td><td>3.6 万元</td><td>单点规则校验与数据对齐工具，真实数据亲手测通过</td></tr>
+<tr><td><strong>P-02 · 食品标签合规审核</strong></td><td>58.0 h</td><td>4.2 万元</td><td>23 条规则集（3 条停用不删）+ GB 28050-2025 补规回归 26 案例</td></tr>
+<tr><td><strong>P-01 · 跨境物流异常索赔</strong></td><td>54.0 h</td><td>3.9 万元</td><td>规则集 1.2.0 + OUT-001（13 字段）+ 90 天快照阻断 + 四岗边界签字</td></tr>
+<tr><td><strong>培训运营自动化</strong></td><td>55.5 h</td><td>3.2 万元</td><td>高频运营流水线 + 人工复核闸口，压降人工机械整理耗时</td></tr>
+</tbody>
+</table></div>
+<p><strong>算账启示：</strong>单人 50–58 小时落地一个高价值单点工具，结算落在 3.2–4.2 万元区间，证明「二档轻契约」在腰部市场具备极佳的单位时间产出比；2027 年的胜负手在于把同类第二单工时压到首单的 <strong>60% 以内（约 30–34h）</strong>，并转化出 L4 年费。</p>
+<div class="fig-box">
+<svg aria-label="二档轻契约四件套与90天快照阻断工程链路图" role="img" viewbox="0 0 760 280">
+<defs>
+<marker id="m13-arr" markerheight="6" markerwidth="6" orient="auto" refx="8" refy="5" viewbox="0 0 10 10">
+<path d="M2 1L8 5L2 9" fill="none" stroke="#1d6a5c" stroke-linecap="round" stroke-width="1.8"></path>
+</marker>
+<marker id="m13-red" markerheight="6" markerwidth="6" orient="auto" refx="8" refy="5" viewbox="0 0 10 10">
+<path d="M2 1L8 5L2 9" fill="none" stroke="#a83226" stroke-linecap="round" stroke-width="1.8"></path>
+</marker>
+</defs>
+<rect fill="#fcfaf5" height="264" rx="12" stroke="#dfd6c5" stroke-width="1.2" width="744" x="8" y="8"></rect>
+<text fill="#22201e" font-size="13.5" font-weight="800" x="26" y="34">图 13 · 二档「轻契约四件套」与 90 天快照阻断机制（P-01 / P-02 实证）</text>
+<text fill="#7a746c" font-size="11" text-anchor="end" x="734" y="34">从初测 20.8% 错判 → 0 错判</text>
+<!-- Step 1 -->
+<rect fill="#ffffff" height="122" rx="8" stroke="#9ec4b9" stroke-width="1.3" width="160" x="24" y="54"></rect>
+<text fill="#1d6a5c" font-size="12" font-weight="800" text-anchor="middle" x="104" y="76">① rules.csv 规则表</text>
+<text fill="#3a3530" font-size="10.5" x="34" y="96">• 版本号 + change_log</text>
+<text fill="#3a3530" font-size="10.5" x="34" y="114">• basis（制度/国标依据）</text>
+<text fill="#3a3530" font-size="10.5" x="34" y="132">• 外部快照号（域名/抓期）</text>
+<text fill="#3a3530" font-size="10.5" x="34" y="150">• 旧规停用保留不删</text>
+<text fill="#1d6a5c" font-size="10" font-weight="700" x="34" y="167">例：SEM-CB-CLAIM 1.2.0</text>
+<line marker-end="url(#m13-arr)" stroke="#1d6a5c" stroke-width="1.8" x1="186" x2="206" y1="115" y2="115"></line>
+<!-- Step 2 -->
+<rect fill="#fdf2ef" height="122" rx="8" stroke="#d89d95" stroke-width="1.3" width="168" x="210" y="54"></rect>
+<text fill="#a83226" font-size="12" font-weight="800" text-anchor="middle" x="294" y="76">② 封闭世界校验器</text>
+<text fill="#3a3530" font-size="10.5" x="220" y="96">• 核数字必核生效日期</text>
+<text fill="#a83226" font-size="10.5" font-weight="700" x="220" y="114">• 快照超 90 天直接阻断</text>
+<text fill="#3a3530" font-size="10.5" x="220" y="132">• 缺字段/异常态强制兜底</text>
+<text fill="#3a3530" font-size="10.5" x="220" y="150">• 封闭词汇门防静默漏检</text>
+<text fill="#a83226" font-size="10" font-weight="700" x="220" y="167">规避开放世界 100% 漏检</text>
+<line marker-end="url(#m13-arr)" stroke="#1d6a5c" stroke-width="1.8" x1="380" x2="400" y1="115" y2="115"></line>
+<!-- Step 3 -->
+<rect fill="#eef6f3" height="122" rx="8" stroke="#8eb8ad" stroke-width="1.3" width="154" x="404" y="54"></rect>
+<text fill="#1d6a5c" font-size="12" font-weight="800" text-anchor="middle" x="481" y="76">③ 标准输出单</text>
+<text fill="#3a3530" font-size="10.5" x="414" y="96">• 字段直对客户财务台账</text>
+<text fill="#3a3530" font-size="10.5" x="414" y="114">• 每条结论挂规则依据号</text>
+<text fill="#3a3530" font-size="10.5" x="414" y="132">• 明确区分通过/兜底/驳回</text>
+<text fill="#3a3530" font-size="10.5" x="414" y="150">• 零自由发挥黑盒文本</text>
+<text fill="#1d6a5c" font-size="10" font-weight="700" x="414" y="167">例：OUT-001（13 字段）</text>
+<line marker-end="url(#m13-red)" stroke="#a83226" stroke-width="1.8" x1="560" x2="580" y1="115" y2="115"></line>
+<!-- Step 4 -->
+<rect fill="#fdf8ec" height="122" rx="8" stroke="#d6b46b" stroke-width="1.3" width="152" x="584" y="54"></rect>
+<text fill="#9a5c12" font-size="12" font-weight="800" text-anchor="middle" x="660" y="76">④ 人工闸口与边界</text>
+<text fill="#3a3530" font-size="10.5" x="594" y="96">• 写操作与放行由人签字</text>
+<text fill="#3a3530" font-size="10.5" x="594" y="114">• 8条禁止事项四岗签字</text>
+<text fill="#3a3530" font-size="10.5" x="594" y="132">• 6条已知限制明文公示</text>
+<text fill="#3a3530" font-size="10.5" x="594" y="150">• 记录人工复核率指标</text>
+<text fill="#9a5c12" font-size="10" font-weight="700" x="594" y="167">P-01：0单错过索赔窗口</text>
+<!-- Evidence Strip -->
+<rect fill="#ffffff" height="64" rx="8" stroke="#d5cbb8" width="712" x="24" y="192"></rect>
+<text fill="#22201e" font-size="11.5" font-weight="800" x="38" y="214">实证战果（小样本真实交付，边界透明）</text>
+<text fill="#4b4640" font-size="10.5" x="38" y="233">• P-01 跨境索赔（54.0h / 3.9万）：初测 24 单错 5 单（20.8%）→ 修复后 0 错判、兜底率 25%（6 单，其中 4 单为客户缺字段）。</text>
+<text fill="#4b4640" font-size="10.5" x="38" y="249">• P-02 食品标签（58.0h / 4.2万）：23 条规则（3 条停用不删），按 GB 28050-2025 补规并回归复测 26 个案例，放行仍由人签字。</text>
+</svg>
+<div class="fig-cap"><span>图 13 · 二档轻契约四件套与 90 天外部快照阻断链路</span><span>样本：P-01 / P-02 实证</span></div></div>
+<div class="sec-h"><span>02 · 四大核心工程样本解剖（附「可借鉴 / 不可照搬」双栏）</span><h2>只写成功不写伤疤，说明案例还没复盘到底</h2></div>
+<div class="tbl-wrap"><table>
+<thead><tr><th>编号与项目</th><th>真实问题与工程改法</th><th>✅ 可借鉴（复用资产）</th><th>⛔ 不可照搬（边界与警示）</th></tr></thead>
+<tbody>
+<tr>
+<td><strong>P-01 · 跨境物流异常索赔判定</strong><br/>（38 项交付）</td>
+<td>初测 24 单错 5 单（20.8%），根因是索赔窗口取旧值 + 例外条款抽自假源。补齐每条规则 <code>basis</code>、外部快照号（超 90 天直接阻断）与 <code>change_log</code> 后，复测 <strong>0 错判</strong>，兜底率 25%（6 单中 4 单系客户缺字段），硬指标「0 单因工具错过窗口」达成。</td>
+<td><code>rules.csv</code> 版本化 + 90 天快照阻断 + OUT-001（13 字段直对台账）+ 8 条禁止事项与 6 条已知限制四岗签字。</td>
+<td>24 单属小样本真实交付，绝不能对外宣称“永远零错判”；客户源系统缺字段问题必须靠兜底转人工，不能让模型硬猜。</td>
+</tr>
+<tr>
+<td><strong>P-02 · 食品标签合规放行</strong><br/>（新国标回归）</td>
+<td>建立 23 条判定口径（其中 3 条因标准更新停用但保留不删，保证历史单可追溯）；5 个真实标签全链路走查，按 <strong>GB 28050-2025</strong> 新国标补规并回归复测 26 个案例，最终放行仍由合规人员签字。</td>
+<td>法规变动用「停用不删 + 回归评测集」管理；强合规场景坚持「AI 预审标红 + 人工签字放行」双岗制。</td>
+<td>绝不可省略最终人工签字做全自动放行；国标切换期必须单列年度规则维护费（L4 切入点）。</td>
+</tr>
+<tr>
+<td><strong>P-03 · 餐饮连锁 AI 工作台</strong><br/>（脱敏样例「嘉应客味」）</td>
+<td>v1 功能齐全但业主反馈「不知道第一步点哪」。v2.0 彻底重构为<strong>三认知入口</strong>（生意怎么流转 / 门店怎么归类 / 岗位怎么分工）+ 六段流转图「你在这」+ 四角色操作流，26 项浏览器实测 + 145 项自检全过。</td>
+<td>面向非技术老板/店长的交互设计：先给业务地图和「你在这」坐标，再给岗位按钮，绝不堆技术菜单。</td>
+<td><strong>严格标注为脱敏虚构数据样例</strong>，用于演示与认知对齐，绝不可充作真实连锁经营提升战果。</td>
+</tr>
+<tr>
+<td><strong>P-08 · 模型训练质量管理</strong><br/>（95 项资产）</td>
+<td>针对低空无人机与空间遥感模型训练（林翼巡、水库、固废、建筑外墙四条线），固化 <strong>31 条数据质量与训练放行判定口径</strong> + 5 个操作案例 +「方案生成—执行—诊断」三件套。</td>
+<td>把“炼丹手感”写成 31 条可机检放行门槛，避免脏标注直接进训练浪费算力与外业成本。</td>
+<td>垂直空间业务壁垒强但高度定制，切忌在未标准件化前盲目铺量接非标大单。</td>
+</tr>
+</tbody>
+</table></div>
+<details class="fold-box">
+<summary>📌 展开查看：其他已验证实证切片（中医问诊 v2 / 酒店订单核对 / 205 个技能生态）</summary>
+<div class="fold-body">
+<ul>
+<li><strong>单点工具快验证</strong>：酒店订单核对（30 人时）、食品标签审核，核心验收标准是「客户拿自己的真实脏数据亲手测」。</li>
+<li><strong>业务系统拆期交付</strong>：中医问诊系统 v2（19 张表 / 216 项测试上线），每期严格 ≤ 1 个月，验收看原岗位人员能否独立走通全流程。</li>
+<li><strong>知识按「可检索可调用」组织</strong>：本地实测沉淀 205 个技能（2026-10），ima 平台实名沉淀 88 个技能（2026-10-14）；绝不用文件数冒充成果数，只认能被新项目直接调用的资产。</li>
+</ul>
+</div>
+</details>
+</div>
+</section>
+<section class="page chapter-page" data-ch-id="ch12" data-page="13" data-tags="曜海跨境 32人脱敏 岗位优先诊断 四态核实 减法剔除 Demo候选 输入决策输出" data-title="曜海跨境（32人脱敏）岗位优先 FDE 诊断实操样板" data-vol="卷六 · 实战案例、岗位诊断与关停反例库" id="page-13">
+<div class="ch-masthead">
+<span class="ch-vol">卷六 · 实战案例、岗位诊断与关停反例库</span>
+<span class="ch-layer">术 · 岗位诊断 · 约 6 分钟</span>
+</div>
+<h1 class="ch-title"><span class="ch-num">12</span>曜海跨境（32人脱敏）岗位优先 FDE 诊断实操样板</h1>
+<p class="ch-subtitle">TikTok Shop + Amazon FBA + DTC 出海团队：10 大业务模块、四态核实与主动减法示范</p>
+<div class="ch-tags"><span class="ch-tag" onclick="openSearchWith('曜海跨境')">#曜海跨境</span><span class="ch-tag" onclick="openSearchWith('32人脱敏')">#32人脱敏</span><span class="ch-tag" onclick="openSearchWith('岗位优先诊断')">#岗位优先诊断</span><span class="ch-tag" onclick="openSearchWith('四态核实')">#四态核实</span><span class="ch-tag" onclick="openSearchWith('减法剔除')">#减法剔除</span><span class="ch-tag" onclick="openSearchWith('Demo候选')">#Demo候选</span><span class="ch-tag" onclick="openSearchWith('输入决策输出')">#输入决策输出</span></div>
+<div class="quick-card">
+<div class="qc-head">⚡ 30 秒现场速查卡 · 见客户 / 复盘直接调用</div>
+<div class="qc-grid">
+<div class="qc-item"><span class="qc-k">核心判断</span><span class="qc-v">进场诊断不画虚架构图，而是逐岗拆解<strong>输入 → 决策 → 输出 → 下游</strong>，用<strong>四态标签</strong>把 7 个高杠杆 Demo 与 2 类必须人做的减法边界一眼分开。</span></div>
+<div class="qc-item"><span class="qc-k">一句话口径</span><span class="qc-v">“我们不替你们换主播、也不替 QC 拆箱验货，我们专挑达人筛选、广告否词、FBA 断货与多平台净利对账这些最吃人力的环节先出结果。”</span></div>
+<div class="qc-item"><span class="qc-k">进场第一问</span><span class="qc-v">你们团队这 10 个岗位里，哪 2 个岗位每天花超过 3 小时在做跨表复制、筛选和人工肉眼核对？</span></div>
+<div class="qc-item qc-red"><span class="qc-k">🛑 关联红线</span><span class="qc-v">凡涉及情绪感染力（直播逼单）、实物物理判断（拆箱验货）和大额资金/客诉仲裁，坚决执行减法剔除或守死人工闸口。</span></div>
+</div>
+</div>
+<div class="chapter-body" data-ch="ch12">
+<p class="lead-drop">很多同行问：「进一家三五十人的民营企业，第一天到底怎么诊断，才能让老板觉得你是真懂业务而不是卖软件的？」这份脱敏样板——<strong>曜海跨境（32 人成熟小型出海团队，家居小家电，渠道覆盖 TikTok Shop 美英 + Amazon FBA + DTC 独立站）</strong>——给出了最标准的「岗位优先 FDE 诊断」打法：不谈概念，直接把每个岗位的输入、决策、输出和人机边界摊在桌面上现场打勾。</p>
+<div class="sec-h"><span>01 · 现场核实四态工作法</span><h2>点击下方标签，按核实状态筛选 10 个核心岗位切入点</h2></div>
+<p>现场调研时，所有假设一律先标 <code>〔H〕待现场核实</code>，跟岗看完真实表格和聊天记录后，才流转为 <code>✓ 已核实</code>、<code>★ Demo 候选</code>（首批 L2 切入）或 <code>✕ 减法剔除</code>（坚决不做，保护口碑与工时）。</p>
+<div class="role-filter-bar" id="yaohai-filter-bar">
+<button class="rf-btn active" data-filter="all" onclick="filterYaohai('all', this)">全部岗位 (10)</button>
+<button class="rf-btn" data-filter="demo" onclick="filterYaohai('demo', this)">★ Demo 候选 (7)</button>
+<button class="rf-btn" data-filter="verified" onclick="filterYaohai('verified', this)">✓ 已核实 / 减法守界 (2)</button>
+<button class="rf-btn" data-filter="H" onclick="filterYaohai('H', this)">〔H〕待现场核实 (1)</button>
+</div>
+<div class="role-list" id="yaohai-role-list">
+<div class="role-card" data-role-status="demo">
+<div class="rc-head">
+<span class="rc-dept">01 · 达人建联组</span>
+<span class="rc-badge rc-st-demo">★ Demo 候选</span>
+</div>
+<div class="rc-title">达人建联 BD（4人）</div>
+<div class="rc-scene">🎯 切入场景：TikTok/IG 达人分级筛选、千人千面建联与寄样履约追踪</div>
+<div class="rc-grid">
+<div><b>📥 输入：</b>达人广场/Kalodata 达人池、历史 GMV/互动率、样品库存与预算</div>
+<div><b>⚙️ 决策：</b>剔除水军/白嫖号；定制差异化话术与佣金阶梯；T+7/T+14 未出片自动跟催</div>
+<div><b>📤 输出：</b>高潜分级名单、多语种邀约信、寄样履约与黑名单看板（目标出片率 32%→60%+）</div>
+<div class="rc-div"><b>🤝 人机分工：</b>AI 日筛千级达人/写邀约/催履约；人负责头部达人深度议价与坑位费谈判</div>
+</div>
+</div>
+<div class="role-card" data-role-status="demo">
+<div class="rc-head">
+<span class="rc-dept">02 · 内容视觉组</span>
+<span class="rc-badge rc-st-demo">★ Demo 候选</span>
+</div>
+<div class="rc-title">短视频剪辑与视觉设计（4人）</div>
+<div class="rc-scene">🎯 切入场景：爆款短视频分镜拆解与多语种本地化脚本批量生产</div>
+<div class="rc-grid">
+<div><b>📥 输入：</b>TikTok 行业前 50 爆款视频、产品卖点与差评痛点、美/英/德文化禁忌与合规词库</div>
+<div><b>⚙️ 决策：</b>拆解前 3 秒黄金钩子（Hook）/痛点演示/CTA；剔除平台限流敏感词与夸大违规词</div>
+<div><b>📤 输出：</b>结构化分镜脚本（含配音字幕）、多语种 Listing A+ 文案、达人拍摄 Brief</div>
+<div class="rc-div"><b>🤝 人机分工：</b>AI 拆爆款结构/写口语初稿/拦敏感词；人负责审美把关、实拍构图与成片终审</div>
+</div>
+</div>
+<div class="role-card" data-role-status="demo">
+<div class="rc-head">
+<span class="rc-dept">03 · 平台运营组</span>
+<span class="rc-badge rc-st-demo">★ Demo 候选</span>
+</div>
+<div class="rc-title">Amazon / TikTok 店铺运营（5人）</div>
+<div class="rc-scene">🎯 切入场景：竞品差评 VOC 挖掘、Listing SEO 优化与账号合规巡检</div>
+<div class="rc-grid">
+<div><b>📥 输入：</b>竞品近 1000 条中差评、ABA/氦10 关键词排名、平台政策与绩效红线</div>
+<div><b>⚙️ 决策：</b>聚类高频差评痛点反推五点描述与改良方向；提前识别侵权词/跟卖/封店风险</div>
+<div><b>📤 输出：</b>VOC 买家痛点洞察报告、SEO Listing 优化稿、每日绩效合规预警单</div>
+<div class="rc-div"><b>🤝 人机分工：</b>AI 聚类评论/埋词初稿/24h 盯跟卖；人负责大促定价、核心词卡位与账号申诉拍板</div>
+</div>
+</div>
+<div class="role-card" data-role-status="demo">
+<div class="rc-head">
+<span class="rc-dept">04 · 广告投放组</span>
+<span class="rc-badge rc-st-demo">★ Demo 候选</span>
+</div>
+<div class="rc-title">跨境广告投手（PPC / TikTok Ads，2人）</div>
+<div class="rc-scene">🎯 切入场景：广告搜索词报告（STR）自动否词与素材衰退预警</div>
+<div class="rc-grid">
+<div><b>📥 输入：</b>Amazon STR 报表、TikTok 分时消耗/ROAS/CTR 报表、各 SKU 保本 ACOS 红线表</div>
+<div><b>⚙️ 决策：</b>识别高点击零转化「烧钱词」精准否定；监测投流 CTR 断崖衰减通知内容组补片</div>
+<div><b>📤 输出：</b>每日否词与调价建议表、衰退素材补片单、分 SKU 广告健康度（TACOS）日报</div>
+<div class="rc-div"><b>🤝 人机分工：</b>AI 清洗万行搜索词/异常花钱实时熔断；人负责大促预算分配与推新亏损容忍度拍板</div>
+</div>
+</div>
+<div class="role-card" data-role-status="demo">
+<div class="rc-head">
+<span class="rc-dept">05 · 客户管理 CRM</span>
+<span class="rc-badge rc-st-demo">★ Demo 候选</span>
+</div>
+<div class="rc-title">多语种客服与 CRM 专员（3人）</div>
+<div class="rc-scene">🎯 切入场景：7×24h 多语种站内信草拟、退换货分流与差评主动挽回</div>
+<div class="rc-grid">
+<div><b>📥 输入：</b>英/德/西/日买家站内信与社媒私信、物流轨迹、故障排查 FAQ、高赞挽回模板</div>
+<div><b>⚙️ 决策：</b>判定诉求（查物流/不会用/破损/威胁差评）；使用问题先推教程降退货，高危差评升级人工</div>
+<div><b>📤 输出：</b>地道多语种回复草稿（24h SLA）、退货原因台账、高危差评预警与复购触达单</div>
+<div class="rc-div"><b>🤝 人机分工：</b>AI 识语种情绪/联物流起草回复/聚类退因；人负责情绪激烈客户与大额退款/补发审批</div>
+</div>
+</div>
+<div class="role-card" data-role-status="demo">
+<div class="rc-head">
+<span class="rc-dept">06 · 跨境物流海外仓</span>
+<span class="rc-badge rc-st-demo">★ Demo 候选</span>
+</div>
+<div class="rc-title">跨境物流与海外仓调度（2人）</div>
+<div class="rc-scene">🎯 切入场景：FBA/海外仓动态补货测算、断货防线与超龄滞销预警</div>
+<div class="rc-grid">
+<div><b>📥 输入：</b>FBA 与美东/美西可售库存、在途海/空运船期与清关节点、7/14/30天加权销量与爆单预测</div>
+<div><b>⚙️ 决策：</b>按生产+头程+安全库存算补货量与海空配比；提前 45 天预警超 180 天库龄避长期仓储罚金</div>
+<div><b>📤 输出：</b>分仓补货建议单（美森/快船/空派）、断货红灯与清仓清单、货代运费时效对标表</div>
+<div class="rc-div"><b>🤝 人机分工：</b>AI 日算断货天数（DOS）与库龄红黄灯；人负责海关查验/拥堵应急、货代谈判与补货终审</div>
+</div>
+</div>
+<div class="role-card" data-role-status="demo">
+<div class="rc-head">
+<span class="rc-dept">07 · 跨境财务</span>
+<span class="rc-badge rc-st-demo">★ Demo 候选</span>
+</div>
+<div class="rc-title">跨境财务与多币种结算会计（2人）</div>
+<div class="rc-scene">🎯 切入场景：多平台回款对账、达人分佣核销与单 SKU 真实净利穿透</div>
+<div class="rc-grid">
+<div><b>📥 输入：</b>Amazon/TikTok/Shopify 多币种原始账单、达人分佣/坑位费/寄样表、头程/仓租/广告/采购单</div>
+<div><b>⚙️ 决策：</b>归并十余项隐性平台扣费与退款冲回，还原单 SKU 真实净利；按退货后净成交核销佣金</div>
+<div><b>📤 输出：</b>分平台/分 SKU 真实利润透视表、达人 ROI 核算单、多币种结汇与现金流预测表</div>
+<div class="rc-div"><b>🤝 人机分工：</b>AI 清洗异构结算单/穿透真实净利；人负责出口退税筹划、大额结汇锁汇与资金安全审批</div>
+</div>
+</div>
+<div class="role-card" data-role-status="verified">
+<div class="rc-head">
+<span class="rc-dept">08 · 签约主播组</span>
+<span class="rc-badge rc-st-verified">✓ 已核实 · 减法守界</span>
+</div>
+<div class="rc-title">签约带货主播与直播场控（3人）</div>
+<div class="rc-scene">🎯 切入场景：直播话术脚本拆解与场后流量/成交漏斗复盘</div>
+<div class="rc-grid">
+<div><b>📥 输入：</b>竞品爆款录屏字幕、本场 TikTok Live 每分钟进房/停留/下单曲线、公屏高频提问</div>
+<div><b>⚙️ 决策：</b>定位掉流时间点与逼单节奏缺陷；提炼高转化卖点与公屏高频异议应答卡</div>
+<div><b>📤 输出：</b>下场优化脚本与逼单节奏表、公屏 QA 话术卡、单场 ROI 复盘简报</div>
+<div class="rc-div"><b>🤝 人机分工：</b>AI 对齐分钟漏斗与转写标红掉流；【减法硬边界】主播镜头情绪感染力与临场逼单坚持人做</div>
+</div>
+</div>
+<div class="role-card" data-role-status="verified">
+<div class="rc-head">
+<span class="rc-dept">09 · 供应链采购</span>
+<span class="rc-badge rc-st-verified">✓ 已核实</span>
+</div>
+<div class="rc-title">选品开发与供应链采购（3人）</div>
+<div class="rc-scene">🎯 切入场景：多工厂报价核算、交期风险追踪与新品合规准入核查</div>
+<div class="rc-grid">
+<div><b>📥 输入：</b>选品趋势与毛利模板、3–5家源头工厂报价与 MOQ、欧美认证清单（FCC/UL/CE/RoHS）</div>
+<div><b>⚙️ 决策：</b>叠加头程抛重、平台佣金与退货率算真实毛利是否 &gt;25%；核查强制认证与外观专利风险</div>
+<div><b>📤 输出：</b>新品利润敏感性测算表、多工厂结构化比价单与 PO、大货交期 T-5 预警清单</div>
+<div class="rc-div"><b>🤝 人机分工：</b>AI 解析异构报价/秒算抛重毛利/跟催交期；人负责实地验厂、模具账期谈判与立项拍板</div>
+</div>
+</div>
+<div class="role-card" data-role-status="H">
+<div class="rc-head">
+<span class="rc-dept">10 · 国内集货质检</span>
+<span class="rc-badge rc-st-H">〔H〕待现场核实 · 减法守界</span>
+</div>
+<div class="rc-title">品控 QC 与国内集货仓管（2人）</div>
+<div class="rc-scene">🎯 切入场景：大货出货前 AQL 质检报告归档与 FNSKU/外箱贴标核对</div>
+<div class="rc-grid">
+<div><b>📥 输入：</b>采购单与封样标准、Amazon FNSKU 条码与装箱单、海外买家高频差评缺陷清单</div>
+<div><b>⚙️ 决策：</b>将海外高频退货缺陷自动转为本批必检项；校验箱规体积重与标签条码一致性防 FBA 罚款</div>
+<div><b>📤 输出：</b>针对性出货前 QC 抽检单与拍照归档报告、零差错装箱单与报关明细</div>
+<div class="rc-div"><b>🤝 人机分工：</b>AI 生成重点缺陷抽检单与单证核对；【减法硬边界】现场拆箱实物验货与返工判定坚持人做</div>
+</div>
+</div>
+</div>
+<div class="sec-h"><span>02 · 从诊断表到首单立项的 3 步切法</span><h2>为什么这 7 个 Demo 候选里，建议先打「财务净利穿透」或「广告 STR 否词」？</h2></div>
+<div class="rule-list">
+<div class="rule-item"><b>切法 ① · 优先选「老板直接看账单」的岗位</b>：跨境财务的「多平台结算单 → 单 SKU 真实净利穿透 + 达人净分佣核销」全是确定性规则（80%+ 代码轨），做出来老板当天就能算清亏赚，最易签 L2。</div>
+<div class="rule-item"><b>切法 ② · 其次打「高频止血」的岗位</b>：广告投手 STR 万行否词熔断、FBA 断货与 180 天超龄滞销预警，每次避开一次烧钱或长期仓储罚金，四维罗盘的「省钱 + 靠谱」立刻立住。</div>
+<div class="rule-item"><b>切法 ③ · 主动亮出「减法清单」建立信任</b>：当场告诉老板“主播镜头感染力、QC 现场拆箱验货、头部达人议价我们坚决不做 AI 替代”，反而会让老板确认你是真懂业务的 FDE，而不是卖全自动神话的忽悠。</div>
+</div>
+</div>
+</section>
+<section class="page chapter-page" data-ch-id="ch13" data-page="14" data-tags="关停反例 50万客服 80万搜索框 责任归属 激励悖论 县域四分型 信任预算 2027锚点" data-title="三大真实关停复盘与 2027 组织责任制度设计" data-vol="卷六 · 实战案例、岗位诊断与关停反例库" id="page-14">
+<div class="ch-masthead">
+<span class="ch-vol">卷六 · 实战案例、岗位诊断与关停反例库</span>
+<span class="ch-layer">势与道 · 制度防线 · 约 6 分钟</span>
+</div>
+<h1 class="ch-title"><span class="ch-num">13</span>三大真实关停复盘与 2027 组织责任制度设计</h1>
+<p class="ch-subtitle">50 万客服、80 万搜索框与 3 万平台归零的共同死因，以及破解员工「偷偷用 AI」的制度解法</p>
+<div class="ch-tags"><span class="ch-tag" onclick="openSearchWith('关停反例')">#关停反例</span><span class="ch-tag" onclick="openSearchWith('50万客服')">#50万客服</span><span class="ch-tag" onclick="openSearchWith('80万搜索框')">#80万搜索框</span><span class="ch-tag" onclick="openSearchWith('责任归属')">#责任归属</span><span class="ch-tag" onclick="openSearchWith('激励悖论')">#激励悖论</span><span class="ch-tag" onclick="openSearchWith('县域四分型')">#县域四分型</span><span class="ch-tag" onclick="openSearchWith('信任预算')">#信任预算</span><span class="ch-tag" onclick="openSearchWith('2027锚点')">#2027锚点</span></div>
+<div class="quick-card">
+<div class="qc-head">⚡ 30 秒现场速查卡 · 见客户 / 复盘直接调用</div>
+<div class="qc-grid">
+<div class="qc-item"><span class="qc-k">核心判断</span><span class="qc-v">三大关停案的共同死因全在<strong>轨选错了、语义因子为零、资产建在别人地基上</strong>；跨过试点鸿沟靠的不是员工热情，而是<strong>签字、沉淀、自检、重排四项制度</strong>。</span></div>
+<div class="qc-item"><span class="qc-k">一句话口径</span><span class="qc-v">“员工偷偷用 AI 却不肯交出 Skill，因为怕革自己的命；把规则与评测集沉淀写进绩效和资产归属，才能把抵触变成共建。”</span></div>
+<div class="qc-item"><span class="qc-k">进场第一问</span><span class="qc-v">如果员工把最拿手的核单经验沉淀成 Skill 交给了公司，你们的绩效制度是奖励他，还是变相裁掉他？</span></div>
+<div class="qc-item qc-red"><span class="qc-k">🛑 关联红线</span><span class="qc-v">绝不把确定性空值/异常判断交给模型自由发挥；绝不把企业核心规则资产锁死在随时可能关停的单一外部插件平台上。</span></div>
+</div>
+</div>
+<div class="chapter-body" data-ch="ch13">
+<p class="lead-drop">讲一万遍「AI 很强大」，不如给客户看三个真金白银砸出来的「关停时刻」。过去一年，我们追踪并拆解了三起极具代表性的国内企业 AI 失败案例，结合 2026 年底最新的行业大盘数据（智能体已占企业输出 Token 的 <strong>76%</strong>、制造业达 <strong>82%</strong>，但 186 家头部软件商中仅 <strong>4 家</strong>单独披露 AI 盈亏），得出的结论冷峻而清晰：<strong>热的是模型，冷的是产线；死因几乎全部落在资产归属与责任结构上。</strong></p>
+<div class="fig-box">
+<svg aria-label="三大关停反例解剖与组织责任制度防线图" role="img" viewbox="0 0 760 285">
+<rect fill="#fcfaf5" height="269" rx="12" stroke="#dfd6c5" stroke-width="1.2" width="744" x="8" y="8"></rect>
+<text fill="#22201e" font-size="13.5" font-weight="800" x="26" y="34">图 14 · 三大真实「关停时刻」解剖与组织制度四道防线</text>
+<text fill="#7a746c" font-size="11" text-anchor="end" x="734" y="34">死因都在资产归属与责任结构</text>
+<!-- 3 Shutdown Cases -->
+<rect fill="#fdf2ef" height="106" rx="8" stroke="#d89d95" stroke-width="1.2" width="228" x="24" y="50"></rect>
+<text fill="#a83226" font-size="12" font-weight="800" x="36" y="72">反例 ① · 50万客服 7 天关停</text>
+<text fill="#3a3530" font-size="10.5" x="36" y="92">• 现象：接口空结果编造退款单号</text>
+<text fill="#3a3530" font-size="10.5" x="36" y="109">• 恶果：一周复现 17 次，日单 2000→&lt;50</text>
+<text fill="#a83226" font-size="10.5" font-weight="700" x="36" y="128">根因：轨选错了（代码轨硬塞给模型）</text>
+<text fill="#6b635b" font-size="10" x="36" y="145">防线：空结果如实上报写进确定性代码</text>
+<rect fill="#fdf2ef" height="106" rx="8" stroke="#d89d95" stroke-width="1.2" width="228" x="266" y="50"></rect>
+<text fill="#a83226" font-size="12" font-weight="800" x="278" y="72">反例 ② · 80万 Agent 半年停摆</text>
+<text fill="#3a3530" font-size="10.5" x="278" y="92">• 构成：40万RAG + 30万调优 + 10万算力</text>
+<text fill="#3a3530" font-size="10.5" x="278" y="109">• 恶果：混旧型号/混两年制度/混三部门</text>
+<text fill="#a83226" font-size="10.5" font-weight="700" x="278" y="128">根因：语义因子=0，80万买了搜索框</text>
+<text fill="#6b635b" font-size="10" x="278" y="145">防线：先定口径版本与生效期再建库</text>
+<rect fill="#fdf2ef" height="106" rx="8" stroke="#d89d95" stroke-width="1.2" width="228" x="508" y="50"></rect>
+<text fill="#a83226" font-size="12" font-weight="800" x="520" y="72">反例 ③ · 3万小微工具归零</text>
+<text fill="#3a3530" font-size="10.5" x="520" y="92">• 现象：深度绑死单一闭源平台插件</text>
+<text fill="#3a3530" font-size="10.5" x="520" y="109">• 恶果：平台功能一关停，资产全归零</text>
+<text fill="#a83226" font-size="10.5" font-weight="700" x="520" y="128">根因：资产建在别人家地基上</text>
+<text fill="#6b635b" font-size="10" x="520" y="145">防线：规则表/代码/评测集明文本地化</text>
+<!-- 4 Institutional Defenses -->
+<rect fill="#eef6f3" height="92" rx="9" stroke="#8eb8ad" stroke-width="1.3" width="712" x="24" y="170"></rect>
+<text fill="#1d6a5c" font-size="12" font-weight="800" x="38" y="192">规模化的四项制度条件（破解「员工偷偷用 AI、不愿共建 Skill」悖论）</text>
+<text fill="#22201e" font-size="10.8" x="38" y="213">① 有人签字（规则A：原来谁负责仍谁负责；规则B：岗位取消由批投产岗负责 + 审核能力匹配）</text>
+<text fill="#22201e" font-size="10.8" x="38" y="232">② 沉淀进考核（规则/语料/评测集入库进验收，以「次单成本下降」作健康度，让沉淀者成资产持有者）</text>
+<text fill="#22201e" font-size="10.8" x="38" y="251">③ 立项先自检（Q0 四问写进表单，答不上来降级调研）   ④ 组织重排（按「定义问题 / 接入流程 / 验收结果」三能力面拼装）</text>
+</svg>
+<div class="fig-cap"><span>图 14 · 三大真实关停死因解剖与组织规模化四项制度防线</span><span>来源：调研报告 v2.0 与同行沙龙实录</span></div></div>
+<div class="sec-h"><span>01 · 组织准备的深层死结：激励悖论与责任两条铁律</span><h2>为什么平台上建了上千个智能体，真进核心流程的却没几个？</h2></div>
+<p>一线调研反复遇到同一个尴尬现象：企业要求业务骨干把高价值经验贡献成公共 Skill，结果<strong>员工宁可自己偷偷用 AI 提效，也绝不交出经验</strong>——因为在没有配套制度时，「AI 真提效 = 减员 = 革自己的命」。靠喊口号和搞比赛推不动规模化，必须同时锁死<strong>责任归属两条铁律</strong>与<strong>四项制度条件</strong>：</p>
+<div class="rule-list">
+<div class="rule-item"><b>责任规则 A（原责不变）</b>：这件事原来谁负责，Agent 化之后<strong>仍然由谁负责</strong>。绝不允许以“是 AI 判的”为由制造责任真空。</div>
+<div class="rule-item"><b>责任规则 B（批产担责 + 能力匹配）</b>：如果原岗位已取消，由<strong>批准该数字人投产的组织岗位</strong>负责；且签字人必须具备验证该输出的专业能力或复核机制（让只写过 Java 的人审核 Rust 代码，就是形式主义摆设）。</div>
+<div class="rule-item"><b>破解激励悖论（沉淀进考核）</b>：把业务规则、脏数据语料与评测反例库入库写进绩效考核与项目验收，把「第二遍同类任务成本是否下降」作为组织健康度指标，让经验沉淀者从被替代对象变成企业内部数字资产持有者。</div>
+<div class="rule-item"><b>组织按 AI 原生三能力面重排</b>：不在旧岗位上硬贴 AI 膏药，而是围绕「<strong>定义问题（业务确权）/ 接入流程（工程固化）/ 验收结果（判卷兜底）</strong>」三个能力面拼装小组，不盲目抢全才。</div>
+</div>
+<div class="sec-h"><span>02 · 2027 宏观数据锚与四类客户分型</span><h2>一套方案打不动天下：看清预算形态与县域下沉载体</h2></div>
+<p>2026–2027 年企服市场正在发生结构换轨：<strong>55% 的 AI 预算为纯新增</strong>，CIO 优先削减的是传统 IT 外包；净留存率（NDR）呈现 AI 原生约 140% vs 传统 SaaS 约 88% 的分化；更关键的是，<strong>2027 年预计有 20%–30% 的 AI 预算直接流向“信任即产品”（沙箱、评测、权限审计）</strong>，而国内就业端 AI 应用岗增速（+50.8%）已大幅反超开发岗（+15.5%），政府公共部门占比（11%）反超 TMT（10.7%），高校端存在高达 <strong>30 个百分点</strong>的培养裂谷（58% 毕业生需 AI 能力 vs 28% 专业已融入课程）。</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th>客户分型</th><th>典型路径与预算形态</th><th>公开参考样本（标注原始口径）</th><th>双师 OPC 切入定位</th></tr></thead>
+<tbody>
+<tr><td><strong>大型链主企业</strong></td><td>行业大模型 + 自建平台，链主先闯</td><td>滨州魏桥：272 台电解槽、万锭用工 10 人、AI 质检不良率 −33%</td><td>不做总包，可切细分语义咨询或专有评测判卷</td></tr>
+<tr><td><strong>县域中小制造</strong></td><td>政企共建集群平台，标准件免费接入（产业政策预算）</td><td>山东安丘：县域工业智能体集群，齐套率 50%→90%、效率预估 +20%～30%</td><td><strong>主战场 ①</strong>：交付可复制的二档轻契约标准件 + 集群运维</td></tr>
+<tr><td><strong>县域商贸小微</strong></td><td>OPC 创客基地 + 智能体工具包（生存型支出）</td><td>广东龙川 / 江苏高邮：一人公司工具包与孵化（报道口径效率显著提升）</td><td><strong>主战场 ②</strong>：卖「被 AI 武装起来的人」L2+L3 养成与陪练体系</td></tr>
+<tr><td><strong>农业与县域基座</strong></td><td>县域 AI 基座 + 产业/空间模型</td><td>广西江州：40 万亩数字化，核算从「千人 5 月」压至「20 人 1 月」</td><td><strong>差异化壁垒</strong>：叠加 GIS/遥感/无人机四条空间线形成护城河</td></tr>
+</tbody>
+</table></div>
+<p><strong>最后一句清醒锚点：</strong>全国 1600 万存量 OPC 中整体存活率低于 10%、超半数月收低于 2 万元，头号死因是获客难与算力反噬。我们之所以能在 2027 年稳住阵脚，靠的不是追逐热点工具，而是把<strong>「老客盘活 + L1 半天免费体检 + 脱敏实证内容」</strong>做成获客飞轮，把<strong>「80/20 双轨 + 轻契约四件套 + G1/L3/L4 三张硬签字」</strong>做成交付护城河。</p>
+</div>
+</section>
+</main>
+<nav class="bottom-bar">
+<button class="nav-btn" id="btn-prev" onclick="stepPage(-1)">◀ 上一篇</button>
+<div class="prog-wrap">
+<div class="prog-text" id="prog-text">封面 · 业务速查首页</div>
+<div class="prog-track"><div class="prog-fill" id="prog-fill"></div></div>
+</div>
+<button class="nav-btn" id="btn-next" onclick="stepPage(1)">下一篇 ▶</button>
+</nav>
+<!-- Backdrop -->
+<div class="backdrop" id="backdrop" onclick="closeAllDrawers()"></div>
+<!-- Left TOC Drawer -->
+<aside class="drawer drawer-left" id="drawer-toc">
+<div class="drawer-head">
+<h3>📚 手册目录（6 卷 · 14 篇）</h3>
+<button class="drawer-close" onclick="closeDrawer('toc')">✕</button>
+</div>
+<div class="drawer-body">
+<button class="toc-item active" data-page="0" onclick="goPage(0);closeDrawer('toc')">
+<span class="toc-num">🏠</span>
+<span class="toc-main"><span class="toc-t">封面 · 掌上业务速查首页</span><span class="toc-sub">全局检索 · 高频场景快筛</span></span>
+</button>
+<div class="toc-vol">卷首 · 行动总纲：一页打通立项、落地与续费</div>
+<button class="toc-item" data-page="1" onclick="goPage(1);closeDrawer('toc')"><span class="toc-num">00</span><span class="toc-main"><span class="toc-t">双师 OPC × FDE 全周期实战行动指南（2027 总纲）</span><span class="toc-sub">总纲 · 2027 实战 · 7 分钟</span></span></button>
+<div class="toc-vol">卷一 · 势与道：语义主权与经济账</div>
+<button class="toc-item" data-page="2" onclick="goPage(2);closeDrawer('toc')"><span class="toc-num">01</span><span class="toc-main"><span class="toc-t">语义的所有权：企业数智化与 AI 智能体建设</span><span class="toc-sub">道 · 主权底座 · 6 分钟</span></span></button>
+<button class="toc-item" data-page="3" onclick="goPage(3);closeDrawer('toc')"><span class="toc-num">02</span><span class="toc-main"><span class="toc-t">把“智能效率”算成一本经济账</span><span class="toc-sub">道 · 账单意识 · 4 分钟</span></span></button>
+<div class="toc-vol">卷二 · 势与法：现场调研与 2027 错位突围</div>
+<button class="toc-item" data-page="4" onclick="goPage(4);closeDrawer('toc')"><span class="toc-num">03</span><span class="toc-main"><span class="toc-t">落地最后一公里：企业 AI 深度调研与双轨判据</span><span class="toc-sub">法 · 双轨判据 · 6 分钟</span></span></button>
+<button class="toc-item" data-page="5" onclick="goPage(5);closeDrawer('toc')"><span class="toc-num">04</span><span class="toc-main"><span class="toc-t">2027 实践研判：大厂 0–80 与县域腰部 80–99 错位突围</span><span class="toc-sub">势 · 错位卡位 · 6 分钟</span></span></button>
+<div class="toc-vol">卷三 · 法与术：双段商业方案、报价与 0 号 ITBP 驻场</div>
+<button class="toc-item" data-page="6" onclick="goPage(6);closeDrawer('toc')"><span class="toc-num">05</span><span class="toc-main"><span class="toc-t">真 FDE 实战解构：分水岭、四步落地与“三不”边界</span><span class="toc-sub">法 · 真伪分水岭 · 5 分钟</span></span></button>
+<button class="toc-item" data-page="7" onclick="goPage(7);closeDrawer('toc')"><span class="toc-num">06</span><span class="toc-main"><span class="toc-t">外联 FDE × 内培 ITBP：双线模型与 60 天验证</span><span class="toc-sub">法 · 双线模型 · 5 分钟</span></span></button>
+<button class="toc-item" data-page="8" onclick="goPage(8);closeDrawer('toc')"><span class="toc-num">07</span><span class="toc-main"><span class="toc-t">FDE 业务方案 v2.0：三张价签、八步 SOP 与十二条红线</span><span class="toc-sub">术 · 成交与红线 · 7 分钟</span></span></button>
+<button class="toc-item" data-page="9" onclick="goPage(9);closeDrawer('toc')"><span class="toc-num">08</span><span class="toc-main"><span class="toc-t">专家兼职形态：0 号 ITBP 驻场服务定义</span><span class="toc-sub">术 · 驻场协议 · 4 分钟</span></span></button>
+<div class="toc-vol">卷四 · 术与器：场景落地与 Harness 工程闭环</div>
+<button class="toc-item" data-page="10" onclick="goPage(10);closeDrawer('toc')"><span class="toc-num">09</span><span class="toc-main"><span class="toc-t">场景落地五步闭环：隔离沙箱、标杆实战与四条铁律</span><span class="toc-sub">术与器 · 现场工程 · 5 分钟</span></span></button>
+<div class="toc-vol">卷五 · 道与器：双师闭环、随时态与个人思维 OS</div>
+<button class="toc-item" data-page="11" onclick="goPage(11);closeDrawer('toc')"><span class="toc-num">10</span><span class="toc-main"><span class="toc-t">在“假设”与“账单”之间：双师闭环、随时态与思维 OS v2.0</span><span class="toc-sub">道与器 · 双师心法 · 7 分钟</span></span></button>
+<div class="toc-vol">卷六 · 实战案例、岗位诊断与关停反例库</div>
+<button class="toc-item" data-page="12" onclick="goPage(12);closeDrawer('toc')"><span class="toc-num">11</span><span class="toc-main"><span class="toc-t">一线交付实证台账：P-01 至 P-08 工程样本与双栏复盘</span><span class="toc-sub">器 · 实证台账 · 6 分钟</span></span></button>
+<button class="toc-item" data-page="13" onclick="goPage(13);closeDrawer('toc')"><span class="toc-num">12</span><span class="toc-main"><span class="toc-t">曜海跨境（32人脱敏）岗位优先 FDE 诊断实操样板</span><span class="toc-sub">术 · 岗位诊断 · 6 分钟</span></span></button>
+<button class="toc-item" data-page="14" onclick="goPage(14);closeDrawer('toc')"><span class="toc-num">13</span><span class="toc-main"><span class="toc-t">三大真实关停复盘与 2027 组织责任制度设计</span><span class="toc-sub">势与道 · 制度防线 · 6 分钟</span></span></button>
+</div>
+</aside>
+<!-- Right Notes Drawer -->
+<aside class="drawer drawer-right" id="drawer-notes">
+<div class="drawer-head">
+<h3>📑 我的现场批注与划线</h3>
+<button class="drawer-close" onclick="closeDrawer('notes')">✕</button>
+</div>
+<div class="drawer-body" id="notes-list"></div>
+<div class="drawer-foot">
+<button class="tb-btn active" onclick="copyNotesMd()" style="flex:1;justify-content:center">📋 一键复制 MD</button>
+<button class="tb-btn" onclick="downloadNotesMd()" style="flex:1;justify-content:center">📥 下载 .md</button>
+<button class="tb-btn" onclick="openConfirmClear()" title="清空全部批注">🗑️</button>
+</div>
+</aside>
+<!-- Full-Text Search Modal -->
+<div class="modal-wrap" id="search-modal" onclick="if(event.target===this) closeSearch()">
+<div class="search-modal">
+<div class="sm-top">
+<input id="sm-input" oninput="doSearch(this.value)" placeholder="空格分词多词检索（支持同义词：报价/红线/幻觉/交接/算账…）" type="search"/>
+<button class="drawer-close" onclick="closeSearch()">✕</button>
+</div>
+<div class="sm-chips"><button class="q-chip" onclick="runQuickSearch(" 三张硬签字")"="" 行动指南="">⚡ 2027 行动指南</button><button class="q-chip" onclick="runQuickSearch(" 本体税")"="" 轻契约="" 重本体="">📐 三档选型矩阵</button><button class="q-chip" onclick="runQuickSearch(" 减法剔除")"="" 曜海跨境="">🎯 曜海跨境 32人诊断</button><button 50万="" 80万")"="" class="q-chip" onclick="runQuickSearch(" 关停="">💥 三大关停反例</button><button 50.0")"="" class="q-chip" onclick="runQuickSearch(" 价签="" 报价="">💰 见客户报价与工时</button><button class="q-chip" onclick="runQuickSearch(" 合同五句="" 否决门")"="" 红线="">🛑 合同五句与红线</button><button class="q-chip" onclick="runQuickSearch(" 代码轨="" 固化")"="" 模型轨="">⚖️ 80/20 双轨判据</button><button 90天="" class="q-chip" onclick="runQuickSearch(" p-01")"="" 快照="">⏱️ 90天快照与P-01</button><button class="q-chip" itbp")"="" onclick="runQuickSearch(" 一起做="" 带着做="">🤝 三段陪练与ITBP</button><button class="q-chip" onclick="runQuickSearch(" 偷偷用")"="" 规则a="" 责任="">🏛️ 责任铁律与激励</button></div>
+<div class="sm-meta"><span id="sm-count">输入关键词或点击上方高频场景标签</span><span>快捷键：/ 打开 · Esc 关闭</span></div>
+<div class="sm-results" id="sm-results">
+<div class="sr-empty">试试点击上方「💰 见客户报价」「🛑 十二条红线」或输入任意业务词</div>
+</div>
+</div>
+</div>
+<!-- Annotation Bottom Dock -->
+<div id="anno-dock">
+<button class="swatch" onclick="applyHighlight('hl-yellow')" onmousedown="event.preventDefault()" style="background:#fde047" title="荧光黄"></button>
+<button class="swatch" onclick="applyHighlight('hl-green')" onmousedown="event.preventDefault()" style="background:#86efac" title="薄荷绿"></button>
+<button class="swatch" onclick="applyHighlight('hl-blue')" onmousedown="event.preventDefault()" style="background:#93c5fd" title="天空蓝"></button>
+<button class="swatch" onclick="applyHighlight('hl-pink')" onmousedown="event.preventDefault()" style="background:#f9a8d4" title="樱花粉"></button>
+<button class="swatch" onclick="applyHighlight('hl-wave')" onmousedown="event.preventDefault()" style="background:#fff;color:#dc2626;font-weight:900" title="红波浪线">〜</button>
+<button class="dock-btn primary" onclick="openNoteDialog()" onmousedown="event.preventDefault()">✍️ 写批注</button>
+<button class="dock-btn" onclick="hideDock()" onmousedown="event.preventDefault()">取消</button>
+</div>
+<!-- Note Editor Modal -->
+<div class="modal-wrap" id="note-modal" onclick="if(event.target===this) closeNoteDialog()">
+<div class="dialog-box">
+<h4>✍️ 添加现场感悟 / 业务批注</h4>
+<div class="dialog-quote" id="note-quote-preview"></div>
+<textarea id="note-textarea" placeholder="写下你的实战联想、客户现场反馈或待补充案例…"></textarea>
+<div class="dialog-actions">
+<button class="tb-btn" onclick="closeNoteDialog()">取消</button>
+<button class="tb-btn active" onclick="saveNoteFromDialog()">保存批注</button>
+</div>
+</div>
+</div>
+<!-- Custom Confirm Clear Modal (Zero window.confirm) -->
+<div class="modal-wrap" id="confirm-modal" onclick="if(event.target===this) closeConfirmClear()">
+<div class="dialog-box">
+<h4>⚠️ 确认清空全部划线与批注？</h4>
+<p style="font-size:13.5px;color:var(--ink-2);margin-bottom:14px;">清空后将恢复全书初始排版并删除当前所有本地批注记录，建议先点击「一键复制 MD」备份。</p>
+<div class="dialog-actions">
+<button class="tb-btn" onclick="closeConfirmClear()">取消</button>
+<button class="tb-btn active" onclick="clearAllNotes()">确认清空</button>
+</div>
+</div>
+</div>
+<div id="toast"></div>
+<script>
+(function() {
+  const STORAGE_KEY = 'fde_handbook_v3_state';
+  const CHAPTER_META = [{"page": 1, "id": "ch00", "num": "00", "title": "双师 OPC × FDE 全周期实战行动指南（2027 总纲）", "vol": "卷首 · 行动总纲：一页打通立项、落地与续费", "layer": "总纲 · 2027 实战", "tags": ["行动指南", "三档矩阵", "前置否决门", "轻契约四件套", "80/20双轨", "三段陪练", "三张硬签字", "合同五句"]}, {"page": 2, "id": "ch01", "num": "01", "title": "语义的所有权：企业数智化与 AI 智能体建设", "vol": "卷一 · 势与道：语义主权与经济账", "layer": "道 · 主权底座", "tags": ["语义所有权", "六要素本体", "三处悬空", "G1-G3闸门", "合同底线", "Core-1"]}, {"page": 3, "id": "ch02", "num": "02", "title": "把“智能效率”算成一本经济账", "vol": "卷一 · 势与道：语义主权与经济账", "layer": "道 · 账单意识", "tags": ["智能效率", "四维价值罗盘", "ROI", "经济账", "单任务成本", "DAA", "Core-4"]}, {"page": 4, "id": "ch03", "num": "03", "title": "落地最后一公里：企业 AI 深度调研与双轨判据", "vol": "卷二 · 势与法：现场调研与 2027 错位突围", "layer": "法 · 双轨判据", "tags": ["双轨判据", "代码轨", "模型轨", "固化单向阀", "产出乘数", "Harness", "幻觉治理", "根因排序"]}, {"page": 5, "id": "ch04", "num": "04", "title": "2027 实践研判：大厂 0–80 与县域腰部 80–99 错位突围", "vol": "卷二 · 势与法：现场调研与 2027 错位突围", "layer": "势 · 错位卡位", "tags": ["2027规划", "错位突围", "0-80与80-99", "县域腰部", "四大主力产品", "退出线", "家底体检", "Core-6"]}, {"page": 6, "id": "ch05", "num": "05", "title": "真 FDE 实战解构：分水岭、四步落地与“三不”边界", "vol": "卷三 · 法与术：双段商业方案、报价与 0 号 ITBP 驻场", "layer": "法 · 真伪分水岭", "tags": ["真FDE", "传统IT外包", "三段式陪练", "三不边界", "双路径沉淀", "同行沙龙"]}, {"page": 7, "id": "ch06", "num": "06", "title": "外联 FDE × 内培 ITBP：双线模型与 60 天验证", "vol": "卷三 · 法与术：双段商业方案、报价与 0 号 ITBP 驻场", "layer": "法 · 双线模型", "tags": ["ITBP", "外联FDE", "内培ITBP", "种子筛选", "Bad Case", "三年19万", "60天验证"]}, {"page": 8, "id": "ch07", "num": "07", "title": "FDE 业务方案 v2.0：三张价签、八步 SOP 与十二条红线", "vol": "卷三 · 法与术：双段商业方案、报价与 0 号 ITBP 驻场", "layer": "术 · 成交与红线", "tags": ["报价", "三张价签", "客户分层", "八步SOP", "十二条红线", "A类客户", "B类客户", "遇事速查"]}, {"page": 9, "id": "ch08", "num": "08", "title": "专家兼职形态：0 号 ITBP 驻场服务定义", "vol": "卷三 · 法与术：双段商业方案、报价与 0 号 ITBP 驻场", "layer": "术 · 驻场协议", "tags": ["0号ITBP", "驻场服务", "Fractional CIO", "占位交接退出", "选人边界", "月费算账"]}, {"page": 10, "id": "ch09", "num": "09", "title": "场景落地五步闭环：隔离沙箱、标杆实战与四条铁律", "vol": "卷四 · 术与器：场景落地与 Harness 工程闭环", "layer": "术与器 · 现场工程", "tags": ["场景落地", "云沙箱", "状态记忆", "组织上下文", "五步闭环", "四条铁律", "徐工", "飞鹤", "比亚迪"]}, {"page": 11, "id": "ch10", "num": "10", "title": "在“假设”与“账单”之间：双师闭环、随时态与思维 OS v2.0", "vol": "卷五 · 道与器：双师闭环、随时态与个人思维 OS", "layer": "道与器 · 双师心法", "tags": ["科学·技术·工程", "双师闭环", "随时态", "四步反射弧", "三道刹车闸", "L0-L3谱系", "势道法术器", "1+1+1路由", "大睡理论", "技术通缩"]}, {"page": 12, "id": "ch11", "num": "11", "title": "一线交付实证台账：P-01 至 P-08 工程样本与双栏复盘", "vol": "卷六 · 实战案例、岗位诊断与关停反例库", "layer": "器 · 实证台账", "tags": ["P-01跨境索赔", "P-02食品标签", "P-03餐饮工作台", "P-08模型训练", "90天快照", "工时实测", "双栏复盘"]}, {"page": 13, "id": "ch12", "num": "12", "title": "曜海跨境（32人脱敏）岗位优先 FDE 诊断实操样板", "vol": "卷六 · 实战案例、岗位诊断与关停反例库", "layer": "术 · 岗位诊断", "tags": ["曜海跨境", "32人脱敏", "岗位优先诊断", "四态核实", "减法剔除", "Demo候选", "输入决策输出"]}, {"page": 14, "id": "ch13", "num": "13", "title": "三大真实关停复盘与 2027 组织责任制度设计", "vol": "卷六 · 实战案例、岗位诊断与关停反例库", "layer": "势与道 · 制度防线", "tags": ["关停反例", "50万客服", "80万搜索框", "责任归属", "激励悖论", "县域四分型", "信任预算", "2027锚点"]}];
+  const SYNONYMS = {"报价": ["价签", "收费", "月费", "年费", "首付", "万", "元"], "价格": ["价签", "报价", "收费", "月费", "成本"], "收费": ["价签", "报价", "月费", "年费"], "红线": ["刹车", "三不", "底线", "绝不", "严禁"], "防坑": ["红线", "刹车", "三不", "底线", "伤疤"], "幻觉": ["Harness", "沙箱", "代码轨", "校验", "护栏"], "验收": ["G1", "判卷", "签字", "换人可跑", "20 题"], "交接": ["ITBP", "跟班", "种子", "五件套", "三段式", "换人可跑"], "驻场": ["0 号 ITBP", "月费", "退出", "8,000", "12,000"], "算账": ["ROI", "经济账", "单任务成本", "回本", "罗盘"], "经济": ["ROI", "经济账", "单任务成本", "回本", "罗盘"], "大睡": ["通缩", "主权", "复利", "技术层"], "通缩": ["大睡", "主权", "复利", "技术层"], "客户": ["A 类", "B 类", "分层", "甲方", "老板"], "案例": ["P-01", "P-02", "P-03", "P-08", "曜海跨境", "恒声", "林翼巡", "徐工", "飞鹤"], "思维": ["势", "道", "法", "术", "器", "路由", "元模型", "Core"], "行动指南": ["总纲", "三档", "否决门", "三张硬签字", "轻契约", "陪练"], "轻契约": ["rules.csv", "校验器", "输出单", "人工闸口", "90天", "二档"], "快照": ["90天", "阻断", "过期", "P-01", "basis", "change_log"], "曜海跨境": ["32人", "跨境", "达人", "主播", "FBA", "减法剔除", "岗位优先"], "减法": ["减法剔除", "坚持人做", "主播", "拆箱", "人工闸口"], "关停": ["50万", "80万", "3万", "搜索框", "退款单号", "反例"], "责任": ["规则A", "规则B", "签字", "审核能力匹配", "偷偷用", "考核"], "陪练": ["一起做", "带着做", "看着做", "换人可跑", "L3", "ITBP"], "合同": ["五句", "红线", "否决门", "验收人", "书面确认"], "本体税": ["重本体", "轻契约", "三问", "错损"], "县域": ["安丘", "龙川", "高邮", "江州", "魏桥", "分型"]};
+  const TOTAL_PAGES = CHAPTER_META.length + 1;
+
+  // Safe storage with in-memory fallback (WeChat / private mode safe)
+  const memStore = {};
+  function safeGet(k) {
+    try { return localStorage.getItem(k); } catch (e) { return memStore[k] || null; }
+  }
+  function safeSet(k, v) {
+    try { localStorage.setItem(k, v); } catch (e) { memStore[k] = v; }
+  }
+
+  let state = {
+    page: 0,
+    theme: 'xuan',
+    fontSize: 16,
+    notes: [],
+    chapterHtml: {}
+  };
+
+  // Backup clean chapter HTML before restoring highlights
+  const originalChapterHtml = {};
+  document.querySelectorAll('.chapter-body').forEach(el => {
+    originalChapterHtml[el.dataset.ch] = el.innerHTML;
+  });
+
+  // Load saved state
+  try {
+    const raw = safeGet(STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      state = Object.assign(state, parsed);
+    }
+  } catch (e) {}
+
+  function persist() {
+    safeSet(STORAGE_KEY, JSON.stringify(state));
+  }
+
+  // Toast helper
+  let toastTimer = null;
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
+  }
+  window.showToast = showToast;
+
+  // WeChat local preview detection
+  if (/MicroMessenger/i.test(navigator.userAgent) && location.protocol === 'file:') {
+    document.getElementById('wx-banner').style.display = 'flex';
+  }
+
+  // Theme & Font size
+  window.setTheme = function(t) {
+    state.theme = t;
+    document.documentElement.setAttribute('data-theme', t);
+    document.querySelectorAll('.seg-btn').forEach(b => b.classList.toggle('active', b.dataset.t === t));
+    persist();
+  };
+
+  window.adjFont = function(delta) {
+    state.fontSize = Math.max(13, Math.min(21, state.fontSize + delta));
+    document.documentElement.style.setProperty('--font-size', state.fontSize + 'px');
+    persist();
+    showToast('当前字号：' + state.fontSize + 'px');
+  };
+
+  // Navigation
+  window.goPage = function(idx) {
+    idx = Math.max(0, Math.min(TOTAL_PAGES - 1, idx));
+    state.page = idx;
+    document.querySelectorAll('.page').forEach(p => p.classList.toggle('active', Number(p.dataset.page) === idx));
+    document.querySelectorAll('.toc-item').forEach(b => b.classList.toggle('active', Number(b.dataset.page) === idx));
+    document.getElementById('btn-prev').disabled = (idx === 0);
+    document.getElementById('btn-next').disabled = (idx === TOTAL_PAGES - 1);
+    const pct = Math.round((idx / (TOTAL_PAGES - 1)) * 100);
+    document.getElementById('prog-fill').style.width = pct + '%';
+    if (idx === 0) {
+      document.getElementById('prog-text').textContent = '封面 · 业务速查首页';
+    } else {
+      const m = CHAPTER_META[idx - 1];
+      document.getElementById('prog-text').textContent = m.num + ' · ' + m.title + ' (' + idx + '/' + (TOTAL_PAGES - 1) + ')';
+    }
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    hideDock();
+    persist();
+  };
+
+  window.stepPage = function(delta) { goPage(state.page + delta); };
+
+  // Drawers
+  window.openDrawer = function(which) {
+    closeAllDrawers();
+    document.getElementById('backdrop').classList.add('open');
+    document.getElementById('drawer-' + which).classList.add('open');
+    if (which === 'notes') renderNotesList();
+  };
+  window.closeDrawer = function(which) {
+    document.getElementById('drawer-' + which).classList.remove('open');
+    document.getElementById('backdrop').classList.remove('open');
+  };
+  window.closeAllDrawers = function() {
+    document.getElementById('drawer-toc').classList.remove('open');
+    document.getElementById('drawer-notes').classList.remove('open');
+    document.getElementById('backdrop').classList.remove('open');
+  };
+
+  // Ch10 Interactive Simulator
+  window.switchSim = function(id) {
+    document.querySelectorAll('.sim-tab').forEach(b => b.classList.toggle('active', b.dataset.sim === id));
+    document.querySelectorAll('.sim-panel').forEach(p => p.classList.toggle('active', p.id === 'sim-' + id));
+  };
+
+  // =========================================================================
+  // Full-Text & Synonym Search Engine
+  // =========================================================================
+  const SEARCH_INDEX = [];
+  function buildSearchIndex() {
+    SEARCH_INDEX.length = 0;
+    document.querySelectorAll('.chapter-page').forEach(sec => {
+      const pageNum = Number(sec.dataset.page);
+      const chTitle = sec.dataset.title;
+      const chNum = CHAPTER_META[pageNum - 1].num;
+      const tags = sec.dataset.tags || '';
+      // Index chapter title & tags
+      SEARCH_INDEX.push({
+        page: pageNum, chNum, chTitle, kind: '篇目与标签',
+        text: chTitle + ' ' + tags,
+        el: sec.querySelector('.ch-title')
+      });
+      // Index quick card items
+      sec.querySelectorAll('.qc-item').forEach(el => {
+        const txt = el.textContent.replace(/\s+/g, ' ').trim();
+        if (txt) SEARCH_INDEX.push({ page: pageNum, chNum, chTitle, kind: '⚡ 30秒速查卡', text: txt, el });
+      });
+      // Index headings, paragraphs, rules, table rows, stance boxes, sim panels
+      sec.querySelectorAll('.chapter-body h2, .chapter-body p, .chapter-body .rule-item, .chapter-body tr, .chapter-body .case-card, .chapter-body .sim-panel').forEach(el => {
+        if (el.tagName === 'P' && (el.closest('.case-card') || el.closest('.sim-panel'))) return;
+        const txt = el.textContent.replace(/\s+/g, ' ').trim();
+        if (txt.length < 4) return;
+        let kind = '正文';
+        if (el.tagName === 'H2') kind = '小节标题';
+        else if (el.classList.contains('rule-item')) kind = '红线 / 铁律';
+        else if (el.tagName === 'TR') kind = '对照表格';
+        else if (el.classList.contains('case-card')) kind = '实战案例';
+        else if (el.classList.contains('sim-panel')) kind = '推演路由';
+        SEARCH_INDEX.push({ page: pageNum, chNum, chTitle, kind, text: txt, el });
+      });
+    });
+  }
+  buildSearchIndex();
+
+  function expandTerm(term) {
+    const lower = term.toLowerCase();
+    const out = [lower];
+    Object.keys(SYNONYMS).forEach(k => {
+      if (lower.includes(k.toLowerCase()) || k.toLowerCase().includes(lower)) {
+        SYNONYMS[k].forEach(s => out.push(s.toLowerCase()));
+      }
+    });
+    return Array.from(new Set(out));
+  }
+
+  function escapeReg(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+  function escapeHtml(s) {
+    return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+
+  window.openSearch = function() {
+    closeAllDrawers();
+    document.getElementById('search-modal').classList.add('open');
+    setTimeout(() => {
+      const inp = document.getElementById('sm-input');
+      inp.focus();
+      inp.select();
+    }, 40);
+  };
+  window.closeSearch = function() {
+    document.getElementById('search-modal').classList.remove('open');
+  };
+  window.openSearchWith = function(q) {
+    openSearch();
+    const inp = document.getElementById('sm-input');
+    inp.value = (q || '').trim();
+    doSearch(inp.value);
+  };
+  window.runQuickSearch = function(q) {
+    const inp = document.getElementById('sm-input');
+    inp.value = q;
+    doSearch(q);
+  };
+
+  window.doSearch = function(rawQuery) {
+    const q = (rawQuery || '').trim();
+    const box = document.getElementById('sm-results');
+    const cnt = document.getElementById('sm-count');
+    if (!q) {
+      cnt.textContent = '输入关键词或点击上方高频场景标签';
+      box.innerHTML = '<div class="sr-empty">试试点击上方「💰 见客户报价」「🛑 十二条红线」或输入任意业务词</div>';
+      return;
+    }
+    const terms = q.split(/\s+/).filter(Boolean);
+    const expandedGroups = terms.map(t => expandTerm(t));
+    const hits = [];
+
+    for (let i = 0; i < SEARCH_INDEX.length; i++) {
+      const item = SEARCH_INDEX[i];
+      const low = item.text.toLowerCase();
+      let score = 0;
+      let ok = true;
+      for (const grp of expandedGroups) {
+        let grpHit = false;
+        for (let g = 0; g < grp.length; g++) {
+          if (low.includes(grp[g])) {
+            grpHit = true;
+            score += (g === 0 ? 10 : 4);
+            break;
+          }
+        }
+        if (!grpHit) { ok = false; break; }
+      }
+      if (ok) {
+        if (item.kind.includes('速查卡') || item.kind === '篇目与标签') score += 5;
+        if (item.kind === '红线 / 铁律' || item.kind === '对照表格') score += 3;
+        hits.push({ item, score, idx: i });
+      }
+    }
+
+    hits.sort((a, b) => b.score - a.score);
+    const topHits = hits.slice(0, 40);
+    cnt.textContent = '找到 ' + hits.length + ' 处匹配' + (hits.length > 40 ? '（展示前 40 条）' : '');
+
+    if (!topHits.length) {
+      box.innerHTML = '<div class="sr-empty">未找到与「' + escapeHtml(q) + '」匹配的内容，换个短词试试（如：报价、红线、沙箱、ITBP）</div>';
+      return;
+    }
+
+    const hlTokens = Array.from(new Set(expandedGroups.flat())).sort((a, b) => b.length - a.length).slice(0, 12);
+    const hlRe = new RegExp('(' + hlTokens.map(escapeReg).join('|') + ')', 'gi');
+
+    box.innerHTML = topHits.map(h => {
+      const it = h.item;
+      let snippet = it.text;
+      if (snippet.length > 150) {
+        const mPos = snippet.toLowerCase().search(hlRe);
+        const start = Math.max(0, mPos > 30 ? mPos - 30 : 0);
+        snippet = (start > 0 ? '…' : '') + snippet.slice(start, start + 150) + (start + 150 < it.text.length ? '…' : '');
+      }
+      const safeSnip = escapeHtml(snippet).replace(hlRe, '<mark>$1</mark>');
+      return `<div class="sr-card" onclick="jumpToHit(${h.idx})">
+        <div class="sr-head"><span class="sr-ch">第 ${it.chNum} 篇 · ${escapeHtml(it.chTitle)}</span><span class="sr-kind">${it.kind}</span></div>
+        <div class="sr-snip">${safeSnip}</div>
+      </div>`;
+    }).join('');
+  };
+
+  window.jumpToHit = function(indexId) {
+    const item = SEARCH_INDEX[indexId];
+    if (!item) return;
+    closeSearch();
+    goPage(item.page);
+    setTimeout(() => {
+      if (item.el) {
+        const details = item.el.closest('details');
+        if (details) details.open = true;
+        item.el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        item.el.classList.remove('locate-flash');
+        void item.el.offsetWidth;
+        item.el.classList.add('locate-flash');
+      }
+    }, 80);
+  };
+
+  // =========================================================================
+  // Zero-Occlusion Mobile Annotation System (TreeWalker Safe + Para Mode)
+  // =========================================================================
+  let pendingRange = null;
+  let pendingText = '';
+  let paraMode = false;
+  let selDebounce = null;
+
+  function showDock() { document.getElementById('anno-dock').classList.add('open'); }
+  window.hideDock = function() {
+    document.getElementById('anno-dock').classList.remove('open');
+    pendingRange = null;
+    pendingText = '';
+  };
+
+  function captureSelection() {
+    if (paraMode) return;
+    const sel = window.getSelection();
+    if (!sel || sel.isCollapsed || sel.rangeCount === 0) return;
+    const txt = sel.toString().trim();
+    if (txt.length < 2) return;
+    const range = sel.getRangeAt(0);
+    const body = range.commonAncestorContainer.nodeType === 1
+      ? range.commonAncestorContainer.closest('.chapter-body')
+      : range.commonAncestorContainer.parentElement?.closest('.chapter-body');
+    if (!body) return;
+    pendingRange = range.cloneRange();
+    pendingText = txt;
+    showDock();
+  }
+
+  document.addEventListener('selectionchange', () => {
+    clearTimeout(selDebounce);
+    selDebounce = setTimeout(captureSelection, 250);
+  });
+  document.getElementById('reader-shell').addEventListener('mouseup', () => setTimeout(captureSelection, 40));
+  document.getElementById('reader-shell').addEventListener('touchend', () => setTimeout(captureSelection, 120));
+
+  window.toggleParaMode = function() {
+    paraMode = !paraMode;
+    document.body.classList.toggle('para-mode-on', paraMode);
+    document.getElementById('btn-para').classList.toggle('active', paraMode);
+    if (paraMode) showToast('已开启段落批注模式：轻点任意段落即可划线/批注');
+    else { hideDock(); showToast('已关闭段落批注模式'); }
+  };
+
+  document.getElementById('reader-shell').addEventListener('click', e => {
+    if (!paraMode) return;
+    const target = e.target.closest('.chapter-body p, .chapter-body .rule-item');
+    if (!target) return;
+    const r = document.createRange();
+    r.selectNodeContents(target);
+    pendingRange = r;
+    pendingText = target.textContent.trim();
+    showDock();
+  });
+
+  // TreeWalker cross-node safe <mark> wrapping
+  function wrapRangeSafe(range, className, noteId, hasNote) {
+    const root = range.commonAncestorContainer.nodeType === 1
+      ? range.commonAncestorContainer
+      : range.commonAncestorContainer.parentNode;
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+    const nodes = [];
+    let cur;
+    while ((cur = walker.nextNode())) {
+      if (!cur.nodeValue.trim()) continue;
+      if (range.intersectsNode(cur)) nodes.push(cur);
+    }
+    if (!nodes.length) return false;
+
+    nodes.forEach((node, idx) => {
+      let targetNode = node;
+      if (idx === 0 && node === range.startContainer && range.startOffset > 0) {
+        targetNode = node.splitText(range.startOffset);
+      }
+      if (idx === nodes.length - 1 && node === range.endContainer) {
+        const endOff = (idx === 0 && node === range.startContainer)
+          ? range.endOffset - range.startOffset
+          : range.endOffset;
+        if (endOff > 0 && endOff < targetNode.nodeValue.length) {
+          targetNode.splitText(endOff);
+        }
+      }
+      const mark = document.createElement('mark');
+      mark.className = 'ebook-mark ' + className + (hasNote && idx === nodes.length - 1 ? ' has-note' : '');
+      mark.dataset.noteId = noteId;
+      targetNode.parentNode.insertBefore(mark, targetNode);
+      mark.appendChild(targetNode);
+    });
+    return true;
+  }
+
+  function saveCurrentChapterSnapshot(chId) {
+    const body = document.querySelector(`.chapter-body[data-ch="${chId}"]`);
+    if (body) state.chapterHtml[chId] = body.innerHTML;
+  }
+
+  window.applyHighlight = function(cls, noteText) {
+    if (!pendingRange || !pendingText) return;
+    const activeSec = document.querySelector('.page.active');
+    if (!activeSec || !activeSec.dataset.chId) return;
+    const chId = activeSec.dataset.chId;
+    const chTitle = activeSec.dataset.title;
+    const pageNum = Number(activeSec.dataset.page);
+    const noteId = 'n_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
+
+    const ok = wrapRangeSafe(pendingRange, cls, noteId, Boolean(noteText));
+    if (ok) {
+      state.notes.unshift({
+        id: noteId, page: pageNum, chId, chTitle,
+        quote: pendingText.slice(0, 180),
+        note: noteText || '',
+        style: cls,
+        time: new Date().toLocaleString('zh-CN', { hour12: false })
+      });
+      saveCurrentChapterSnapshot(chId);
+      persist();
+      updateNoteCount();
+      try { window.getSelection().removeAllRanges(); } catch (e) {}
+      showToast(noteText ? '已保存批注' : '已添加划线标记');
+    }
+    hideDock();
+  };
+
+  window.openNoteDialog = function() {
+    if (!pendingRange || !pendingText) return;
+    document.getElementById('note-quote-preview').textContent = pendingText.slice(0, 200);
+    document.getElementById('note-textarea').value = '';
+    document.getElementById('note-modal').classList.add('open');
+    setTimeout(() => document.getElementById('note-textarea').focus(), 40);
+  };
+  window.closeNoteDialog = function() {
+    document.getElementById('note-modal').classList.remove('open');
+  };
+  window.saveNoteFromDialog = function() {
+    const txt = document.getElementById('note-textarea').value.trim();
+    closeNoteDialog();
+    applyHighlight('hl-yellow', txt || '重点标记');
+  };
+
+  function updateNoteCount() {
+    document.getElementById('note-count').textContent = state.notes.length;
+  }
+
+  function renderNotesList() {
+    const box = document.getElementById('notes-list');
+    if (!state.notes.length) {
+      box.innerHTML = '<div class="sr-empty">暂无批注。在正文中划选文字，或点顶部「✏️ 段落」轻点任意段落即可添加。</div>';
+      return;
+    }
+    box.innerHTML = state.notes.map(n => `
+      <div class="note-card">
+        <div class="nc-quote">${escapeHtml(n.quote)}</div>
+        ${n.note ? `<div class="nc-text">📝 ${escapeHtml(n.note)}</div>` : ''}
+        <div class="nc-foot">
+          <span>${escapeHtml(n.chTitle.slice(0, 14))}…</span>
+          <div class="nc-ops">
+            <button onclick="locateNote('${n.id}', ${n.page})">定位</button>
+            <button onclick="deleteNote('${n.id}')">删除</button>
+          </div>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  window.locateNote = function(noteId, pageNum) {
+    closeDrawer('notes');
+    goPage(pageNum);
+    setTimeout(() => {
+      const mk = document.querySelector(`mark[data-note-id="${noteId}"]`);
+      if (mk) {
+        mk.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        mk.classList.add('locate-flash');
+      }
+    }, 80);
+  };
+
+  window.deleteNote = function(noteId) {
+    const target = state.notes.find(n => n.id === noteId);
+    state.notes = state.notes.filter(n => n.id !== noteId);
+    document.querySelectorAll(`mark[data-note-id="${noteId}"]`).forEach(mk => {
+      const parent = mk.parentNode;
+      while (mk.firstChild) parent.insertBefore(mk.firstChild, mk);
+      parent.removeChild(mk);
+      parent.normalize();
+    });
+    if (target) saveCurrentChapterSnapshot(target.chId);
+    persist();
+    updateNoteCount();
+    renderNotesList();
+    showToast('已删除该条记录');
+  };
+
+  window.openConfirmClear = function() {
+    if (!state.notes.length) { showToast('当前没有可清空的批注'); return; }
+    document.getElementById('confirm-modal').classList.add('open');
+  };
+  window.closeConfirmClear = function() {
+    document.getElementById('confirm-modal').classList.remove('open');
+  };
+  window.clearAllNotes = function() {
+    state.notes = [];
+    state.chapterHtml = {};
+    Object.keys(originalChapterHtml).forEach(chId => {
+      const el = document.querySelector(`.chapter-body[data-ch="${chId}"]`);
+      if (el) el.innerHTML = originalChapterHtml[chId];
+    });
+    persist();
+    updateNoteCount();
+    renderNotesList();
+    closeConfirmClear();
+    buildSearchIndex();
+    showToast('已清空全部批注并还原正文');
+  };
+
+  function buildNotesMarkdown() {
+    if (!state.notes.length) return '# FDE 掌上业务实战手册 · 批注导出\n\n（暂无记录）';
+    const lines = ['# FDE 掌上业务实战手册 v3.0 · 现场批注与划线', '', '> 导出时间：' + new Date().toLocaleString('zh-CN', { hour12: false }), ''];
+    const grouped = {};
+    state.notes.forEach(n => { (grouped[n.chTitle] = grouped[n.chTitle] || []).push(n); });
+    Object.keys(grouped).forEach(title => {
+      lines.push('## ' + title, '');
+      grouped[title].forEach(n => {
+        lines.push('> ' + n.quote);
+        if (n.note) lines.push('- **批注**：' + n.note + '（' + n.time + '）');
+        lines.push('');
+      });
+    });
+    return lines.join('\n');
+  }
+
+  window.copyNotesMd = function() {
+    const md = buildNotesMarkdown();
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(md).then(() => showToast('📋 已复制 Markdown 笔记')).catch(() => fallbackCopy(md));
+    } else {
+      fallbackCopy(md);
+    }
+  };
+
+  function fallbackCopy(text) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); showToast('📋 已复制 Markdown 笔记'); }
+    catch (e) { showToast('复制失败，请尝试下载 .md'); }
+    document.body.removeChild(ta);
+  }
+
+  window.downloadNotesMd = function() {
+    const md = buildNotesMarkdown();
+    const blob = new Blob([md], { type: 'text/markdown;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'FDE掌上业务手册_批注导出.md';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    showToast('📥 已触发 .md 文件下载');
+  };
+
+  // Keyboard shortcuts (ignored when typing in inputs/modals)
+  document.addEventListener('keydown', e => {
+    const tag = (e.target && e.target.tagName) || '';
+    const inField = tag === 'INPUT' || tag === 'TEXTAREA';
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      openSearch();
+      return;
+    }
+    if (e.key === 'Escape') {
+      closeSearch();
+      closeNoteDialog();
+      closeConfirmClear();
+      closeAllDrawers();
+      hideDock();
+      return;
+    }
+    if (inField) return;
+    if (e.key === '/') {
+      e.preventDefault();
+      openSearch();
+      return;
+    }
+    if (document.querySelector('.modal-wrap.open')) return;
+    if (e.key === 'ArrowLeft') stepPage(-1);
+    if (e.key === 'ArrowRight') stepPage(1);
+  });
+
+  // Mobile swipe navigation (ignores left 40px edge for WeChat back gesture)
+  let touchStartX = 0, touchStartY = 0, ignoreSwipe = false;
+  document.addEventListener('touchstart', e => {
+    if (e.touches.length !== 1) return;
+    touchStartX = e.touches[0].clientX;
+    touchStartY = e.touches[0].clientY;
+    ignoreSwipe = (touchStartX < 40);
+  }, { passive: true });
+  document.addEventListener('touchend', e => {
+    if (ignoreSwipe || document.querySelector('.modal-wrap.open') || document.querySelector('.drawer.open')) return;
+    if (!e.changedTouches.length) return;
+    const dx = e.changedTouches[0].clientX - touchStartX;
+    const dy = e.changedTouches[0].clientY - touchStartY;
+    if (Math.abs(dx) > 75 && Math.abs(dx) > Math.abs(dy) * 1.8) {
+      if (dx < 0) stepPage(1);
+      else stepPage(-1);
+    }
+  }, { passive: true });
+
+
+  // v3.0 Interactive Veto Gate Evaluator (ch00)
+  window.evalVetoGate = function() {
+    const cbs = Array.from(document.querySelectorAll('#veto-tool .veto-cb'));
+    const map = {};
+    let count = 0;
+    cbs.forEach(cb => {
+      map[cb.dataset.key] = cb.checked;
+      if (cb.checked) count++;
+    });
+    const out = document.getElementById('veto-result');
+    if (!out) return;
+    out.className = 'veto-result';
+    if (count === 0) {
+      out.textContent = '👆 请勾选现场已确认项，实时生成立项策略判定。';
+      return;
+    }
+    if (!map.owner || !map.site) {
+      out.classList.add('res-stop');
+      out.innerHTML = '🛑 触发【前置否决门】止损：缺少「甲方签字验收人」或「真实工位与脏数据开放」。绝不签交付单，立即降级为 0.5 天 L1 体检或独立付费调研。';
+    } else if (count === 5) {
+      out.classList.add('res-go');
+      out.innerHTML = '✅ 5/5 全通过 · 直接切入【二档轻契约 L2】！开工第 1 步先签《1 页纸语义确认单》，约定 20 题 G1 判卷（过 18 放行），并同步锁定 L3 陪练种子人选。';
+    } else {
+      out.classList.add('res-warn');
+      const missing = [];
+      if (!map.semantic) missing.push('补签 1 页纸语义边界与 20 题基准');
+      if (!map.roi) missing.push('用四维罗盘算清痛点账 vs 本体税');
+      if (!map.handover) missing.push('提前锁定甲方接手骨干（否则慎接 L3）');
+      out.innerHTML = '⚠️ 具备立项基础（' + count + '/5），建议先做【单点轻量试跑（1–2周）】，开工前务必补齐：' + missing.join('；') + '。';
+    }
+  };
+
+  // v3.0 Interactive Role Filter (ch12 Yaohai Cross-border)
+  window.filterYaohai = function(status, btn) {
+    document.querySelectorAll('#yaohai-filter-bar .rf-btn').forEach(b => b.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+    document.querySelectorAll('#yaohai-role-list .role-card').forEach(card => {
+      if (status === 'all' || card.dataset.roleStatus === status) {
+        card.classList.remove('hidden-rc');
+      } else {
+        card.classList.add('hidden-rc');
+      }
+    });
+  };
+
+  // Restore saved chapter highlights & initial UI state
+  Object.keys(state.chapterHtml || {}).forEach(chId => {
+    const el = document.querySelector(`.chapter-body[data-ch="${chId}"]`);
+    if (el && state.chapterHtml[chId]) el.innerHTML = state.chapterHtml[chId];
+  });
+  buildSearchIndex();
+  setTheme(state.theme || 'xuan');
+  document.documentElement.style.setProperty('--font-size', (state.fontSize || 16) + 'px');
+  updateNoteCount();
+  goPage(state.page || 0);
+})();
+</script>
+
+<!-- essays-and-notes back-nav -->
+<div id="ean-backbar"><a href="../index.html">← 随笔笔记仓</a><a href="../index.html?cat=D" style="color:#0f766e">本篇分类</a><a href="https://mzatun.github.io/fde-business/" target="_blank" rel="noopener" style="color:#475569">FDE 专题库 ↗</a></div>
+<style>
+#ean-backbar{position:fixed;right:16px;bottom:16px;z-index:99999;display:flex;gap:2px;align-items:center;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border:1px solid rgba(15,23,42,.14);border-radius:999px;padding:4px 6px;box-shadow:0 6px 22px rgba(15,23,42,.14);font:12.5px/1.4 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+#ean-backbar a{text-decoration:none;padding:5px 9px;border-radius:999px;font-weight:600}
+#ean-backbar a:hover{background:#f1f5f9}
+@media print{#ean-backbar{display:none}}
+</style>
+</body>
+</html>

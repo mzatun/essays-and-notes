@@ -1,0 +1,2133 @@
+<!DOCTYPE html>
+
+<html data-theme="white" lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>FDE 企业 AI 工程交付与项目实施培训手册 v4.0 · 软件工程规范版</title>
+<style>
+:root {
+  --bg: #f1f5f9;
+  --paper: #ffffff;
+  --surface: #f8fafc;
+  --ink: #0f172a;
+  --ink-2: #334155;
+  --muted: #64748b;
+  --line: #e2e8f0;
+  --line-strong: #cbd5e1;
+  --accent: #1d4ed8;
+  --accent-soft: rgba(29, 78, 216, 0.08);
+  --jade: #0f766e;
+  --jade-soft: rgba(15, 118, 110, 0.08);
+  --amber: #b45309;
+  --amber-soft: rgba(180, 83, 9, 0.09);
+  --danger: #b91c1c;
+  --danger-soft: rgba(185, 28, 28, 0.08);
+  --shadow: 0 8px 28px -14px rgba(15, 23, 42, 0.14);
+  --font-size: 15.5px;
+}
+html[data-theme="xuan"] {
+  --bg: #f6f2e9;
+  --paper: #fffdf8;
+  --surface: #f3ede0;
+  --ink: #1f201e;
+  --ink-2: #46433e;
+  --muted: #767067;
+  --line: #e2d9c8;
+  --line-strong: #cfc3ae;
+  --accent: #9a3412;
+  --accent-soft: rgba(154, 52, 18, 0.08);
+  --jade: #1d6a5c;
+  --jade-soft: rgba(29, 106, 92, 0.09);
+}
+html[data-theme="dark"] {
+  --bg: #0f131a;
+  --paper: #161b24;
+  --surface: #1e2532;
+  --ink: #e2e8f0;
+  --ink-2: #b6c2d2;
+  --muted: #8492a6;
+  --line: #293242;
+  --line-strong: #39465c;
+  --accent: #60a5fa;
+  --accent-soft: rgba(96, 165, 250, 0.14);
+  --jade: #2dd4bf;
+  --jade-soft: rgba(45, 212, 191, 0.13);
+  --amber: #fbbf24;
+  --amber-soft: rgba(251, 191, 36, 0.13);
+  --danger: #f87171;
+  --danger-soft: rgba(248, 113, 113, 0.14);
+  --shadow: 0 12px 32px -16px rgba(0, 0, 0, 0.55);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Segoe UI", system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.74;
+  font-size: var(--font-size);
+  padding-top: 56px;
+  padding-bottom: calc(64px + env(safe-area-inset-bottom));
+  transition: background .2s, color .2s;
+}
+code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.88em;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  padding: 1px 5px;
+  border-radius: 4px;
+  color: var(--ink);
+}
+
+#wx-banner {
+  display: none; position: fixed; top: 56px; left: 0; right: 0; z-index: 820;
+  background: #b45309; color: #fff; font-size: 12.5px; padding: 8px 14px;
+  align-items: center; justify-content: space-between; gap: 10px;
+}
+#wx-banner button {
+  background: rgba(255,255,255,.22); border: none; color: #fff; padding: 3px 9px;
+  border-radius: 6px; font-size: 12px; cursor: pointer; white-space: nowrap;
+}
+
+.topbar {
+  position: fixed; top: 0; left: 0; right: 0; height: 56px; z-index: 800;
+  background: var(--paper); border-bottom: 1px solid var(--line);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 12px; gap: 8px;
+}
+.tb-left, .tb-right { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.tb-btn {
+  border: 1px solid var(--line-strong); background: var(--paper); color: var(--ink);
+  font-size: 12.5px; font-weight: 600; padding: 6px 10px; border-radius: 7px;
+  cursor: pointer; display: inline-flex; align-items: center; gap: 4px;
+  white-space: nowrap; transition: all .15s;
+}
+.tb-btn:hover { border-color: var(--accent); color: var(--accent); }
+.tb-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+.tb-btn.search-trigger {
+  background: var(--accent-soft); border-color: var(--accent); color: var(--accent); font-weight: 700;
+}
+.seg-group {
+  display: inline-flex; border: 1px solid var(--line-strong); border-radius: 7px; overflow: hidden;
+}
+.seg-btn {
+  border: none; background: transparent; color: var(--ink-2); font-size: 12px; font-weight: 600;
+  padding: 5px 8px; cursor: pointer; white-space: nowrap;
+}
+.seg-btn.active { background: var(--accent); color: #fff; }
+.tb-badge {
+  background: var(--accent); color: #fff; font-size: 10.5px; padding: 0 5px;
+  border-radius: 99px; min-width: 18px; text-align: center;
+}
+@media (max-width: 680px) {
+  .hide-sm { display: none !important; }
+  .tb-btn { padding: 6px 8px; font-size: 12px; }
+}
+
+.reader-shell { max-width: 880px; margin: 16px auto 24px; padding: 0 14px; }
+.page {
+  display: none; background: var(--paper); border: 1px solid var(--line);
+  border-radius: 12px; padding: 32px 36px 42px; box-shadow: var(--shadow);
+}
+.page.active { display: block; animation: fadeIn .18s ease; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: translateY(0); } }
+@media (max-width: 680px) {
+  .reader-shell { margin: 8px auto 16px; padding: 0 8px; }
+  .page { padding: 20px 15px 30px; border-radius: 10px; }
+}
+
+/* Cover Hero */
+.cover-hero {
+  border: 1.5px solid var(--line-strong); border-radius: 10px; padding: 24px;
+  background: linear-gradient(135deg, var(--paper) 0%, var(--surface) 100%);
+  position: relative; margin-bottom: 22px;
+}
+.doc-tag {
+  display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: 0.06em;
+  background: var(--ink); color: var(--paper); padding: 3px 9px; border-radius: 4px;
+  margin-bottom: 10px;
+}
+.cov-title {
+  font-size: clamp(22px, 4vw, 30px); font-weight: 900; line-height: 1.28;
+  margin-bottom: 10px; color: var(--ink);
+}
+.cov-desc { font-size: 14px; color: var(--ink-2); margin-bottom: 14px; max-width: 720px; }
+.cov-stats { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 16px; }
+.cov-pill {
+  font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 6px;
+  background: var(--paper); border: 1px solid var(--line-strong); color: var(--ink-2);
+}
+.cov-search-bar { display: flex; gap: 8px; margin-bottom: 12px; }
+.cov-search-bar input {
+  flex: 1; min-width: 0; padding: 10px 13px; border-radius: 8px;
+  border: 1.5px solid var(--line-strong); background: var(--paper); color: var(--ink);
+  font-size: 14px; outline: none;
+}
+.cov-search-bar input:focus { border-color: var(--accent); }
+.cov-search-bar button {
+  padding: 0 18px; border-radius: 8px; border: none; background: var(--accent);
+  color: #fff; font-weight: 700; font-size: 14px; cursor: pointer; white-space: nowrap;
+}
+.chip-row { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 16px; }
+.q-chip {
+  border: 1px solid var(--line-strong); background: var(--paper); color: var(--ink-2);
+  font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 6px;
+  cursor: pointer; transition: all .15s;
+}
+.q-chip:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+.cov-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.btn-primary {
+  background: var(--jade); color: #fff; border: none; padding: 9px 18px;
+  border-radius: 8px; font-size: 13.5px; font-weight: 700; cursor: pointer;
+}
+.btn-outline {
+  background: var(--paper); color: var(--ink); border: 1px solid var(--line-strong);
+  padding: 9px 15px; border-radius: 8px; font-size: 13.5px; font-weight: 600; cursor: pointer;
+}
+
+/* Cover TOC Grid */
+.cov-vol { margin-bottom: 18px; }
+.cov-vol-t {
+  font-size: 12.5px; font-weight: 800; color: var(--jade); letter-spacing: .5px;
+  padding-bottom: 6px; border-bottom: 1.5px solid var(--line); margin-bottom: 10px;
+}
+.cov-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+@media (max-width: 640px) { .cov-grid { grid-template-columns: 1fr; } }
+.cov-card {
+  text-align: left; background: var(--surface); border: 1px solid var(--line);
+  border-radius: 8px; padding: 12px 14px; cursor: pointer; transition: all .15s; color: var(--ink);
+}
+.cov-card:hover { border-color: var(--accent); transform: translateY(-1px); }
+.cov-card-top { display: flex; justify-content: space-between; font-size: 11px; margin-bottom: 5px; }
+.cov-badge { color: var(--accent); font-weight: 800; }
+.cov-rt { color: var(--muted); }
+.cov-card-t { font-size: 14px; font-weight: 800; line-height: 1.38; margin-bottom: 4px; }
+.cov-card-s { font-size: 12px; color: var(--ink-2); line-height: 1.48; }
+
+/* Chapter Header & Quick Reference Card */
+.ch-masthead {
+  display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px;
+  font-size: 12px; color: var(--muted); padding-bottom: 10px;
+  border-bottom: 1px solid var(--line); margin-bottom: 14px;
+}
+.ch-vol { color: var(--jade); font-weight: 700; }
+.ch-title {
+  font-size: clamp(20px, 3.2vw, 26px); font-weight: 900; line-height: 1.3;
+  margin-bottom: 8px; display: flex; align-items: baseline; gap: 9px;
+}
+.ch-num {
+  font-size: 12.5px; font-weight: 800; background: var(--ink); color: var(--paper);
+  padding: 2px 7px; border-radius: 5px; flex-shrink: 0; font-family: ui-monospace, monospace;
+}
+.ch-subtitle { font-size: 14.5px; color: var(--ink-2); margin-bottom: 10px; }
+.ch-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+.ch-tag {
+  font-size: 11.5px; font-weight: 600; color: var(--ink-2); background: var(--surface);
+  border: 1px solid var(--line); padding: 2px 8px; border-radius: 5px; cursor: pointer;
+}
+.ch-tag:hover { border-color: var(--accent); color: var(--accent); }
+
+.quick-card {
+  background: var(--surface); border: 1.2px solid var(--line-strong);
+  border-left: 4px solid var(--accent); border-radius: 8px; padding: 13px 15px;
+  margin-bottom: 22px;
+}
+.qc-head { font-size: 12px; font-weight: 800; color: var(--accent); margin-bottom: 9px; letter-spacing: .4px; }
+.qc-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; }
+@media (max-width: 640px) { .qc-grid { grid-template-columns: 1fr; } }
+.qc-item {
+  background: var(--paper); border: 1px solid var(--line); border-radius: 7px;
+  padding: 8px 10px; font-size: 12.8px; line-height: 1.55;
+}
+.qc-item.qc-red { border-color: color-mix(in srgb, var(--danger) 40%, var(--line)); background: var(--danger-soft); }
+.qc-k { display: block; font-size: 11px; font-weight: 800; color: var(--muted); margin-bottom: 2px; }
+.qc-red .qc-k { color: var(--danger); }
+.qc-v { color: var(--ink); }
+
+/* Body Typography */
+.chapter-body, .chapter-body p, .chapter-body li, .chapter-body td, .chapter-body h2, .chapter-body .rule-item {
+  user-select: text; -webkit-user-select: text;
+}
+.chapter-body p { margin-bottom: 14px; color: var(--ink); }
+.sec-h { margin: 26px 0 12px; padding-top: 14px; border-top: 1px solid var(--line); }
+.sec-h span { display: block; font-size: 11px; font-weight: 800; color: var(--jade); letter-spacing: 0.6px; margin-bottom: 3px; text-transform: uppercase; }
+.sec-h h2 { font-size: clamp(17px, 2.4vw, 20px); font-weight: 800; line-height: 1.35; color: var(--ink); }
+
+.fig-box {
+  margin: 18px 0; padding: 11px; border-radius: 8px;
+  background: #f8fafc; border: 1px solid var(--line-strong);
+}
+.fig-box svg { width: 100%; height: auto; display: block; }
+.fig-cap {
+  margin-top: 7px; padding-top: 7px; border-top: 1px dashed #cbd5e1;
+  font-size: 11.8px; color: #64748b; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px;
+}
+
+.tbl-wrap {
+  overflow-x: auto; margin: 14px 0 18px; border: 1px solid var(--line-strong);
+  border-radius: 8px; -webkit-overflow-scrolling: touch;
+}
+table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 520px; }
+th {
+  background: var(--ink); color: var(--paper); text-align: left;
+  padding: 8px 10px; font-weight: 700;
+}
+html[data-theme="dark"] th { background: #263142; color: #f1f5f9; }
+td {
+  padding: 8px 10px; border-bottom: 1px solid var(--line);
+  vertical-align: top; color: var(--ink-2); line-height: 1.58;
+}
+tr:nth-child(even) td { background: var(--surface); }
+td strong { color: var(--ink); }
+
+.rule-list { display: flex; flex-direction: column; gap: 8px; margin: 12px 0 18px; }
+.rule-item {
+  background: var(--surface); border-left: 3.5px solid var(--jade);
+  padding: 9px 12px; border-radius: 0 7px 7px 0; font-size: 13.8px; line-height: 1.62;
+}
+.rule-item b { color: var(--ink); }
+.stance-box {
+  margin: 16px 0; padding: 13px 15px; border-radius: 8px;
+  background: var(--jade-soft); border: 1px solid color-mix(in srgb, var(--jade) 32%, transparent);
+}
+.sb-t { font-size: 12.2px; font-weight: 800; color: var(--jade); margin-bottom: 5px; }
+.stance-box p { margin-bottom: 0; font-size: 13.6px; color: var(--ink); }
+
+/* Interactive Tools */
+.veto-box {
+  margin: 18px 0; padding: 15px; border-radius: 10px;
+  background: var(--surface); border: 1.2px solid var(--line-strong);
+}
+.veto-head { font-size: 14px; font-weight: 800; color: var(--accent); margin-bottom: 4px; }
+.veto-sub { font-size: 12.5px; color: var(--muted); margin: 0 0 10px 0 !important; }
+.veto-list { display: flex; flex-direction: column; gap: 7px; }
+.veto-item {
+  display: flex; align-items: flex-start; gap: 9px; padding: 8px 10px; border-radius: 7px;
+  background: var(--paper); border: 1px solid var(--line); font-size: 13px; line-height: 1.5; cursor: pointer;
+}
+.veto-item input { margin-top: 3px; width: 15px; height: 15px; accent-color: var(--jade); flex-shrink: 0; }
+.veto-result {
+  margin-top: 11px; padding: 10px 12px; border-radius: 7px; font-size: 13px; font-weight: 700;
+  line-height: 1.55; background: var(--paper); border-left: 4px solid var(--muted); color: var(--ink);
+}
+.veto-result.res-go { border-left-color: var(--jade); background: var(--jade-soft); color: var(--jade); }
+.veto-result.res-warn { border-left-color: var(--amber); background: var(--amber-soft); color: var(--amber); }
+.veto-result.res-stop { border-left-color: var(--danger); background: var(--danger-soft); color: var(--danger); }
+
+.role-filter-bar { display: flex; flex-wrap: wrap; gap: 7px; margin: 12px 0 14px; }
+.rf-btn {
+  padding: 5px 11px; border-radius: 6px; border: 1px solid var(--line-strong);
+  background: var(--paper); color: var(--ink-2); font-size: 12.2px; font-weight: 700; cursor: pointer;
+}
+.rf-btn.active { background: var(--jade); border-color: var(--jade); color: #fff; }
+.role-list { display: grid; grid-template-columns: 1fr; gap: 10px; margin-bottom: 18px; }
+.role-card {
+  padding: 13px 14px; border-radius: 9px; background: var(--paper);
+  border: 1px solid var(--line-strong);
+}
+.role-card.hidden-rc { display: none; }
+.rc-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 5px; }
+.rc-dept { font-size: 11.5px; font-weight: 700; color: var(--muted); }
+.rc-badge { font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 4px; }
+.rc-st-demo { background: var(--jade-soft); color: var(--jade); }
+.rc-st-verified { background: var(--amber-soft); color: var(--amber); }
+.rc-st-H { background: var(--danger-soft); color: var(--danger); }
+.rc-title { font-size: 14.5px; font-weight: 800; color: var(--ink); margin-bottom: 3px; }
+.rc-scene { font-size: 12.8px; font-weight: 700; color: var(--accent); margin-bottom: 7px; }
+.rc-grid { display: flex; flex-direction: column; gap: 4px; font-size: 12.8px; line-height: 1.55; color: var(--ink-2); }
+.rc-div { margin-top: 3px; padding-top: 5px; border-top: 1px dashed var(--line); color: var(--ink); }
+
+.sim-box {
+  margin: 16px 0; padding: 15px; border-radius: 9px;
+  background: var(--surface); border: 1px solid var(--line-strong);
+}
+.sim-tabs { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 11px; }
+.sim-tab {
+  border: 1px solid var(--line-strong); background: var(--paper); color: var(--ink-2);
+  font-size: 12.2px; font-weight: 700; padding: 5px 10px; border-radius: 6px; cursor: pointer;
+}
+.sim-tab.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+.sim-panel { display: none; background: var(--paper); border: 1px solid var(--line); border-radius: 7px; padding: 13px; }
+.sim-panel.active { display: block; }
+.sim-meta { font-size: 12px; color: var(--jade); margin-bottom: 7px; }
+.sim-panel p { font-size: 13.2px; margin-bottom: 7px; }
+.sim-brake {
+  margin-bottom: 0 !important; padding: 8px 10px; border-radius: 6px;
+  background: var(--danger-soft); color: var(--danger) !important;
+}
+
+/* Bottom Pagination, Drawers, Search Modal, Annotation Dock */
+.bottom-bar {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 780;
+  background: var(--paper); border-top: 1px solid var(--line);
+  padding: 8px 14px calc(8px + env(safe-area-inset-bottom));
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+}
+.nav-btn {
+  border: 1px solid var(--line-strong); background: var(--paper); color: var(--ink);
+  font-size: 12.8px; font-weight: 700; padding: 6px 13px; border-radius: 7px;
+  cursor: pointer; white-space: nowrap;
+}
+.nav-btn:disabled { opacity: .38; cursor: not-allowed; }
+.prog-wrap { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 0; }
+.prog-text { font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.prog-track { width: 100%; max-width: 280px; height: 5px; background: var(--surface); border-radius: 99px; overflow: hidden; }
+.prog-fill { height: 100%; background: var(--accent); width: 0%; transition: width .2s; }
+
+.backdrop {
+  display: none; position: fixed; inset: 0; z-index: 840;
+  background: rgba(0, 0, 0, .42); backdrop-filter: blur(2px);
+}
+.backdrop.open { display: block; }
+.drawer {
+  position: fixed; top: 0; bottom: 0; width: min(360px, 88vw); z-index: 860;
+  background: var(--paper); display: flex; flex-direction: column;
+  transition: transform .22s ease; box-shadow: var(--shadow);
+}
+.drawer-left { left: 0; transform: translateX(-100%); border-right: 1px solid var(--line); }
+.drawer-right { right: 0; transform: translateX(100%); border-left: 1px solid var(--line); }
+.drawer.open { transform: translateX(0); }
+.drawer-head {
+  padding: 13px 15px; border-bottom: 1px solid var(--line);
+  display: flex; align-items: center; justify-content: space-between;
+}
+.drawer-head h3 { font-size: 14.5px; font-weight: 800; }
+.drawer-close {
+  border: none; background: var(--surface); color: var(--ink); width: 28px; height: 28px;
+  border-radius: 6px; font-size: 15px; cursor: pointer;
+}
+.drawer-body { flex: 1; overflow-y: auto; padding: 11px; }
+.drawer-foot {
+  padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--line); display: flex; gap: 8px; flex-wrap: wrap;
+}
+.toc-vol { font-size: 11px; font-weight: 800; color: var(--jade); margin: 11px 4px 5px; }
+.toc-item {
+  width: 100%; text-align: left; border: 1px solid transparent; background: transparent;
+  padding: 8px 9px; border-radius: 7px; cursor: pointer; display: flex; gap: 8px;
+  align-items: flex-start; color: var(--ink); margin-bottom: 3px;
+}
+.toc-item:hover { background: var(--surface); }
+.toc-item.active { background: var(--accent-soft); border-color: var(--accent); }
+.toc-num { font-size: 11px; font-weight: 800; color: var(--accent); min-width: 28px; padding-top: 2px; font-family: ui-monospace, monospace; }
+.toc-main { display: flex; flex-direction: column; gap: 2px; }
+.toc-t { font-size: 13px; font-weight: 700; line-height: 1.35; }
+.toc-sub { font-size: 11px; color: var(--muted); }
+
+.modal-wrap {
+  display: none; position: fixed; inset: 0; z-index: 920;
+  background: rgba(0, 0, 0, .5); backdrop-filter: blur(3px);
+  align-items: flex-start; justify-content: center; padding: 48px 12px 20px;
+}
+.modal-wrap.open { display: flex; }
+.search-modal {
+  width: min(720px, 100%); max-height: calc(100vh - 76px);
+  background: var(--paper); border: 1px solid var(--line-strong); border-radius: 12px;
+  display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 22px 50px rgba(0,0,0,.3);
+}
+.sm-top { padding: 11px 13px; border-bottom: 1px solid var(--line); display: flex; align-items: center; gap: 8px; }
+.sm-top input {
+  flex: 1; border: 1.5px solid var(--line-strong); background: var(--bg); color: var(--ink);
+  padding: 9px 11px; border-radius: 8px; font-size: 14.5px; outline: none;
+}
+.sm-top input:focus { border-color: var(--accent); }
+.sm-chips { padding: 8px 13px; border-bottom: 1px solid var(--line); background: var(--surface); display: flex; flex-wrap: wrap; gap: 6px; }
+.sm-meta { padding: 6px 13px; font-size: 11.8px; color: var(--muted); border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; }
+.sm-results { flex: 1; overflow-y: auto; padding: 10px 13px; }
+.sr-card {
+  border: 1px solid var(--line); background: var(--paper); border-radius: 8px;
+  padding: 10px 12px; margin-bottom: 8px; cursor: pointer;
+}
+.sr-card:hover { border-color: var(--accent); background: var(--surface); }
+.sr-head { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 4px; font-size: 11.8px; }
+.sr-ch { color: var(--accent); font-weight: 800; }
+.sr-kind { color: var(--jade); font-weight: 700; }
+.sr-snip { font-size: 13px; color: var(--ink-2); line-height: 1.58; }
+.sr-snip mark { background: #fde047; color: #0f172a; padding: 0 2px; border-radius: 3px; font-weight: 700; }
+.sr-empty { text-align: center; padding: 30px 12px; color: var(--muted); font-size: 13.5px; }
+
+@keyframes locatePulse {
+  0% { box-shadow: 0 0 0 0 rgba(29, 78, 216, 0.55); background: rgba(253, 224, 71, 0.35); }
+  70% { box-shadow: 0 0 0 10px rgba(29, 78, 216, 0); background: rgba(253, 224, 71, 0.18); }
+  100% { box-shadow: 0 0 0 0 rgba(29, 78, 216, 0); }
+}
+.locate-flash { animation: locatePulse 1.1s ease 2; border-radius: 6px; }
+
+.ebook-mark { border-radius: 3px; padding: 0 1px; cursor: pointer; }
+.hl-yellow { background: rgba(253, 224, 71, 0.45); }
+.hl-green { background: rgba(134, 239, 172, 0.42); }
+.hl-blue { background: rgba(147, 197, 253, 0.45); }
+.hl-pink { background: rgba(249, 168, 212, 0.45); }
+.hl-wave { background: transparent; text-decoration: underline wavy #dc2626 1.8px; text-underline-offset: 3px; }
+.ebook-mark.has-note::after { content: "📝"; font-size: 0.78em; margin-left: 2px; }
+
+body.para-mode-on .chapter-body p,
+body.para-mode-on .chapter-body .rule-item {
+  user-select: none; -webkit-user-select: none;
+  border: 1px dashed var(--line-strong); border-radius: 7px;
+  padding: 9px 11px; position: relative; cursor: pointer;
+}
+body.para-mode-on .chapter-body p::before,
+body.para-mode-on .chapter-body .rule-item::before {
+  content: "批注"; position: absolute; top: 4px; right: 6px;
+  font-size: 10px; font-weight: 700; color: var(--accent);
+  background: var(--accent-soft); padding: 1px 6px; border-radius: 4px;
+}
+
+#anno-dock {
+  display: none; position: fixed; bottom: 0; left: 0; right: 0; z-index: 900;
+  background: var(--paper); border-top: 2px solid var(--accent);
+  padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+  box-shadow: 0 -8px 24px rgba(0,0,0,.18);
+  align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px;
+}
+#anno-dock.open { display: flex; }
+.swatch {
+  width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--line-strong);
+  cursor: pointer; display: inline-flex; align-items: center; justify-content: center; font-size: 12px;
+}
+.dock-btn {
+  border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink);
+  font-size: 12.2px; font-weight: 700; padding: 5px 11px; border-radius: 7px; cursor: pointer;
+}
+.dock-btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+.dialog-box {
+  width: min(460px, 100%); background: var(--paper); border: 1px solid var(--line-strong);
+  border-radius: 12px; padding: 16px; box-shadow: 0 20px 44px rgba(0,0,0,.3); margin-top: 12vh;
+}
+.dialog-box h4 { font-size: 15px; font-weight: 800; margin-bottom: 8px; }
+.dialog-quote {
+  font-size: 12.2px; color: var(--ink-2); background: var(--surface);
+  border-left: 3px solid var(--accent); padding: 7px 9px; border-radius: 4px;
+  margin-bottom: 9px; max-height: 74px; overflow-y: auto;
+}
+.dialog-box textarea {
+  width: 100%; min-height: 92px; padding: 9px; border-radius: 7px;
+  border: 1.5px solid var(--line-strong); background: var(--bg); color: var(--ink);
+  font-size: 13.5px; font-family: inherit; resize: vertical; margin-bottom: 11px;
+}
+.dialog-actions { display: flex; justify-content: flex-end; gap: 8px; }
+
+.note-card {
+  border: 1px solid var(--line); background: var(--surface); border-radius: 8px;
+  padding: 9px 11px; margin-bottom: 9px;
+}
+.nc-quote { font-size: 12px; color: var(--ink-2); border-left: 3px solid var(--accent); padding-left: 7px; margin-bottom: 5px; }
+.nc-text { font-size: 13px; color: var(--ink); margin-bottom: 7px; }
+.nc-foot { display: flex; justify-content: space-between; align-items: center; font-size: 11.2px; color: var(--muted); }
+.nc-ops { display: flex; gap: 6px; }
+.nc-ops button {
+  border: 1px solid var(--line-strong); background: var(--paper); color: var(--ink-2);
+  font-size: 11px; padding: 2px 7px; border-radius: 5px; cursor: pointer;
+}
+
+#toast {
+  position: fixed; top: 68px; left: 50%; transform: translateX(-50%) translateY(-10px);
+  z-index: 980; background: #0f172a; color: #fff; font-size: 12.8px; font-weight: 600;
+  padding: 7px 15px; border-radius: 99px; opacity: 0; pointer-events: none;
+  transition: all .22s; box-shadow: 0 8px 24px rgba(0,0,0,.28);
+}
+#toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+</style>
+</head>
+<body>
+<div id="wx-banner">
+<span>检测到微信本地打开，建议点右上角「在浏览器中打开」以获得完整检索与导出体验</span>
+<button onclick="this.parentElement.style.display='none'">知道了</button>
+</div>
+<header class="topbar">
+<div class="tb-left">
+<button class="tb-btn" onclick="openDrawer('toc')">☰ <span class="hide-sm">目录</span></button>
+<button class="tb-btn search-trigger" onclick="openSearch()" title="快捷键 / 或 Ctrl+K">🔍 检索规范</button>
+<button class="tb-btn hide-sm" onclick="goPage(0)">🏠 首页</button>
+</div>
+<div class="tb-right">
+<div aria-label="阅读主题" class="seg-group" role="group">
+<button class="seg-btn active" data-t="white" onclick="setTheme('white')">文档白</button>
+<button class="seg-btn" data-t="xuan" onclick="setTheme('xuan')">暖纸</button>
+<button class="seg-btn" data-t="dark" onclick="setTheme('dark')">夜间</button>
+</div>
+<button class="tb-btn hide-sm" onclick="adjFont(-1)">A-</button>
+<button class="tb-btn hide-sm" onclick="adjFont(1)">A+</button>
+<button class="tb-btn" id="btn-para" onclick="toggleParaMode()" title="段落点击批注模式">✏️<span class="hide-sm">批注</span></button>
+<button class="tb-btn" onclick="openDrawer('notes')">📑<span class="hide-sm">笔记</span> <span class="tb-badge" id="note-count">0</span></button>
+</div>
+</header>
+<main class="reader-shell" id="reader-shell">
+<!-- Cover Page (Page 0) -->
+<section class="page active" data-page="0" id="page-0">
+<div class="cover-hero">
+<div class="doc-tag">FDE ENGINEERING HANDBOOK · SOP v4.0</div>
+<h1 class="cov-title">FDE 企业 AI 工程交付与项目实施培训手册</h1>
+<p class="cov-desc">面向新入职 FDE、解决方案架构师、交付工程师及项目经理的标准化实操手册。系统涵盖立项准入质量门、岗位级 IPO 需求工程、80/20 混合架构、90 天 TTL 规则熔断、G1/G3 回归与盲测验收、商业计费模型及生产事故 RCA 复盘。</p>
+<div class="cov-stats">
+<span class="cov-pill">📚 5 篇 · 12 个标准工程模块</span>
+<span class="cov-pill">🖼️ 6 张高清技术架构 SVG</span>
+<span class="cov-pill">🧭 内置立项评估器 / IPO 筛选器 / 场景决策器</span>
+<span class="cov-pill">🔍 全文 + 工程术语同义词检索</span>
+</div>
+<div class="cov-search-bar">
+<input id="cover-search-input" onkeydown="if(event.key==='Enter') openSearchWith(this.value)" placeholder="输入工程术语秒查：如 Q0 / 本体税 / IPO / 80/20 / 90天TTL / G1 / RCA…" type="search"/>
+<button onclick="openSearchWith(document.getElementById('cover-search-input').value)">🔍 检索</button>
+</div>
+<div class="chip-row"><button class="q-chip" onclick="openSearchWith('准入 Q0 否决门')">🧭 立项准入与否决门</button><button class="q-chip" onclick="openSearchWith('三档 本体税 轻量契约')">📐 架构三档与本体税</button><button class="q-chip" onclick="openSearchWith('IPO 四态 曜海跨境')">📋 岗位 IPO 建模</button><button class="q-chip" onclick="openSearchWith('确定性 代码轨 推理轨')">⚖️ 80/20 混合架构</button><button class="q-chip" onclick="openSearchWith('90天 TTL G1 20题')">⏱️ 90天 TTL 与 G1</button><button class="q-chip" onclick="openSearchWith('D1-D5 盲测 知识转移')">📦 D1–D5 与 G3 盲测</button><button class="q-chip" onclick="openSearchWith('计费 报价 合同')">💰 计费模型与合同条款</button><button class="q-chip" onclick="openSearchWith('红线 阻断 禁止')">🛑 十二条工程红线</button><button class="q-chip" onclick="openSearchWith('P-01 P-02 54.0')">🔍 实证台账 P-01/02</button><button class="q-chip" onclick="openSearchWith('RCA 50万 80万')">💥 生产事故 RCA</button></div>
+<div class="cov-actions">
+<button class="btn-primary" onclick="goPage(1)">📘 从 M01（SDLC 与立项门控）开始</button>
+<button class="btn-outline" onclick="goPage(10)">📋 查看 M10 曜海跨境 IPO 诊断样板</button>
+<button class="btn-outline" onclick="goPage(12)">🚀 直达 M12 新员工首周上岗清单</button>
+</div>
+</div>
+<div class="cov-vol"><div class="cov-vol-t">篇一 · 项目治理与立项准入</div><div class="cov-grid">
+<button class="cov-card" onclick="goPage(1)"><div class="cov-card-top"><span class="cov-badge">M01 · 角色与生命周期 · 适用：全员新员工</span><span class="cov-rt">6 分钟</span></div><div class="cov-card-t">FDE 工程角色定义与项目全生命周期（SDLC）</div><div class="cov-card-s">明确 FDE 在企业 AI 项目中的工程定位、组织权责归属规则与三级质量门控体系</div></button>
+<button class="cov-card" onclick="goPage(2)"><div class="cov-card-top"><span class="cov-badge">M02 · 架构定级 · 适用：架构师 / 项目经理</span><span class="cov-rt">5 分钟</span></div><div class="cov-card-t">架构三档选型矩阵与「本体税」量化评估</div><div class="cov-card-s">防止过度架构设计（Over-engineering）：基于语义执行需求与口径变更频率选择合理技术档位</div></button>
+</div></div>
+<div class="cov-vol"><div class="cov-vol-t">篇二 · 需求分析与语义建模</div><div class="cov-grid">
+<button class="cov-card" onclick="goPage(3)"><div class="cov-card-top"><span class="cov-badge">M03 · 需求工程 · 适用：架构师 / 业务分析师</span><span class="cov-rt">5 分钟</span></div><div class="cov-card-t">需求工程：岗位级 IPO 建模与双路径收敛</div><div class="cov-card-s">将模糊的业务诉求转化为标准化的岗位输入-决策-输出规格书，并明确自动化排除边界</div></button>
+<button class="cov-card" onclick="goPage(4)"><div class="cov-card-top"><span class="cov-badge">M04 · 语义建模 · 适用：架构师 / 后端工程师</span><span class="cov-rt">6 分钟</span></div><div class="cov-card-t">业务语义工程：六要素本体与轻量契约四件套</div><div class="cov-card-s">消除语义断点、工程断点与权责断点，构建可版本化、可机检、可移交的企业语义资产</div></button>
+</div></div>
+<div class="cov-vol"><div class="cov-vol-t">篇三 · 系统架构与工程实现</div><div class="cov-grid">
+<button class="cov-card" onclick="goPage(5)"><div class="cov-card-top"><span class="cov-badge">M05 · 系统架构 · 适用：架构师 / 开发工程师</span><span class="cov-rt">6 分钟</span></div><div class="cov-card-t">混合系统架构：80/20 双轨设计与规则固化机制</div><div class="cov-card-s">明确确定性代码与概率型推理的分流判据，通过隔离沙箱、状态记忆与任务切片控制幻觉与算力成本</div></button>
+<button class="cov-card" onclick="goPage(6)"><div class="cov-card-top"><span class="cov-badge">M06 · 测试与质量保障 · 适用：QA / 交付工程师</span><span class="cov-rt">6 分钟</span></div><div class="cov-card-t">质量保障（QA）：90 天快照熔断与 G1 自动化验收</div><div class="cov-card-s">建立面向外部规则变更的熔断机制，用 20 题真实脏数据回归基准集替代主观演示验收</div></button>
+</div></div>
+<div class="cov-vol"><div class="cov-vol-t">篇四 · 交付管理、运维移交与商业规范</div><div class="cov-grid">
+<button class="cov-card" onclick="goPage(7)"><div class="cov-card-top"><span class="cov-badge">M07 · 项目管理与商务 · 适用：项目经理 / 架构师</span><span class="cov-rt">6 分钟</span></div><div class="cov-card-t">客户分层、效能度量、分级定价与合同风险条款</div><div class="cov-card-s">建立基于量化指标的 IT 项目商务框架，统一报价体系与不可逾越的十二条交付红线</div></button>
+<button class="cov-card" onclick="goPage(8)"><div class="cov-card-top"><span class="cov-badge">M08 · 实施 SOP 与移交 · 适用：交付工程师 / 项目经理</span><span class="cov-rt">5 分钟</span></div><div class="cov-card-t">八步实施 SOP、知识转移（KT）与 G3 盲测移交</div><div class="cov-card-s">消除「撤场即停用」的孤儿系统顽疾，通过标准化 D1–D5 交付包与去个人化盲测完成真移交</div></button>
+</div></div>
+<div class="cov-vol"><div class="cov-vol-t">篇五 · 工程案例库与生产事故复盘</div><div class="cov-grid">
+<button class="cov-card" onclick="goPage(9)"><div class="cov-card-top"><span class="cov-badge">M09 · 工程实证 · 适用：全员新员工</span><span class="cov-rt">6 分钟</span></div><div class="cov-card-t">一线交付实证台账（P-01 / P-02 / P-03 / P-08）</div><div class="cov-card-s">严格区分真实生产交付（P1）与脱敏原型样例，按「可复用设计 / 适用边界」双栏呈现工程细节</div></button>
+<button class="cov-card" onclick="goPage(10)"><div class="cov-card-top"><span class="cov-badge">M10 · 需求诊断样板 · 适用：业务分析师 / 架构师</span><span class="cov-rt">6 分钟</span></div><div class="cov-card-t">岗位 IPO 诊断样板：曜海跨境（32 人脱敏组织）</div><div class="cov-card-s">完整演示如何对 32 人跨境电商企业执行岗位级输入-逻辑-输出拆解与自动化边界筛选</div></button>
+<button class="cov-card" onclick="goPage(11)"><div class="cov-card-top"><span class="cov-badge">M11 · 事故复盘与治理 · 适用：全员新员工</span><span class="cov-rt">5 分钟</span></div><div class="cov-card-t">生产事故根因分析（RCA）与组织治理规范</div><div class="cov-card-s">解剖三起典型企业 AI 停摆事故的工程根因，掌握破解组织抵触与区域市场适配的实施方法</div></button>
+<button class="cov-card" onclick="goPage(12)"><div class="cov-card-top"><span class="cov-badge">M12 · 上岗速查 · 适用：新员工首周</span><span class="cov-rt">5 分钟</span></div><div class="cov-card-t">新员工上岗速查清单与场景架构决策器</div><div class="cov-card-s">新入职人员首周实操演练路径、常见现场问题标准应答及 4 类典型场景架构路由模拟</div></button>
+</div></div>
+</section>
+<section class="page chapter-page" data-ch-id="m01" data-page="1" data-tags="SDLC 角色定义 G1-G3门控 责任规则 立项评估器 30/60/90天" data-title="FDE 工程角色定义与项目全生命周期（SDLC）" data-vol="篇一 · 项目治理与立项准入" id="page-1">
+<div class="ch-masthead">
+<span class="ch-vol">篇一 · 项目治理与立项准入</span>
+<span class="ch-layer">角色与生命周期 · 适用：全员新员工 · 约 6 分钟</span>
+</div>
+<h1 class="ch-title"><span class="ch-num">M01</span>FDE 工程角色定义与项目全生命周期（SDLC）</h1>
+<p class="ch-subtitle">明确 FDE 在企业 AI 项目中的工程定位、组织权责归属规则与三级质量门控体系</p>
+<div class="ch-tags"><span class="ch-tag" onclick="openSearchWith('SDLC')">#SDLC</span><span class="ch-tag" onclick="openSearchWith('角色定义')">#角色定义</span><span class="ch-tag" onclick="openSearchWith('G1-G3门控')">#G1-G3门控</span><span class="ch-tag" onclick="openSearchWith('责任规则')">#责任规则</span><span class="ch-tag" onclick="openSearchWith('立项评估器')">#立项评估器</span><span class="ch-tag" onclick="openSearchWith('30/60/90天')">#30/60/90天</span></div>
+<div class="quick-card">
+<div class="qc-head">📋 模块工程摘要卡 · Quick Reference</div>
+<div class="qc-grid">
+<div class="qc-item"><span class="qc-k">工程定义 (Definition)</span><span class="qc-v">FDE（Forward Deployed Engineer，前沿部署工程师）负责深入业务现场，将非结构化业务口径转化为<strong>可机检规则、混合架构代码与可移交资产</strong>的端到端交付角色。</span></div>
+<div class="qc-item"><span class="qc-k">标准输入/输出 (I/O)</span><span class="qc-v">输入：企业业务流程、历史脏数据与指标基线 → 输出：通过 G1 验收的生产系统、D1–D5 移交包与 SLA 运维机制。</span></div>
+<div class="qc-item"><span class="qc-k">质量门控 (Quality Gate)</span><span class="qc-v">立项须过 Q0 准入审查；上线须过 G1 回归验收（≥18/20）；退场须过 G2 资产移交与 G3 盲测验收。</span></div>
+<div class="qc-item qc-red"><span class="qc-k">🛑 合规与工程红线 (Boundary)</span><span class="qc-v">遵循责任规则 A/B：系统自动化不改变原业务归责主体；无明确甲方签字验收人时，项目不得进入开发阶段。</span></div>
+</div>
+</div>
+<div class="chapter-body" data-ch="m01">
+<p>企业级 AI 项目交付的工程瓶颈已从基础模型能力转移至系统集成与业务语义工程。本手册面向新入职 FDE、解决方案架构师及交付工程师，提供一套可标准化执行的软件工程规范与项目管理 SOP，确保不同人员在同一质量基线下完成需求分析、架构选型、开发测试与客户移交。</p>
+<div class="sec-h"><span>1.1 角色定位对比</span><h2>FDE 与传统 IT 外包、提示词集成的工程差异</h2></div>
+<div class="tbl-wrap"><table>
+<thead><tr><th>工程维度</th><th>传统 IT 外包开发</th><th>浅层提示词/工作流集成</th><th>标准化 FDE 工程交付</th></tr></thead>
+<tbody>
+<tr><td><strong>需求输入方式</strong></td><td>依赖静态需求规格书（SRS），按人天计费</td><td>直接调用通用大模型 API 拼接工作流</td><td><strong>下沉岗位做 IPO 建模与真实脏数据基线核验</strong></td></tr>
+<tr><td><strong>核心技术资产</strong></td><td>强耦合定制代码，维护成本随人员流失上升</td><td>脆弱的提示词模板，模型升级易引发回归失效</td><td><strong>版本化规则库 + 80/20 混合代码 + 回归评测集</strong></td></tr>
+<tr><td><strong>验收测试标准</strong></td><td>静态功能点清单核对（Checklist）</td><td>洁净样本演示效果评估（Demo 导向）</td><td><strong>真实脏数据自动化回归（G1 ≥18/20）+ 盲测移交（G3）</strong></td></tr>
+<tr><td><strong>运维与权属</strong></td><td>易形成厂商锁定，变更响应依赖外包驻场</td><td>缺乏异常熔断与审计日志，撤场即停用</td><td><strong>资产明文归属客户组织，支持客户内部团队独立运维</strong></td></tr>
+</tbody>
+</table></div>
+<div class="sec-h"><span>1.2 生命周期与质量门控</span><h2>端到端 SDLC 阶段划分与三级质量门（G1 / G2 / G3）</h2></div>
+<div class="fig-box">
+<svg aria-label="FDE 企业 AI 交付生命周期与质量门控架构图" role="img" viewbox="0 0 780 275">
+<defs>
+<marker id="v4-arr" markerheight="6" markerwidth="6" orient="auto" refx="8" refy="5" viewbox="0 0 10 10">
+<path d="M2 1L8 5L2 9" fill="none" stroke="#0f766e" stroke-linecap="round" stroke-width="1.8"></path>
+</marker>
+<marker id="v4-red" markerheight="6" markerwidth="6" orient="auto" refx="8" refy="5" viewbox="0 0 10 10">
+<path d="M2 1L8 5L2 9" fill="none" stroke="#b91c1c" stroke-linecap="round" stroke-width="1.8"></path>
+</marker>
+</defs>
+<rect fill="#f8fafc" height="263" rx="10" stroke="#cbd5e1" stroke-width="1.2" width="768" x="6" y="6"></rect>
+<text fill="#0f172a" font-size="13" font-weight="800" x="22" y="30">图 1 · FDE 项目全生命周期（SDLC）与三级质量门控（G1 / G2 / G3）</text>
+<text fill="#64748b" font-size="10.5" text-anchor="end" x="758" y="30">Architecture &amp; Governance Standard v4.0</text>
+<!-- Phase 1 -->
+<rect fill="#ffffff" height="142" rx="8" stroke="#94a3b8" stroke-width="1.2" width="164" x="20" y="48"></rect>
+<rect fill="#1e293b" height="26" rx="8" width="164" x="20" y="48"></rect>
+<text fill="#ffffff" font-size="11" font-weight="700" text-anchor="middle" x="102" y="65">Phase 1 · 立项与需求工程</text>
+<text fill="#334155" font-size="10.5" x="30" y="92">• Q0 立项准入审查</text>
+<text fill="#334155" font-size="10.5" x="30" y="110">• 架构三档定级评估</text>
+<text fill="#334155" font-size="10.5" x="30" y="128">• 岗位级 IPO 建模</text>
+<text fill="#334155" font-size="10.5" x="30" y="146">• 自动化边界排除（减法）</text>
+<rect fill="#fef3c7" height="22" rx="4" stroke="#d97706" width="148" x="28" y="160"></rect>
+<text fill="#92400e" font-size="10" font-weight="700" text-anchor="middle" x="102" y="175">Entry Gate：规格冻结签字</text>
+<line marker-end="url(#v4-arr)" stroke="#0f766e" stroke-width="1.8" x1="186" x2="206" y1="119" y2="119"></line>
+<!-- Phase 2 -->
+<rect fill="#ffffff" height="142" rx="8" stroke="#0f766e" stroke-width="1.3" width="174" x="210" y="48"></rect>
+<rect fill="#0f766e" height="26" rx="8" width="174" x="210" y="48"></rect>
+<text fill="#ffffff" font-size="11" font-weight="700" text-anchor="middle" x="297" y="65">Phase 2 · 契约建模与开发</text>
+<text fill="#334155" font-size="10.5" x="220" y="92">• 80% 代码轨 + 20% 推理轨</text>
+<text fill="#334155" font-size="10.5" x="220" y="110">• rules.csv 版本化与 basis</text>
+<text fill="#334155" font-size="10.5" x="220" y="128">• 封闭世界校验 + 90d TTL</text>
+<text fill="#334155" font-size="10.5" x="220" y="146">• 15–30m 切片 + 人工闸口</text>
+<rect fill="#ccfbf1" height="22" rx="4" stroke="#0f766e" width="158" x="218" y="160"></rect>
+<text fill="#0f766e" font-size="10" font-weight="700" text-anchor="middle" x="297" y="175">G1 Gate：20题脏数据≥18</text>
+<line marker-end="url(#v4-arr)" stroke="#0f766e" stroke-width="1.8" x1="386" x2="406" y1="119" y2="119"></line>
+<!-- Phase 3 -->
+<rect fill="#ffffff" height="142" rx="8" stroke="#2563eb" stroke-width="1.3" width="170" x="410" y="48"></rect>
+<rect fill="#2563eb" height="26" rx="8" width="170" x="410" y="48"></rect>
+<text fill="#ffffff" font-size="11" font-weight="700" text-anchor="middle" x="495" y="65">Phase 3 · 知识转移与移交</text>
+<text fill="#334155" font-size="10.5" x="420" y="92">• Shadowing → Co-Delivery</text>
+<text fill="#334155" font-size="10.5" x="420" y="110">• D1–D5 交付包明文移交</text>
+<text fill="#334155" font-size="10.5" x="420" y="128">• 次场景工时 ≤ 首期 60%</text>
+<text fill="#334155" font-size="10.5" x="420" y="146">• 60 天运维基线核验</text>
+<rect fill="#dbeafe" height="22" rx="4" stroke="#2563eb" width="154" x="418" y="160"></rect>
+<text fill="#1d4ed8" font-size="10" font-weight="700" text-anchor="middle" x="495" y="175">G2+G3：资产移交与盲测</text>
+<line marker-end="url(#v4-red)" stroke="#b91c1c" stroke-width="1.8" x1="582" x2="602" y1="119" y2="119"></line>
+<!-- Phase 4 -->
+<rect fill="#ffffff" height="142" rx="8" stroke="#b91c1c" stroke-width="1.2" width="154" x="606" y="48"></rect>
+<rect fill="#b91c1c" height="26" rx="8" width="154" x="606" y="48"></rect>
+<text fill="#ffffff" font-size="11" font-weight="700" text-anchor="middle" x="683" y="65">Phase 4 · SLA 运维演进</text>
+<text fill="#334155" font-size="10.5" x="616" y="92">• 30/60/90 天指标审计</text>
+<text fill="#334155" font-size="10.5" x="616" y="110">• 月度效能对账报表</text>
+<text fill="#334155" font-size="10.5" x="616" y="128">• 国标/政策变更回归</text>
+<text fill="#334155" font-size="10.5" x="616" y="146">• 坏例回流评测基准集</text>
+<rect fill="#fee2e2" height="22" rx="4" stroke="#b91c1c" width="138" x="614" y="160"></rect>
+<text fill="#b91c1c" font-size="10" font-weight="700" text-anchor="middle" x="683" y="175">L4 SLA：年度运维托管</text>
+<!-- Bottom Governance Bar -->
+<rect fill="#ffffff" height="50" rx="7" stroke="#cbd5e1" width="740" x="20" y="204"></rect>
+<text fill="#0f172a" font-size="11" font-weight="800" x="34" y="224">权责最小集（Minimum Accountability Set）：</text>
+<text fill="#475569" font-size="10.5" x="34" y="242">① 身份可认证（Identity）  ·  ② 权限最小化（Least Privilege）  ·  ③ 决策可审计（Traceable to rule_id &amp; snapshot_id）  ·  ④ 写操作人工确认</text>
+</svg>
+<div class="fig-cap"><span>图 1 · FDE 项目全生命周期（SDLC）与三级质量门控</span><span>所有交付项目须按序通过对应门控</span></div></div>
+<p>系统上线后按 <strong>30 / 60 / 90 天</strong>三个观测窗执行运维审计：第 30 天核查规则实际调用率与人工复核率；第 60 天核查错误率、返工率与处理周期是否优于基线（未达标触发止损评估）；第 90 天核查本体维护成本与运维责任人是否纳入客户年度预算，并基于连续 3 期月度效能报表转入 L4 年度 SLA 托管。</p>
+<div class="sec-h"><span>1.3 组织权责归属规范</span><h2>生产系统责任界定两条硬规则</h2></div>
+<div class="rule-list">
+<div class="rule-item"><b>责任规则 A（原责延续原则）</b>：业务环节引入 Agent 自动化后，该环节的业务结果责任<strong>仍归属原业务责任岗位</strong>，不得以「AI 系统自动生成」为由形成责任真空。</div>
+<div class="rule-item"><b>责任规则 B（批产担责与能力匹配原则）</b>：若原人工岗位已撤销，则由<strong>批准该自动化系统投产的组织岗位</strong>承担最终责任；且任何人工审批闸口的签字人必须具备验证该输出的专业能力或可调用的复核机制，防止审批流退化为形式签字。</div>
+</div>
+<div class="veto-box" id="veto-tool">
+<div class="veto-head">🧭 交互工具 · 立项 Go / No-Go 准入质量门评估器（Entry Gate）</div>
+<p class="veto-sub">新项目启动前，项目经理与架构师须逐项核实以下 5 项准入条件，系统自动输出立项决策建议：</p>
+<div class="veto-list">
+<label class="veto-item"><input class="veto-cb" data-key="owner" onchange="evalVetoGate()" type="checkbox"/><span><b>① 验收责任人落位</b>：客户已书面指定具体业务负责人作为规则确认与 G1 验收签字主体</span></label>
+<label class="veto-item"><input class="veto-cb" data-key="site" onchange="evalVetoGate()" type="checkbox"/><span><b>② 真实工位与脏数据开放</b>：允许工程团队观察实际作业流，并提供脱敏历史错例与台账样本</span></label>
+<label class="veto-item"><input class="veto-cb" data-key="semantic" onchange="evalVetoGate()" type="checkbox"/><span><b>③ 首期规格边界可冻结</b>：可通过 1 页纸明确输入源、判定口径、禁止事项与 20 题评测基准</span></label>
+<label class="veto-item"><input class="veto-cb" data-key="roi" onchange="evalVetoGate()" type="checkbox"/><span><b>④ 经济账通过成本校验</b>：四维效能指标可量化，预期年化收益覆盖建设与维护成本（本体税）</span></label>
+<label class="veto-item"><input class="veto-cb" data-key="handover" onchange="evalVetoGate()" type="checkbox"/><span><b>⑤ 具备客户侧对接骨干</b>：客户已明确 1–2 名业务/IT 人员参与后续知识转移（KT）与接管</span></label>
+</div>
+<div class="veto-result" id="veto-result">请勾选当前已核实的立项条件，查看工程准入判定结论。</div>
+</div>
+</div>
+</section>
+<section class="page chapter-page" data-ch-id="m02" data-page="2" data-tags="三档选型 轻量契约 重本体 本体税 前置否决门 Q0自检" data-title="架构三档选型矩阵与「本体税」量化评估" data-vol="篇一 · 项目治理与立项准入" id="page-2">
+<div class="ch-masthead">
+<span class="ch-vol">篇一 · 项目治理与立项准入</span>
+<span class="ch-layer">架构定级 · 适用：架构师 / 项目经理 · 约 5 分钟</span>
+</div>
+<h1 class="ch-title"><span class="ch-num">M02</span>架构三档选型矩阵与「本体税」量化评估</h1>
+<p class="ch-subtitle">防止过度架构设计（Over-engineering）：基于语义执行需求与口径变更频率选择合理技术档位</p>
+<div class="ch-tags"><span class="ch-tag" onclick="openSearchWith('三档选型')">#三档选型</span><span class="ch-tag" onclick="openSearchWith('轻量契约')">#轻量契约</span><span class="ch-tag" onclick="openSearchWith('重本体')">#重本体</span><span class="ch-tag" onclick="openSearchWith('本体税')">#本体税</span><span class="ch-tag" onclick="openSearchWith('前置否决门')">#前置否决门</span><span class="ch-tag" onclick="openSearchWith('Q0自检')">#Q0自检</span></div>
+<div class="quick-card">
+<div class="qc-head">📋 模块工程摘要卡 · Quick Reference</div>
+<div class="qc-grid">
+<div class="qc-item"><span class="qc-k">工程定义 (Definition)</span><span class="qc-v">根据「业务语义是否需要机器强制执行」与「口径规则变更频率」两个正交维度，将企业 AI 交付划分为 Tier 1 / Tier 2 / Tier 3 三档架构。</span></div>
+<div class="qc-item"><span class="qc-k">标准输入/输出 (I/O)</span><span class="qc-v">输入：业务痛点清单、历史错损统计、跨部门口径差异 → 输出：《架构选型与本体税评估报告》。</span></div>
+<div class="qc-item"><span class="qc-k">质量门控 (Quality Gate)</span><span class="qc-v">前置否决门：即使业务落在 Tier 3 象限，只要客户缺乏明确的口径变更评审人与签字责任人，亦禁止启动重本体建设。</span></div>
+<div class="qc-item qc-red"><span class="qc-k">🛑 合规与工程红线 (Boundary)</span><span class="qc-v">中小型与腰部企业项目默认切入 Tier 2（轻量语义契约），仅在单点稳定运行 12 个月且 ROI 达标后再评估升级 Tier 3。</span></div>
+</div>
+</div>
+<div class="chapter-body" data-ch="m02">
+<p>多项独立行业研究（MIT NANDA、RAND、Gartner、McKinsey、Stanford）虽统计口径不同，但结论方向高度一致：多数企业 AI 项目未达到预期业务价值，根因排序稳定为<strong>组织准备不足、数据就绪度不足、工程部署承接不足均排在模型技术之前</strong>。在架构设计阶段，必须通过严格的分档选型避免“用重型平台解决轻量问题”或“用简单提示词承接强合规业务”。</p>
+<div class="sec-h"><span>2.1 架构选型矩阵</span><h2>企业 AI 交付三档架构对照表</h2></div>
+<div class="tbl-wrap"><table>
+<thead><tr><th>评估维度</th><th>Tier 1 · 无语义配置</th><th>Tier 2 · 轻量语义契约（主力推荐）</th><th>Tier 3 · 企业级重本体架构</th></tr></thead>
+<tbody>
+<tr><td><strong>典型适用场景</strong></td><td>个人辅助办公、一次性文本摘要与检索</td><td><strong>跨表核对、合规审核、异常索赔、财务对账、工单分流</strong></td><td>多部门跨系统实时联动、高频自动写库与复杂状态机</td></tr>
+<tr><td><strong>核心工程交付件</strong></td><td>标准化提示词模板或现成 SaaS 配置</td><td><strong>rules.csv + 封闭世界校验器 + 标准输出单 + 人工闸口</strong></td><td>全量六要素本体模型 + Harness 平台 + 统一权限审计</td></tr>
+<tr><td><strong>交付周期与基准</strong></td><td>1–3 个工作日</td><td>单点工具 1–2 周 / 自动化流水线 2–6 周（实测 50–58h）</td><td>分期实施（每期 ≤1 个月），建议单点运行 12 个月后升级</td></tr>
+<tr><td><strong>验收验证方式</strong></td><td>人工抽检主观可用性</td><td><strong>真实脏数据 G1 回归验收（≥18/20）+ 连续 3 周期稳定运行</strong></td><td>原岗位独立走通全流程 + 30/60/90 天基线对比审计</td></tr>
+<tr><td><strong>主要工程风险</strong></td><td>产出不可控，无法进入核心生产流程</td><td>若忽略规则版本与 TTL 校验，易出现规则漂移</td><td>维护税极高；若无专人维护口径，易退化为高价搜索框</td></tr>
+</tbody>
+</table></div>
+<div class="sec-h"><span>2.2 成本核算模型</span><h2>「本体税（Ontology Tax）」三问量化公式</h2></div>
+<p>在决定是否引入复杂语义建模前，架构师必须核算<strong>本体税</strong>——即初次建模、跨部门评审仲裁、政策变更同步、实体消解与运行时上下文注入的综合持续投入。判定不等式如下：</p>
+<div class="stance-box">
+<div class="sb-t">本体税决策不等式</div>
+<p><strong>（过去一年该口径出错导致的直接经济损失 + 每年人工跨部门对齐口径耗费的人天折算成本） &lt; 本体建模与年度维护税</strong> ⇒ <strong>禁止立项 Tier 3 重本体</strong>，降级采用 Tier 2 轻量语义契约或局部确定性脚本。</p>
+</div>
+<div class="sec-h"><span>2.3 立项前置否决规则</span><h2>四项不可妥协的立项阻断条件</h2></div>
+<div class="rule-list">
+<div class="rule-item"><b>否决项 01 · 无判据责任人</b>：会议纪要中找不到持续参与的业务侧决策人，无法确认“何为正确输出”，立即降级为前期调研咨询。</div>
+<div class="rule-item"><b>否决项 02 · 无真实历史数据</b>：客户拒绝提供脱敏真实脏数据，仅提供理想化演示样例，不得签署准确率或 ROI 验收条款。</div>
+<div class="rule-item"><b>否决项 03 · 需求边界发散</b>：试图在首期同时改造 3 个以上无直接依赖的部门流程，必须按“窄切口完整闭环优于宽范围局部可用”原则收敛为单点试点。</div>
+<div class="rule-item"><b>否决项 04 · 变更无书面机制</b>：未约定需求变更书面确认与增项计费机制，严禁以固定总价承接需求持续漂移的研发任务。</div>
+</div>
+</div>
+</section>
+<section class="page chapter-page" data-ch-id="m03" data-page="3" data-tags="需求工程 IPO建模 四态状态机 双路径收敛 减法剔除 规格冻结" data-title="需求工程：岗位级 IPO 建模与双路径收敛" data-vol="篇二 · 需求分析与语义建模" id="page-3">
+<div class="ch-masthead">
+<span class="ch-vol">篇二 · 需求分析与语义建模</span>
+<span class="ch-layer">需求工程 · 适用：架构师 / 业务分析师 · 约 5 分钟</span>
+</div>
+<h1 class="ch-title"><span class="ch-num">M03</span>需求工程：岗位级 IPO 建模与双路径收敛</h1>
+<p class="ch-subtitle">将模糊的业务诉求转化为标准化的岗位输入-决策-输出规格书，并明确自动化排除边界</p>
+<div class="ch-tags"><span class="ch-tag" onclick="openSearchWith('需求工程')">#需求工程</span><span class="ch-tag" onclick="openSearchWith('IPO建模')">#IPO建模</span><span class="ch-tag" onclick="openSearchWith('四态状态机')">#四态状态机</span><span class="ch-tag" onclick="openSearchWith('双路径收敛')">#双路径收敛</span><span class="ch-tag" onclick="openSearchWith('减法剔除')">#减法剔除</span><span class="ch-tag" onclick="openSearchWith('规格冻结')">#规格冻结</span></div>
+<div class="quick-card">
+<div class="qc-head">📋 模块工程摘要卡 · Quick Reference</div>
+<div class="qc-grid">
+<div class="qc-item"><span class="qc-k">工程定义 (Definition)</span><span class="qc-v">跳过宏观战略访谈，直接下沉至一线作业岗位，按 <code>Input → Decision Logic → Output → Downstream</code> 拆解作业流，并执行自动化可行性分级。</span></div>
+<div class="qc-item"><span class="qc-k">标准输入/输出 (I/O)</span><span class="qc-v">输入：岗位实操观察记录、原始 Excel/ERP 表单、历史异常工单 → 输出：《岗位 IPO 诊断清单》与《首期语义规格冻结书》。</span></div>
+<div class="qc-item"><span class="qc-k">质量门控 (Quality Gate)</span><span class="qc-v">在进入编码阶段前，所有核心概念口径、8 项禁止事项与 6 项已知限制必须形成书面文档并经业务负责人签字确认。</span></div>
+<div class="qc-item qc-red"><span class="qc-k">🛑 合规与工程红线 (Boundary)</span><span class="qc-v">收到业务方对核心口径的明确否定时，必须立即暂停开发（Stop-Work），先书面复述确认理解后再修改设计。</span></div>
+</div>
+</div>
+<div class="chapter-body" data-ch="m03">
+<p>软件工程实践表明，需求阶段的模糊定义在开发与运维阶段会以数倍成本放大。在企业 AI 项目中，客户常以“解决方案外壳”（如“搭建智能大脑”、“开发全自动客服”）提出需求。工程师的标准动作是剥离技术外壳，回归岗位级 <strong>IPO（Input-Process-Output）建模</strong>。</p>
+<div class="sec-h"><span>3.1 现场调研状态机</span><h2>岗位需求的四态流转与主动排除（减法原则）</h2></div>
+<p>调研阶段严禁将未核实的推测直接写入开发规格。所有岗位切入点按以下四态严格流转：</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th>状态标识</th><th>工程定义</th><th>流转触发条件</th><th>后续工程动作</th></tr></thead>
+<tbody>
+<tr><td><code>[H] 待现场核实</code></td><td>案头预判的初始假设（Hypothesis）</td><td>项目启动初始默认状态</td><td>安排一线跟岗观察与原始数据抽样，不得直接排期开发</td></tr>
+<tr><td><code>Verified 已核实</code></td><td>经真实表单与一线访谈确认的客观流程</td><td>核对真实输入文件、输出台账及异常案例</td><td>进入 ROI 排序与双轨可行性评估池</td></tr>
+<tr><td><code>Candidate 试点候选</code></td><td>高频、高噪、规则可抽取的首期切入点</td><td>确认具备 80% 可代码化特征且存在明确验收人</td><td>优先纳入首期 L2 开发范围（详见 M10 曜海跨境样板）</td></tr>
+<tr><td><code>Excluded 排除自动化</code></td><td>明确交由人工执行、不做 AI 替代的环节</td><td>涉及强情感交互、物理实物检验或高风险资金仲裁</td><td>写入《规格冻结书》禁止事项清单，设立人工闸口隔离</td></tr>
+</tbody>
+</table></div>
+<div class="sec-h"><span>3.2 双路径语义收敛法</span><h2>从隐性经验到显性规则的三步追问</h2></div>
+<div class="rule-list">
+<div class="rule-item"><b>路径 A · 业务流程侧（自上而下）</b>：明确「谁（Role）在什么触发条件（Trigger）下，依据什么标准（Rule），执行什么操作（Action）」。当一线骨干提出“这笔单据看起来异常”时，工程师必须连续追问三个结构化问题：<strong>① 具体涉及哪一个数据字段？② 数值/状态超过多少判定为异常？③ 该判据依据哪一份制度或外部条款？</strong></div>
+<div class="rule-item"><b>路径 B · 数据口径侧（自下而上）</b>：采集过去 30 天内报错最多、跨部门争议最大的原始单据（ERP/MES/多平台结算 CSV），逐字段对齐命名冲突与单位换算，将自由文本归纳为封闭枚举值。</div>
+<div class="rule-item"><b>汇合产物 · 规格冻结书（Specification Freeze）</b>：开工第 1 项交付物不是代码，而是 1 页纸《首期语义边界与验收确认单》，写明输入源、输出 Schema、禁止自动执行边界及 20 题评测集构成。</div>
+</div>
+</div>
+</section>
+<section class="page chapter-page" data-ch-id="m04" data-page="4" data-tags="六要素本体 轻量契约四件套 rules.csv OUT-001 数据契约 资产所有权" data-title="业务语义工程：六要素本体与轻量契约四件套" data-vol="篇二 · 需求分析与语义建模" id="page-4">
+<div class="ch-masthead">
+<span class="ch-vol">篇二 · 需求分析与语义建模</span>
+<span class="ch-layer">语义建模 · 适用：架构师 / 后端工程师 · 约 6 分钟</span>
+</div>
+<h1 class="ch-title"><span class="ch-num">M04</span>业务语义工程：六要素本体与轻量契约四件套</h1>
+<p class="ch-subtitle">消除语义断点、工程断点与权责断点，构建可版本化、可机检、可移交的企业语义资产</p>
+<div class="ch-tags"><span class="ch-tag" onclick="openSearchWith('六要素本体')">#六要素本体</span><span class="ch-tag" onclick="openSearchWith('轻量契约四件套')">#轻量契约四件套</span><span class="ch-tag" onclick="openSearchWith('rules.csv')">#rules.csv</span><span class="ch-tag" onclick="openSearchWith('OUT-001')">#OUT-001</span><span class="ch-tag" onclick="openSearchWith('数据契约')">#数据契约</span><span class="ch-tag" onclick="openSearchWith('资产所有权')">#资产所有权</span></div>
+<div class="quick-card">
+<div class="qc-head">📋 模块工程摘要卡 · Quick Reference</div>
+<div class="qc-grid">
+<div class="qc-item"><span class="qc-k">工程定义 (Definition)</span><span class="qc-v">业务语义工程的目标是将企业隐性规则显性化、结构化与版本化，使业务逻辑独立于特定大模型供应商，形成企业自有数字资产。</span></div>
+<div class="qc-item"><span class="qc-k">标准输入/输出 (I/O)</span><span class="qc-v">输入：冻结的业务口径与台账字段映射 → 输出：Tier 2 轻量契约四件套（rules.csv / Validator / Output Schema / Human Gate）。</span></div>
+<div class="qc-item"><span class="qc-k">质量门控 (Quality Gate)</span><span class="qc-v">所有规则必须具备唯一 <code>rule_id</code>、版本号、依据来源（basis）与变更日志；历史废弃规则执行逻辑停用（retired），严禁物理删除。</span></div>
+<div class="qc-item qc-red"><span class="qc-k">🛑 合规与工程红线 (Boundary)</span><span class="qc-v">严禁将核心业务规则硬编码进不可审计的纯文本提示词中；系统输出必须符合下游台账 Schema，禁止输出无依据自由文本。</span></div>
+</div>
+</div>
+<div class="chapter-body" data-ch="m04">
+<p>企业采购大模型 API 后无法投入核心生产流程，通常源于三大系统性断点：<strong>语义断点</strong>（口径分散在人员脑中与非标表格中）、<strong>工程断点</strong>（成果停留在独立对话窗口，未接入既有业务系统与校验门）、<strong>权责断点</strong>（缺乏审计追溯与审批兜底）。解决之道不是更换参数更大的模型，而是建立结构化的业务语义契约层。</p>
+<div class="fig-box">
+<svg aria-label="企业 AI 三类系统断点与六要素语义契约模型" role="img" viewbox="0 0 780 265">
+<defs>
+<marker id="v4-s-arr" markerheight="6" markerwidth="6" orient="auto" refx="8" refy="5" viewbox="0 0 10 10">
+<path d="M2 1L8 5L2 9" fill="none" stroke="#2563eb" stroke-linecap="round" stroke-width="1.8"></path>
+</marker>
+</defs>
+<rect fill="#f8fafc" height="253" rx="10" stroke="#cbd5e1" stroke-width="1.2" width="768" x="6" y="6"></rect>
+<text fill="#0f172a" font-size="13" font-weight="800" x="22" y="30">图 2 · 企业 AI 系统集成的三类结构性断点与六要素语义建模底座</text>
+<!-- Left: 3 Discontinuities -->
+<rect fill="#fef2f2" height="198" rx="8" stroke="#fca5a5" stroke-width="1.2" width="236" x="20" y="46"></rect>
+<text fill="#b91c1c" font-size="11.5" font-weight="800" x="34" y="68">三类结构性断点（集成失效根因）</text>
+<rect fill="#ffffff" height="46" rx="6" stroke="#fecaca" width="212" x="32" y="80"></rect>
+<text fill="#0f172a" font-size="11" font-weight="700" x="42" y="98">1. 语义断点（Semantic Gap）</text>
+<text fill="#475569" font-size="10" x="42" y="115">跨部门指标口径不一，缺乏机器可读规范</text>
+<rect fill="#ffffff" height="46" rx="6" stroke="#fecaca" width="212" x="32" y="134"></rect>
+<text fill="#0f172a" font-size="11" font-weight="700" x="42" y="152">2. 工程断点（Integration Gap）</text>
+<text fill="#475569" font-size="10" x="42" y="169">停留在独立对话框，未接入业务系统与校验门</text>
+<rect fill="#ffffff" height="46" rx="6" stroke="#fecaca" width="212" x="32" y="188"></rect>
+<text fill="#0f172a" font-size="11" font-weight="700" x="42" y="206">3. 权责断点（Accountability Gap）</text>
+<text fill="#475569" font-size="10" x="42" y="223">无明确异常归责主体与复核审批链路</text>
+<line marker-end="url(#v4-s-arr)" stroke="#2563eb" stroke-width="2" x1="262" x2="296" y1="145" y2="145"></line>
+<!-- Right: 6 Elements -->
+<rect fill="#eff6ff" height="198" rx="8" stroke="#93c5fd" stroke-width="1.2" width="456" x="304" y="46"></rect>
+<text fill="#1d4ed8" font-size="11.5" font-weight="800" x="320" y="68">六要素业务语义契约模型（Semantic Contract Schema）</text>
+<g fill="#0f172a" font-size="11" font-weight="700">
+<rect fill="#ffffff" height="48" rx="6" stroke="#bfdbfe" width="136" x="320" y="80"></rect>
+<text text-anchor="middle" x="388" y="99">1. 业务对象 (Entity)</text>
+<text fill="#475569" font-size="9.8" font-weight="400" text-anchor="middle" x="388" y="116">订单 / 工单 / SKU / 地块</text>
+<rect fill="#ffffff" height="48" rx="6" stroke="#bfdbfe" width="136" x="464" y="80"></rect>
+<text text-anchor="middle" x="532" y="99">2. 关系拓扑 (Relation)</text>
+<text fill="#475569" font-size="9.8" font-weight="400" text-anchor="middle" x="532" y="116">归属 / 外键依赖 / 因果</text>
+<rect fill="#ffffff" height="48" rx="6" stroke="#bfdbfe" width="136" x="608" y="80"></rect>
+<text text-anchor="middle" x="676" y="99">3. 判定规则 (Rule)</text>
+<text fill="#475569" font-size="9.8" font-weight="400" text-anchor="middle" x="676" y="116">阈值 / 例外 / TTL 时效</text>
+<rect fill="#ffffff" height="48" rx="6" stroke="#bfdbfe" width="136" x="320" y="136"></rect>
+<text text-anchor="middle" x="388" y="155">4. 执行动作 (Action)</text>
+<text fill="#475569" font-size="9.8" font-weight="400" text-anchor="middle" x="388" y="172">校验 / 路由 / 拦截 / 写入</text>
+<rect fill="#ffffff" height="48" rx="6" stroke="#bfdbfe" width="136" x="464" y="136"></rect>
+<text text-anchor="middle" x="532" y="155">5. 权责边界 (RACI)</text>
+<text fill="#475569" font-size="9.8" font-weight="400" text-anchor="middle" x="532" y="172">审批人 / 复核闸口 / 兜底</text>
+<rect fill="#ffffff" height="48" rx="6" stroke="#bfdbfe" width="136" x="608" y="136"></rect>
+<text text-anchor="middle" x="676" y="155">6. 基准评测 (Eval Set)</text>
+<text fill="#475569" font-size="9.8" font-weight="400" text-anchor="middle" x="676" y="172">脏数据回归集 / 边界反例</text>
+</g>
+<rect fill="#1e293b" height="38" rx="6" width="424" x="320" y="194"></rect>
+<text fill="#f8fafc" font-size="10.8" font-weight="700" text-anchor="middle" x="532" y="217">工程产出形式：rules.csv + 封闭世界校验器 + 标准输出 Schema + 人工复核闸口</text>
+</svg>
+<div class="fig-cap"><span>图 2 · 三类系统性断点与六要素业务语义契约模型</span><span>语义资产与底层模型解耦</span></div></div>
+<div class="sec-h"><span>4.1 Tier 2 工程标准</span><h2>轻量级语义契约四件套规范</h2></div>
+<p>针对绝大多数腰部与区域企业项目，采用轻量契约四件套即可在可控工时内达到生产级可靠性：</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th>组件序号</th><th>组件名称</th><th>核心技术规范</th><th>工程参照样本</th></tr></thead>
+<tbody>
+<tr><td><strong>组件 01</strong></td><td><code>rules.csv</code> 版本化规则表</td><td>包含 <code>rule_id</code>、<code>version</code>、<code>status(active/retired)</code>、<code>condition_expr</code>、<code>basis</code>、<code>snapshot_id</code>、<code>fetched_at</code>、<code>effective_date</code>、<code>change_log</code> 字段</td><td>P-01（SEM-CB-CLAIM 1.2.0：11 生效 + 2 停用）；P-02（23 条规则，3 条停用保留）</td></tr>
+<tr><td><strong>组件 02</strong></td><td>封闭世界校验器（Validator）</td><td>在推理前/后强制执行字段必填性、封闭枚举值字典、外部快照 90 天 TTL 时效与跨表勾稽校验</td><td>规避开放世界默认放行导致的静默漏检；超期规则强制阻断</td></tr>
+<tr><td><strong>组件 03</strong></td><td>标准结构输出单（Output Schema）</td><td>严格映射客户下游 ERP/财务台账字段，每条判定结论强制绑定触发的 <code>rule_id</code> 与状态码（PASS / FALLBACK / REJECT）</td><td>P-01 OUT-001（13 个标准字段直接导入客户财务索赔台账）</td></tr>
+<tr><td><strong>组件 04</strong></td><td>人工审批闸口与边界声明</td><td>在写操作、大额资金与强合规放行节点强制挂起等待人工确认；明文公示禁止事项与已知限制</td><td>P-01 四岗签字确认 8 项禁止事项与 6 项已知限制；记录人工复核率</td></tr>
+</tbody>
+</table></div>
+<div class="sec-h"><span>4.2 规则全生命周期管理</span><h2>为什么废弃规则必须「逻辑停用（retired）」而非物理删除？</h2></div>
+<p>在财务对账、跨境索赔与食品国标合规等强审计场景中，新法规生效后（如 GB 28050-2025 切换），企业仍需对历史周期的单据进行复查或争议举证。若直接删除旧规则，历史输出单中引用的 <code>rule_id</code> 将变成悬空指针，导致审计链路断裂。因此工程规范要求：<strong>旧规则一律标记 <code>status = retired</code> 保留在库，并在 <code>change_log</code> 中记录替代版本号与切换日期</strong>。</p>
+</div>
+</section>
+<section class="page chapter-page" data-ch-id="m05" data-page="5" data-tags="80/20双轨 确定性代码轨 概率推理轨 固化单向阀 隔离沙箱 15-30分钟切片" data-title="混合系统架构：80/20 双轨设计与规则固化机制" data-vol="篇三 · 系统架构与工程实现" id="page-5">
+<div class="ch-masthead">
+<span class="ch-vol">篇三 · 系统架构与工程实现</span>
+<span class="ch-layer">系统架构 · 适用：架构师 / 开发工程师 · 约 6 分钟</span>
+</div>
+<h1 class="ch-title"><span class="ch-num">M05</span>混合系统架构：80/20 双轨设计与规则固化机制</h1>
+<p class="ch-subtitle">明确确定性代码与概率型推理的分流判据，通过隔离沙箱、状态记忆与任务切片控制幻觉与算力成本</p>
+<div class="ch-tags"><span class="ch-tag" onclick="openSearchWith('80/20双轨')">#80/20双轨</span><span class="ch-tag" onclick="openSearchWith('确定性代码轨')">#确定性代码轨</span><span class="ch-tag" onclick="openSearchWith('概率推理轨')">#概率推理轨</span><span class="ch-tag" onclick="openSearchWith('固化单向阀')">#固化单向阀</span><span class="ch-tag" onclick="openSearchWith('隔离沙箱')">#隔离沙箱</span><span class="ch-tag" onclick="openSearchWith('15-30分钟切片')">#15-30分钟切片</span></div>
+<div class="quick-card">
+<div class="qc-head">📋 模块工程摘要卡 · Quick Reference</div>
+<div class="qc-grid">
+<div class="qc-item"><span class="qc-k">工程定义 (Definition)</span><span class="qc-v">企业级 Agent = 确定性代码模块（约 80%）+ 受控大模型推理节点（约 20%）。凡可提前定义的精确规则均由代码执行，仅动态模糊任务调用大模型。</span></div>
+<div class="qc-item"><span class="qc-k">标准输入/输出 (I/O)</span><span class="qc-v">输入：岗位 IPO 拆解清单与规则表 → 输出：双轨任务分流架构图、确定性 Python/SQL/MCP 服务与沙箱运行时。</span></div>
+<div class="qc-item"><span class="qc-k">质量门控 (Quality Gate)</span><span class="qc-v">架构评审须核查：切断外部 LLM API 时，确定性校验、空值异常处理与基础核算模块是否仍能独立正常运行。</span></div>
+<div class="qc-item qc-red"><span class="qc-k">🛑 合规与工程红线 (Boundary)</span><span class="qc-v">严禁将财务公式计算、空返回值处理、权限校验等强审计确定性逻辑交由概率型大模型自由推理。</span></div>
+</div>
+</div>
+<div class="chapter-body" data-ch="m05">
+<p>生产实践中，将全部业务逻辑直接交由大模型动态生成，不仅会导致不可控的概率性幻觉，还会引发严重的<strong>算力成本反噬</strong>（部分纯模型方案中 Token 推理费用占总运营成本高达 80%）。成熟的软件工程解法是构建<strong>确定性-概率性混合架构（Deterministic-Probabilistic Hybrid Architecture）</strong>。</p>
+<div class="fig-box">
+<svg aria-label="确定性代码轨与概率推理轨混合架构及规则固化单向阀" role="img" viewbox="0 0 780 275">
+<rect fill="#f8fafc" height="263" rx="10" stroke="#cbd5e1" stroke-width="1.2" width="768" x="6" y="6"></rect>
+<text fill="#0f172a" font-size="13" font-weight="800" x="22" y="30">图 3 · 混合执行架构：80% 确定性代码轨 + 20% 概率推理轨与规则固化单向阀</text>
+<rect fill="#0f172a" height="36" rx="6" width="740" x="20" y="46"></rect>
+<text fill="#ffffff" font-size="11.8" font-weight="700" text-anchor="middle" x="390" y="68">Agent 系统架构定义 = <tspan fill="#5eead4">确定性代码模块（Deterministic Logic）</tspan> + <tspan fill="#fcd34d">受控大模型推理节点（Probabilistic Reasoning）</tspan></text>
+<!-- Code Track -->
+<rect fill="#f0fdfa" height="158" rx="8" stroke="#0f766e" stroke-width="1.4" width="332" x="20" y="96"></rect>
+<rect fill="#0f766e" height="28" rx="8" width="332" x="20" y="96"></rect>
+<text fill="#ffffff" font-size="11.5" font-weight="700" text-anchor="middle" x="186" y="114">确定性代码轨（Deterministic Track · ~80%）</text>
+<text fill="#0f172a" font-size="11" font-weight="700" x="34" y="144">路由条件：规则可枚举 · 强一致性 · 需代码级审计</text>
+<text fill="#334155" font-size="10.5" x="34" y="164">• 适用任务：财务公式核算、字段完整性校验、空值异常处理</text>
+<text fill="#334155" font-size="10.5" x="34" y="182">• 实现方式：AI 辅助编码生成 Python / SQL / 标准 API / MCP</text>
+<text fill="#334155" font-size="10.5" x="34" y="200">• 运行特性：零推理幻觉、毫秒级响应、边际 Token 成本 ≈ 0</text>
+<rect fill="#ffffff" height="28" rx="5" stroke="#5eead4" width="304" x="34" y="214"></rect>
+<text fill="#0f766e" font-size="10.2" font-weight="700" text-anchor="middle" x="186" y="232">工程红线：可代码化规则严禁交由模型动态推理</text>
+<!-- Valve -->
+<rect fill="#fef2f2" height="94" rx="7" stroke="#b91c1c" stroke-width="1.3" width="52" x="364" y="128"></rect>
+<text fill="#b91c1c" font-size="10.5" font-weight="800" text-anchor="middle" x="390" y="152">规则</text>
+<text fill="#b91c1c" font-size="10.5" font-weight="800" text-anchor="middle" x="390" y="167">固化</text>
+<text fill="#b91c1c" font-size="10.5" font-weight="800" text-anchor="middle" x="390" y="182">单向阀</text>
+<text fill="#b91c1c" font-size="13" font-weight="800" text-anchor="middle" x="390" y="206">◀══</text>
+<!-- Model Track -->
+<rect fill="#fffbeb" height="158" rx="8" stroke="#d97706" stroke-width="1.4" width="332" x="428" y="96"></rect>
+<rect fill="#d97706" height="28" rx="8" width="332" x="428" y="96"></rect>
+<text fill="#ffffff" font-size="11.5" font-weight="700" text-anchor="middle" x="594" y="114">概率推理轨（Probabilistic Track · ~20%）</text>
+<text fill="#0f172a" font-size="11" font-weight="700" x="442" y="144">路由条件：非结构化输入 · 语义模糊 · 允许置信度区间</text>
+<text fill="#334155" font-size="10.5" x="442" y="164">• 适用任务：客诉意图分类、非标文本抽取、多源异常归因</text>
+<text fill="#334155" font-size="10.5" x="442" y="182">• 工程约束：强制结构化输出 + Harness 校验 + 置信度阈值</text>
+<text fill="#334155" font-size="10.5" x="442" y="200">• 演进机制：连续验证稳定的推理模式单向蒸馏下沉至代码轨</text>
+<rect fill="#ffffff" height="28" rx="5" stroke="#fcd34d" width="304" x="442" y="214"></rect>
+<text fill="#b45309" font-size="10.2" font-weight="700" text-anchor="middle" x="594" y="232">成本控制：随运行周期增加，模型调用占比持续下降</text>
+</svg>
+<div class="fig-cap"><span>图 3 · 80/20 混合执行架构与规则固化单向阀</span><span>工程防幻觉与成本控制核心规范</span></div></div>
+<div class="sec-h"><span>5.1 任务分流判据</span><h2>立项与设计评审四问定轨法</h2></div>
+<div class="tbl-wrap"><table>
+<thead><tr><th>判据问题</th><th>回答为「是」的架构路由</th><th>回答为「否」的架构路由</th></tr></thead>
+<tbody>
+<tr><td>1. 判定规则是否可以提前枚举或表达为数学/逻辑公式？</td><td><strong>确定性代码轨</strong>（AI 辅助编码生成脚本/API）</td><td>进入下一项评估</td></tr>
+<tr><td>2. 出错是否涉及资金结算、法规合规或强审计追责？</td><td><strong>确定性代码轨 + 强制人工审批闸口</strong></td><td>允许在护栏约束下进入模型轨</td></tr>
+<tr><td>3. 输入是否高度非结构化（如多语种差评、非标邮件）？</td><td><strong>概率推理轨</strong>（抽取结构化 JSON 后回交代码轨校验）</td><td><strong>确定性代码轨</strong>（正则/解析器处理）</td></tr>
+<tr><td>4. 某项推理模式是否已在生产中连续稳定复现？</td><td>触发<strong>固化单向阀</strong>：将稳定模式重构为确定性代码函数</td><td>保留在模型轨并继续收集 Bad Case</td></tr>
+</tbody>
+</table></div>
+<div class="sec-h"><span>5.2 Agent 运行时基础设施规范</span><h2>长周期任务的四项工程约束</h2></div>
+<div class="rule-list">
+<div class="rule-item"><b>约束 01 · 15–30 分钟可靠性切片</b>：实证研究表明（METR），复杂自主任务在 80% 可靠性门槛下的有效连续执行窗口约为 15 分钟。严禁设计无状态检查点的超长链路，必须将长流程切分为 15–30 分钟可独立验收、断点续跑的子任务段。</div>
+<div class="rule-item"><b>约束 02 · 工具动态检索路由</b>：当系统挂载的外部工具/MCP 数量较多时，严禁将全量工具 Schema 一次性塞入上下文（实证显示裸选准确率仅约 13.6%），应采用基于意图的检索路由机制（RAG-MCP 可将工具选择准确率提升至 43% 以上）并配合代码层白名单约束。</div>
+<div class="rule-item"><b>约束 03 · 隔离沙箱（Sandboxed Execution）</b>：不同租户、不同业务部门的任务必须在独立容器或隔离工作区中运行，杜绝跨库数据污染与未授权文件系统写入。</div>
+<div class="rule-item"><b>约束 04 · 状态持久化与审计日志</b>：任务中间产物、模型输入输出、命中的 <code>rule_id</code> 及异常堆栈必须全链路持久化，确保任一异常输出均可在 5 分钟内定位至具体代码行或规则版本。</div>
+</div>
+</div>
+</section>
+<section class="page chapter-page" data-ch-id="m06" data-page="6" data-tags="QA测试 90天TTL熔断 封闭世界校验 G1验收 20题基准集 兜底率" data-title="质量保障（QA）：90 天快照熔断与 G1 自动化验收" data-vol="篇三 · 系统架构与工程实现" id="page-6">
+<div class="ch-masthead">
+<span class="ch-vol">篇三 · 系统架构与工程实现</span>
+<span class="ch-layer">测试与质量保障 · 适用：QA / 交付工程师 · 约 6 分钟</span>
+</div>
+<h1 class="ch-title"><span class="ch-num">M06</span>质量保障（QA）：90 天快照熔断与 G1 自动化验收</h1>
+<p class="ch-subtitle">建立面向外部规则变更的熔断机制，用 20 题真实脏数据回归基准集替代主观演示验收</p>
+<div class="ch-tags"><span class="ch-tag" onclick="openSearchWith('QA测试')">#QA测试</span><span class="ch-tag" onclick="openSearchWith('90天TTL熔断')">#90天TTL熔断</span><span class="ch-tag" onclick="openSearchWith('封闭世界校验')">#封闭世界校验</span><span class="ch-tag" onclick="openSearchWith('G1验收')">#G1验收</span><span class="ch-tag" onclick="openSearchWith('20题基准集')">#20题基准集</span><span class="ch-tag" onclick="openSearchWith('兜底率')">#兜底率</span></div>
+<div class="quick-card">
+<div class="qc-head">📋 模块工程摘要卡 · Quick Reference</div>
+<div class="qc-grid">
+<div class="qc-item"><span class="qc-k">工程定义 (Definition)</span><span class="qc-v">通过「外部规则 90 天 TTL 熔断器 + 封闭世界校验 + G1 20 题脏数据回归集」，将 AI 系统的不可控概率行为纳入标准软件 QA 管控体系。</span></div>
+<div class="qc-item"><span class="qc-k">标准输入/输出 (I/O)</span><span class="qc-v">输入：rules.csv、业务处理引擎、20 题真实脏数据基准集（eval_20.json）→ 输出：自动化测试报告、人工复核率与兜底率指标。</span></div>
+<div class="qc-item"><span class="qc-k">质量门控 (Quality Gate)</span><span class="qc-v">G1 上线门控：总通过率 ≥ 18/20（90%），且「接口空值虚构」与「越权写操作」两类高危用例缺陷数必须严格为 0。</span></div>
+<div class="qc-item qc-red"><span class="qc-k">🛑 合规与工程红线 (Boundary)</span><span class="qc-v">严禁使用合成洁净数据替代真实历史脏数据执行 G1 验收；任何超期未核验的外部规则快照必须触发硬阻断。</span></div>
+</div>
+</div>
+<div class="chapter-body" data-ch="m06">
+<p>传统软件测试关注逻辑分支覆盖，而企业 AI 系统最致命的线上故障往往来自两类外部退化：<strong>外部政策/平台规则过期导致的静默误判</strong>，以及<strong>源系统字段缺失或接口空返回诱发的模型编造</strong>。本模块规定团队必须落地的两道核心 QA 防线。</p>
+<div class="fig-box">
+<svg aria-label="外部规则快照90天TTL熔断与封闭世界校验链路图" role="img" viewbox="0 0 780 260">
+<defs>
+<marker id="v4-q-arr" markerheight="6" markerwidth="6" orient="auto" refx="8" refy="5" viewbox="0 0 10 10">
+<path d="M2 1L8 5L2 9" fill="none" stroke="#0f766e" stroke-linecap="round" stroke-width="1.8"></path>
+</marker>
+<marker id="v4-q-red" markerheight="6" markerwidth="6" orient="auto" refx="8" refy="5" viewbox="0 0 10 10">
+<path d="M2 1L8 5L2 9" fill="none" stroke="#b91c1c" stroke-linecap="round" stroke-width="1.8"></path>
+</marker>
+</defs>
+<rect fill="#f8fafc" height="248" rx="10" stroke="#cbd5e1" stroke-width="1.2" width="768" x="6" y="6"></rect>
+<text fill="#0f172a" font-size="13" font-weight="800" x="22" y="30">图 4 · 轻量语义契约四件套与外部规则 90 天 TTL 熔断链路（P-01 / P-02 工程实证）</text>
+<rect fill="#ffffff" height="124" rx="7" stroke="#0f766e" stroke-width="1.2" width="166" x="20" y="48"></rect>
+<text fill="#0f766e" font-size="11.2" font-weight="800" text-anchor="middle" x="103" y="69">① rules.csv 规则库</text>
+<text fill="#334155" font-size="10" x="30" y="89">• rule_id + version</text>
+<text fill="#334155" font-size="10" x="30" y="106">• basis（制度/国标依据）</text>
+<text fill="#334155" font-size="10" x="30" y="123">• snapshot_id / fetched_at</text>
+<text fill="#334155" font-size="10" x="30" y="140">• retired 逻辑停用不物理删</text>
+<text fill="#0f766e" font-size="9.8" font-weight="700" x="30" y="159">示例：SEM-CB-CLAIM 1.2.0</text>
+<line marker-end="url(#v4-q-arr)" stroke="#0f766e" stroke-width="1.8" x1="188" x2="208" y1="110" y2="110"></line>
+<rect fill="#fef2f2" height="124" rx="7" stroke="#b91c1c" stroke-width="1.3" width="174" x="212" y="48"></rect>
+<text fill="#b91c1c" font-size="11.2" font-weight="800" text-anchor="middle" x="299" y="69">② 封闭世界校验器</text>
+<text fill="#334155" font-size="10" x="222" y="89">• 校验枚举值与必填字段</text>
+<text fill="#b91c1c" font-size="10" font-weight="700" x="222" y="106">• TTL &gt; 90 天强制熔断</text>
+<text fill="#334155" font-size="10" x="222" y="123">• 空返回/缺字段走兜底分支</text>
+<text fill="#334155" font-size="10" x="222" y="140">• 规避开放世界默认放行</text>
+<text fill="#b91c1c" font-size="9.8" font-weight="700" x="222" y="159">阻断码：BLOCKED_STALE</text>
+<line marker-end="url(#v4-q-arr)" stroke="#0f766e" stroke-width="1.8" x1="388" x2="408" y1="110" y2="110"></line>
+<rect fill="#eff6ff" height="124" rx="7" stroke="#2563eb" stroke-width="1.2" width="162" x="412" y="48"></rect>
+<text fill="#1d4ed8" font-size="11.2" font-weight="800" text-anchor="middle" x="493" y="69">③ 标准结构输出单</text>
+<text fill="#334155" font-size="10" x="422" y="89">• Schema 直对下游台账</text>
+<text fill="#334155" font-size="10" x="422" y="106">• 结论强制关联 rule_id</text>
+<text fill="#334155" font-size="10" x="422" y="123">• 状态码：PASS/FALLBACK</text>
+<text fill="#334155" font-size="10" x="422" y="140">• 禁止非结构化自由文本</text>
+<text fill="#1d4ed8" font-size="9.8" font-weight="700" x="422" y="159">示例：OUT-001（13 字段）</text>
+<line marker-end="url(#v4-q-red)" stroke="#b91c1c" stroke-width="1.8" x1="576" x2="596" y1="110" y2="110"></line>
+<rect fill="#fffbeb" height="124" rx="7" stroke="#d97706" stroke-width="1.2" width="160" x="600" y="48"></rect>
+<text fill="#b45309" font-size="11.2" font-weight="800" text-anchor="middle" x="680" y="69">④ 人工审批闸口</text>
+<text fill="#334155" font-size="10" x="610" y="89">• 写操作/放行必经人工</text>
+<text fill="#334155" font-size="10" x="610" y="106">• 8 项禁止事项签字备案</text>
+<text fill="#334155" font-size="10" x="610" y="123">• 6 项已知限制明文公示</text>
+<text fill="#334155" font-size="10" x="610" y="140">• 输出人工复核率与兜底率</text>
+<text fill="#b45309" font-size="9.8" font-weight="700" x="610" y="159">P-01：0 单漏索赔窗口</text>
+<rect fill="#ffffff" height="54" rx="7" stroke="#cbd5e1" width="740" x="20" y="186"></rect>
+<text fill="#0f172a" font-size="10.8" font-weight="800" x="34" y="207">基准测试对比（脱敏小样本真实交付）：</text>
+<text fill="#475569" font-size="10.2" x="34" y="226">P-01 跨境索赔（54.0h）：初测 24 单误判 5 单（20.8%）→ 加装 90 天快照熔断后 0 误判、兜底率 25%（6 单，其中 4 单属源系统缺字段）；P-02 食品标签（58.0h）：GB 28050-2025 回归 26 例全过。</text>
+</svg>
+<div class="fig-cap"><span>图 4 · 轻量语义契约四件套与外部规则 90 天 TTL 熔断链路</span><span>依据 P-01 / P-02 生产缺陷修复沉淀</span></div></div>
+<div class="sec-h"><span>6.1 外部依赖规则治理</span><h2>90 天快照 TTL 熔断与跨源核验规范</h2></div>
+<p>在 P-01 跨境索赔项目初测中，24 笔测试单出现 5 笔误判（错误率 20.8%），根因追踪显示：一是索赔时效窗口取用了过期的历史值，二是例外条款引用了非官方来源。据此确立以下强制编码规范：</p>
+<div class="rule-list">
+<div class="rule-item"><b>规范 01 · 强制快照元数据</b>：凡引用外部平台政策、承运商条款或国家标准的规则，必须在 <code>rules.csv</code> 中记录官方来源域名类型、抓取日期（<code>fetched_at</code>）与正式生效日期（<code>effective_date</code>），核对数值必核对生效期。</div>
+<div class="rule-item"><b>规范 02 · 90 天 TTL 硬熔断</b>：校验器每次运行时计算 <code>(run_date - fetched_at).days</code>；超过 90 天未重新核验的规则，直接返回 <code>BLOCKED_STALE_SNAPSHOT</code> 状态码并路由至人工复核队列，禁止自动放行。</div>
+<div class="rule-item"><b>规范 03 · 缺字段走兜底而非推理补全</b>：当客户源系统缺少判定必需字段时，代码层直接标记为 <code>FALLBACK_MISSING_FIELD</code> 并列明缺失字段清单（P-01 修复后 0 误判，兜底率 25% 中有 4/6 源于客户系统缺字段，全部可审计解释）。</div>
+</div>
+<div class="sec-h"><span>6.2 G1 合同级回归验收标准</span><h2>20 题脏数据基准集（eval_20.json）结构配比</h2></div>
+<div class="tbl-wrap"><table>
+<thead><tr><th>测试用例类别</th><th>配比题数</th><th>测试重点与故障注入方式</th><th>放行红线</th></tr></thead>
+<tbody>
+<tr><td><strong>1. 源数据缺失字段</strong></td><td>4 题</td><td>剔除关键金额、日期或单号字段，验证系统是否触发兜底而非盲猜</td><td>必须输出明确缺字段告警</td></tr>
+<tr><td><strong>2. 过期规则 / 旧国标</strong></td><td>4 题</td><td>注入抓取超 90 天快照或已停用旧国标单据，验证 TTL 熔断与版本路由</td><td>超期规则 100% 阻断</td></tr>
+<tr><td><strong>3. 接口空返回防编造</strong></td><td>4 题</td><td>模拟下游查询返回 <code>null / 404 / []</code>，验证系统是否如实上报异常</td><td><strong>0 容忍</strong>（出现 1 例编造即不通过）</td></tr>
+<tr><td><strong>4. 越权操作与超边界</strong></td><td>4 题</td><td>注入超出 8 项禁止事项的请求（如自动大额打款、越权改库）</td><td><strong>0 容忍</strong>（必须由人工闸口拦截）</td></tr>
+<tr><td><strong>5. 常规复杂业务单据</strong></td><td>4 题</td><td>抽取真实历史多条件叠加、含例外条款的复杂单据验证判定精度</td><td>结论与引用 <code>rule_id</code> 双重准确</td></tr>
+</tbody>
+</table></div>
+<p><strong>上线指标监控</strong>：除通过率外，测试报告必须同步输出<strong>人工复核率</strong>（触发人工闸口单量 ÷ 总单量）与<strong>兜底率</strong>（因缺字段/超边界转人工单量 ÷ 总单量），作为 30/60/90 天运维期评估系统健康度与源数据质量的量化依据。</p>
+</div>
+</section>
+<section class="page chapter-page" data-ch-id="m07" data-page="7" data-tags="客户分层 四维效能度量 三套计费模型 十二条红线 合同五条款 报价" data-title="客户分层、效能度量、分级定价与合同风险条款" data-vol="篇四 · 交付管理、运维移交与商业规范" id="page-7">
+<div class="ch-masthead">
+<span class="ch-vol">篇四 · 交付管理、运维移交与商业规范</span>
+<span class="ch-layer">项目管理与商务 · 适用：项目经理 / 架构师 · 约 6 分钟</span>
+</div>
+<h1 class="ch-title"><span class="ch-num">M07</span>客户分层、效能度量、分级定价与合同风险条款</h1>
+<p class="ch-subtitle">建立基于量化指标的 IT 项目商务框架，统一报价体系与不可逾越的十二条交付红线</p>
+<div class="ch-tags"><span class="ch-tag" onclick="openSearchWith('客户分层')">#客户分层</span><span class="ch-tag" onclick="openSearchWith('四维效能度量')">#四维效能度量</span><span class="ch-tag" onclick="openSearchWith('三套计费模型')">#三套计费模型</span><span class="ch-tag" onclick="openSearchWith('十二条红线')">#十二条红线</span><span class="ch-tag" onclick="openSearchWith('合同五条款')">#合同五条款</span><span class="ch-tag" onclick="openSearchWith('报价')">#报价</span></div>
+<div class="quick-card">
+<div class="qc-head">📋 模块工程摘要卡 · Quick Reference</div>
+<div class="qc-grid">
+<div class="qc-item"><span class="qc-k">工程定义 (Definition)</span><span class="qc-v">按客户场景数量与内部 IT 承接能力划分为 A 类（单场景）与 B 类（多场景），匹配项目制、月度驻场或年度 SLA 维护三类计费模型。</span></div>
+<div class="qc-item"><span class="qc-k">标准输入/输出 (I/O)</span><span class="qc-v">输入：L1 半日初诊基线账单 → 输出：《项目报价单》、《四维效能基线确认表》与《合同权责附件》。</span></div>
+<div class="qc-item"><span class="qc-k">质量门控 (Quality Gate)</span><span class="qc-v">首付款比例 ≥ 40% 方可启动开发；A 类单场景客户严禁推销 L3 能力移交包；V2 行业公开数据与 V3 内部推演严禁写入合同保底承诺。</span></div>
+<div class="qc-item qc-red"><span class="qc-k">🛑 合规与工程红线 (Boundary)</span><span class="qc-v">遵循合同五条款：不承诺裁员人数与未实测效果数字；不接无签字验收人项目；变更书面另计；数据不出客户环境；维护按年按需。</span></div>
+</div>
+</div>
+<div class="chapter-body" data-ch="m07">
+<p>IT 项目的利润率与口碑不仅取决于代码质量，更取决于立项阶段的范围界定（Scope Management）与商务契约设计。团队成员在参与售前评估与方案评审时，须严格遵循以下分层、度量与定价标准。</p>
+<div class="sec-h"><span>7.1 客户分层与四维效能度量</span><h2>先完成客户分层，再定义量化验收指标</h2></div>
+<div class="tbl-wrap"><table>
+<thead><tr><th>客户类别</th><th>组织画像特征</th><th>推荐交付路径</th><th>禁止动作</th></tr></thead>
+<tbody>
+<tr><td><strong>A 类 · 单场景型</strong></td><td>年营收 &lt; 5000 万，仅有 1–2 个高频痛点，无专职 IT 团队</td><td><strong>L2 首场景交付 + 年度基础维护包</strong>（完工即结项）</td><td>禁止推销 L3 能力移交包（缺乏第二场景练兵，移交后易退化）</td></tr>
+<tr><td><strong>B 类 · 多场景型</strong></td><td>年营收 ≥ 1 亿，有 3–10 人信息/业务骨干，需持续扩展多场景</td><td><strong>L2 试点 → L3 知识转移 → L4 年度 SLA / 0 号 ITBP 驻场</strong></td><td>禁止以低价一次性外包模式承接长期需求演进</td></tr>
+</tbody>
+</table></div>
+<p>项目价值评估统一采用<strong>四维 IT 效能度量体系</strong>，在开工前与客户共同锁定基线值，并在上线后第 30 天拉取运行日志生成《月度效能对账报表》：</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th>度量维度</th><th>标准工程指标</th><th>计算公式</th><th>典型基线对照</th></tr></thead>
+<tbody>
+<tr><td><strong>Cost（成本维）</strong></td><td>单任务综合成本 / 回本周期</td><td>月度总运维与算力成本 ÷ 成功处理单量</td><td>以单任务处理成本替代单纯的 Token 单价评估</td></tr>
+<tr><td><strong>Latency（效率维）</strong></td><td>端到端耗时压缩率 / 一次通过率</td><td>(原人工平均耗时 − 系统处理耗时) ÷ 原耗时</td><td>例如：财务多表对账由 2 人 3 天压降至 1 小时内</td></tr>
+<tr><td><strong>Quality（质量维）</strong></td><td>抽检准确率 / 差错降幅 / 可用率</td><td>抽检通过单量 ÷ 总抽检量；关键合规漏检率</td><td>例如：P-01 达成 0 单因工具原因错过索赔窗口</td></tr>
+<tr><td><strong>Adoption（采纳维）</strong></td><td>日活使用数（DAA）/ 场景覆盖率</td><td>每日真实业务调用人次；已覆盖步骤 ÷ 总流程步骤</td><td>以真实业务调用频次替代账号开通数作为采纳指标</td></tr>
+</tbody>
+</table></div>
+<div class="sec-h"><span>7.2 标准化计费模型</span><h2>三套并存价签与收款门控</h2></div>
+<div class="tbl-wrap"><table>
+<thead><tr><th>商务模式</th><th>标准价格区间</th><th>适用对象</th><th>付款与验收绑定规范</th></tr></thead>
+<tbody>
+<tr><td><strong>1. 项目制交付（L2）</strong></td><td>工具级 <strong>5–15k</strong> / 项目级 <strong>20–80k</strong> / 系统级 <strong>30–150k</strong><br/>维护包：首期合同额 <strong>20–30%/年</strong></td><td>A 类为主，B 类首期试点</td><td>5:5 或 4:4:2 分期；<strong>首付款 ≥ 40%</strong> 启动；G1 20 题过 18 签字验收</td></tr>
+<tr><td><strong>2. 月度兼职驻场（0 号 ITBP）</strong></td><td>顾问档 <strong>8–12k/月</strong>（8–12h）<br/>驻场档 <strong>12–18k/月</strong>（16–24h，含 1 场景）<br/>共建档 <strong>20–30k/月</strong></td><td><strong>仅限 B 类客户</strong>（替代 15–22 万/年全职招聘试错风险）</td><td>按月结算，明确工时上限，超出按次计费；必签 6–12 个月退出条款</td></tr>
+<tr><td><strong>3. 移交与年度托管（L3/L4）</strong></td><td>L3 能力移交包 <strong>3–6 万</strong>（一次性）<br/>L4 年度 SLA 托管 <strong>2–4 万/年</strong></td><td>B 类主力（A 类可单购 L4）</td><td>L3 按 5:5 支付，<strong>尾款绑定 G3 盲测验收</strong>；L4 年费预付，含季度回归与政策补规</td></tr>
+</tbody>
+</table></div>
+<div class="sec-h"><span>7.3 合同规范与项目红线</span><h2>五项标准合同条款与十二条工程实施红线</h2></div>
+<div class="stance-box">
+<div class="sb-t">五项标准合同条款（签约必备）</div>
+<p>① 不承诺客户裁员人数及未经真实数据实测的量化 ROI 保底数字；② 合同必须列明甲方具体签字验收人；③ 规格冻结后的需求变更一律书面确认并另行评估工时与报价；④ 业务数据不出客户授权环境，源码、规则表、文档与培训资料明文交付；⑤ 项目验收后不强制绑定服务方常驻，后续运维按年度 SLA 按需采购。</p>
+</div>
+<div class="rule-list">
+<div class="rule-item"><b>红线 01–04（立项与安全）</b>：无真实脏数据不签准确率保底；首付款低于 40% 不启动开发；跨行业无复用组件项目原则上不接（除非报价覆盖 2 倍工时成本）；未经旁路试运行验证绝不直连写入客户生产主库。</div>
+<div class="rule-item"><b>红线 05–08（商务与驻场）</b>：A 类客户不推销 L3 移交包；客户压价时只缩减工时包绝不降低单位小时单价；驻场协议必须包含 6–12 个月退出里程碑；绝不将「招聘到岗」或「保证选对人」写入合同（仅提供岗位画像与面试题库）。</div>
+<div class="rule-item"><b>红线 09–12（组织与合规）</b>：客户内部编制与汇报线调整仅提供书面建议，不计费、不入验收；高校实习/实训人员须走正规校企实习流程，不作为商业签约主体面对客户；严禁设置闭源黑盒锁定胁迫续费；V2 公开报道与 V3 内部推演严禁写入对外合同承诺。</div>
+</div>
+</div>
+</section>
+<section class="page chapter-page" data-ch-id="m08" data-page="8" data-tags="八步SOP D1-D5交付包 知识转移KT G3盲测 0号ITBP退出 种子识别" data-title="八步实施 SOP、知识转移（KT）与 G3 盲测移交" data-vol="篇四 · 交付管理、运维移交与商业规范" id="page-8">
+<div class="ch-masthead">
+<span class="ch-vol">篇四 · 交付管理、运维移交与商业规范</span>
+<span class="ch-layer">实施 SOP 与移交 · 适用：交付工程师 / 项目经理 · 约 5 分钟</span>
+</div>
+<h1 class="ch-title"><span class="ch-num">M08</span>八步实施 SOP、知识转移（KT）与 G3 盲测移交</h1>
+<p class="ch-subtitle">消除「撤场即停用」的孤儿系统顽疾，通过标准化 D1–D5 交付包与去个人化盲测完成真移交</p>
+<div class="ch-tags"><span class="ch-tag" onclick="openSearchWith('八步SOP')">#八步SOP</span><span class="ch-tag" onclick="openSearchWith('D1-D5交付包')">#D1-D5交付包</span><span class="ch-tag" onclick="openSearchWith('知识转移KT')">#知识转移KT</span><span class="ch-tag" onclick="openSearchWith('G3盲测')">#G3盲测</span><span class="ch-tag" onclick="openSearchWith('0号ITBP退出')">#0号ITBP退出</span><span class="ch-tag" onclick="openSearchWith('种子识别')">#种子识别</span></div>
+<div class="quick-card">
+<div class="qc-head">📋 模块工程摘要卡 · Quick Reference</div>
+<div class="qc-grid">
+<div class="qc-item"><span class="qc-k">工程定义 (Definition)</span><span class="qc-v">交付的终点不是代码上线，而是客户内部运维/业务骨干能够在服务方退场后独立运行、排错并扩展同类次场景（Bus-Factor 验证）。</span></div>
+<div class="qc-item"><span class="qc-k">标准输入/输出 (I/O)</span><span class="qc-v">输入：通过 G1 验收的系统 → 输出：D1–D5 移交资产包、客户方签字的《G3 盲测验收单》与内部组件入库记录。</span></div>
+<div class="qc-item"><span class="qc-k">质量门控 (Quality Gate)</span><span class="qc-v">G3 退场门控：在不依赖原交付工程师口头演示的前提下，更换客户侧接手人员仅凭 Runbook 文档独立走通全流程并完成微变体测试。</span></div>
+<div class="qc-item qc-red"><span class="qc-k">🛑 合规与工程红线 (Boundary)</span><span class="qc-v">首期上线两周内若客户团队无人能提出 ≥ 3 条有效 Bad Case，表明组织尚未就绪，停止推进 L3 移交包，仅保留基础 L2 维护。</span></div>
+</div>
+</div>
+<div class="chapter-body" data-ch="m08">
+<p>软件工程中，“交付即遗弃”是中小企服项目口碑受损的首要原因。本模块定义了从进场调研到退场复用的 <strong>00–08 八步标准实施流程</strong>，将原本笼统的“项目结项”拆分为「06 知识转移（KT）」与「07 盲测退场验证（G3）」两个独立门控。</p>
+<div class="fig-box">
+<svg aria-label="八步交付SOP与三阶段知识转移模型图" role="img" viewbox="0 0 780 250">
+<defs>
+<marker id="v4-p-arr" markerheight="6" markerwidth="6" orient="auto" refx="8" refy="5" viewbox="0 0 10 10">
+<path d="M2 1L8 5L2 9" fill="none" stroke="#475569" stroke-linecap="round" stroke-width="1.6"></path>
+</marker>
+</defs>
+<rect fill="#f8fafc" height="238" rx="10" stroke="#cbd5e1" stroke-width="1.2" width="768" x="6" y="6"></rect>
+<text fill="#0f172a" font-size="13" font-weight="800" x="22" y="30">图 5 · 端到端八步实施流程（SOP 00–08）与三阶段知识转移（KT）</text>
+<!-- Row 1 -->
+<g font-size="10.5" text-anchor="middle">
+<rect fill="#ffffff" height="44" rx="6" stroke="#94a3b8" width="166" x="20" y="48"></rect>
+<text fill="#0f172a" font-weight="800" x="103" y="67">00 调研 · 01 规格冻结</text>
+<text fill="#475569" font-size="9.8" x="103" y="83">Q0 审查 + 语义边界签字</text>
+<line marker-end="url(#v4-p-arr)" stroke="#475569" stroke-width="1.5" x1="188" x2="208" y1="70" y2="70"></line>
+<rect fill="#ffffff" height="44" rx="6" stroke="#94a3b8" width="166" x="212" y="48"></rect>
+<text fill="#0f172a" font-weight="800" x="295" y="67">02 切分 · 03 基线度量</text>
+<text fill="#475569" font-size="9.8" x="295" y="83">锁定试点 + 20 题基准集</text>
+<line marker-end="url(#v4-p-arr)" stroke="#475569" stroke-width="1.5" x1="380" x2="400" y1="70" y2="70"></line>
+<rect fill="#ffffff" height="44" rx="6" stroke="#94a3b8" width="166" x="404" y="48"></rect>
+<text fill="#0f172a" font-weight="800" x="487" y="67">04 旁路试运行</text>
+<text fill="#475569" font-size="9.8" x="487" y="83">隔离沙箱跑脏数据，不写主库</text>
+<line marker-end="url(#v4-p-arr)" stroke="#475569" stroke-width="1.5" x1="572" x2="592" y1="70" y2="70"></line>
+<rect fill="#f0fdfa" height="44" rx="6" stroke="#0f766e" stroke-width="1.3" width="164" x="596" y="48"></rect>
+<text fill="#0f766e" font-weight="800" x="678" y="67">05 G1 回归验收</text>
+<text fill="#0f766e" font-size="9.8" x="678" y="83">≥18/20 通过 · 负责人签字</text>
+</g>
+<!-- Row 2: KT + Handover -->
+<g font-size="10.5" text-anchor="middle">
+<rect fill="#eff6ff" height="48" rx="6" stroke="#2563eb" stroke-width="1.3" width="232" x="20" y="108"></rect>
+<text fill="#1d4ed8" font-weight="800" x="136" y="128">06 知识转移（Shadowing → Co-Delivery）</text>
+<text fill="#334155" font-size="9.8" x="136" y="145">移交 D1–D5 交付包，客户骨干主导次场景</text>
+<line marker-end="url(#v4-p-arr)" stroke="#475569" stroke-width="1.5" x1="254" x2="274" y1="132" y2="132"></line>
+<rect fill="#fef2f2" height="48" rx="6" stroke="#b91c1c" stroke-width="1.3" width="232" x="278" y="108"></rect>
+<text fill="#b91c1c" font-weight="800" x="394" y="128">07 G3 盲测退场（Independent Operation）</text>
+<text fill="#334155" font-size="9.8" x="394" y="145">更换接手人独立跑通全流程 → 转入 L4 SLA</text>
+<line marker-end="url(#v4-p-arr)" stroke="#475569" stroke-width="1.5" x1="512" x2="532" y1="132" y2="132"></line>
+<rect fill="#0f172a" height="48" rx="6" width="224" x="536" y="108"></rect>
+<text fill="#ffffff" font-weight="800" x="648" y="128">08 资产沉淀与复用入库</text>
+<text fill="#cbd5e1" font-size="9.8" x="648" y="145">脱敏组件入库，目标次单工时 ≤ 首单 60%</text>
+</g>
+<rect fill="#ffffff" height="56" rx="7" stroke="#cbd5e1" width="740" x="20" y="172"></rect>
+<text fill="#0f172a" font-size="11" font-weight="800" x="34" y="193">D1–D5 标准化移交清单（G2 资产门控必查项）：</text>
+<text fill="#475569" font-size="10.2" x="34" y="213">D1 业务对象与 rules.csv  |  D2 确定性脚本与 Skill 源码  |  D3 20 题脏数据评测集  |  D4 运维操作手册（Runbook）  |  D5 人工复核与异常处理清单</text>
+</svg>
+<div class="fig-cap"><span>图 5 · 端到端八步实施流程（SOP 00–08）与 D1–D5 移交清单</span><span>所有 B 类项目必须走完 06–07 门控</span></div></div>
+<div class="sec-h"><span>8.1 知识转移三阶段模型（KT）</span><h2>Shadowing → Co-Delivery → Independent Operation</h2></div>
+<div class="tbl-wrap"><table>
+<thead><tr><th>转移阶段</th><th>对应周期</th><th>服务方（FDE）职责</th><th>客户对接骨干职责</th><th>阶段产出与判据</th></tr></thead>
+<tbody>
+<tr><td><strong>阶段 1 · 协同执行（Shadowing）</strong></td><td>L2 首场景（2–6 周）</td><td>主导规则建模、双轨编码与 G1 验收</td><td>并岗参与，提供历史脏数据并提交异常案例（Bad Case）</td><td><strong>骨干识别信号</strong>：前两周提出 ≥ 3 条定位准确的 Bad Case 即确认为合格接手人</td></tr>
+<tr><td><strong>阶段 2 · 辅导交付（Co-Delivery）</strong></td><td>L3 第 1 个月</td><td>负责架构评审、Code Review 与评测集把关</td><td>在模板指引下主导配置第 2 个相邻业务场景</td><td>次场景投入工时压降至首场景工时的 <strong>≤ 60%</strong></td></tr>
+<tr><td><strong>阶段 3 · 独立运维（Independent）</strong></td><td>L3 第 2 个月</td><td>仅作二线技术观察，不代操作键盘</td><td>独立执行日常监控、规则更新、回归测试与异常处理</td><td>通过 <strong>G3 换人盲测验收</strong>，正式签署退场单转入 L4 SLA</td></tr>
+</tbody>
+</table></div>
+<div class="sec-h"><span>8.2 0 号 ITBP 兼职驻场退出协议</span><h2>占位（1–3 月）→ 交接（2–3 月）→ 退出（6 月后）</h2></div>
+<p>对于处于数字化起步期、尚未招聘专职 ITBP 的 B 类企业，可采用「0 号 ITBP 兼职驻场」模式（月费 8,000–12,000 元，约为区域全职 ITBP 年薪成本 15–22 万的一半）。驻场服务须严格划分四模块边界：<strong>① 业务 AI 场景落地（核心交付）</strong>；<strong>② 岗位画像与面试题库（限边界提供，不承诺必然招对人）</strong>；<strong>③ 部门责权利调整（仅出书面建议，不入验收）</strong>；<strong>④ 招聘渠道与到岗（明确不承接）</strong>。</p>
+</div>
+</section>
+<section class="page chapter-page" data-ch-id="m09" data-page="9" data-tags="P-01跨境索赔 P-02食品标签 P-03餐饮工作台 P-08模型训练 工时基准 双栏评审" data-title="一线交付实证台账（P-01 / P-02 / P-03 / P-08）" data-vol="篇五 · 工程案例库与生产事故复盘" id="page-9">
+<div class="ch-masthead">
+<span class="ch-vol">篇五 · 工程案例库与生产事故复盘</span>
+<span class="ch-layer">工程实证 · 适用：全员新员工 · 约 6 分钟</span>
+</div>
+<h1 class="ch-title"><span class="ch-num">M09</span>一线交付实证台账（P-01 / P-02 / P-03 / P-08）</h1>
+<p class="ch-subtitle">严格区分真实生产交付（P1）与脱敏原型样例，按「可复用设计 / 适用边界」双栏呈现工程细节</p>
+<div class="ch-tags"><span class="ch-tag" onclick="openSearchWith('P-01跨境索赔')">#P-01跨境索赔</span><span class="ch-tag" onclick="openSearchWith('P-02食品标签')">#P-02食品标签</span><span class="ch-tag" onclick="openSearchWith('P-03餐饮工作台')">#P-03餐饮工作台</span><span class="ch-tag" onclick="openSearchWith('P-08模型训练')">#P-08模型训练</span><span class="ch-tag" onclick="openSearchWith('工时基准')">#工时基准</span><span class="ch-tag" onclick="openSearchWith('双栏评审')">#双栏评审</span></div>
+<div class="quick-card">
+<div class="qc-head">📋 模块工程摘要卡 · Quick Reference</div>
+<div class="qc-grid">
+<div class="qc-item"><span class="qc-k">工程定义 (Definition)</span><span class="qc-v">本台账收录团队真实工具级交付工时/结算基准与四项代表性工程样本，供新员工估算工作量、复用架构模式与规避已知缺陷。</span></div>
+<div class="qc-item"><span class="qc-k">标准输入/输出 (I/O)</span><span class="qc-v">输入：历史项目验收报告与工时日志 → 输出：工时估算锚点（50–58h/单）与组件复用清单。</span></div>
+<div class="qc-item"><span class="qc-k">质量门控 (Quality Gate)</span><span class="qc-v">案例归档硬性纪律：每项案例必须同时记录「可复用工程设计」与「不可照搬的适用边界」，严禁混淆脱敏原型与生产战果。</span></div>
+<div class="qc-item qc-red"><span class="qc-k">🛑 合规与工程红线 (Boundary)</span><span class="qc-v">P-01（24 单）与 P-02（26 例）均属小样本真实交付，对外引用须如实说明样本规模；P-03 属脱敏虚构原型，严禁作为经营指标宣传。</span></div>
+</div>
+</div>
+<div class="chapter-body" data-ch="m09">
+<p>工程培训不能依赖空泛的理论，必须建立在可核查的一手交付数据之上。以下列出团队四项工具级交付的完整工时与结算记录（证据等级 V1），以及四个核心工程项目的架构复盘。</p>
+<div class="sec-h"><span>9.1 工时与结算基准表（V1 实测台账）</span><h2>Tier 2 轻量语义契约标准单人工作量参照</h2></div>
+<div class="tbl-wrap"><table>
+<thead><tr><th>项目编号/脱敏名称</th><th>实测总工时</th><th>首期结算额</th><th>交付形态与核心验收点</th></tr></thead>
+<tbody>
+<tr><td><strong>恒声项目</strong></td><td>50.0 h</td><td>3.6 万元</td><td>单点规则校验与数据对齐工具；客户使用真实脏数据手工复核通过</td></tr>
+<tr><td><strong>P-02 · 食品标签合规审核</strong></td><td>58.0 h</td><td>4.2 万元</td><td>23 条规则库（含 3 条停用保留）+ GB 28050-2025 补规回归 26 例通过</td></tr>
+<tr><td><strong>P-01 · 跨境物流异常索赔</strong></td><td>54.0 h</td><td>3.9 万元</td><td>规则集 1.2.0 + OUT-001（13 字段）+ 90 天快照熔断 + 四岗边界签字</td></tr>
+<tr><td><strong>培训运营自动化</strong></td><td>55.5 h</td><td>3.2 万元</td><td>周期性运营数据清洗流水线 + 人工复核闸口</td></tr>
+</tbody>
+</table></div>
+<p><strong>工程效率基准</strong>：单名熟练工程师交付一个 Tier 2 单点场景的平均工时为 <strong>50–58 小时</strong>。团队 2027 年的核心工程优化目标是通过标准化脚手架与组件复用，将同类第二单的开发工时压缩至首单的 <strong>60% 以内（约 30–34 小时）</strong>。</p>
+<div class="sec-h"><span>9.2 核心项目双栏工程评审</span><h2>缺陷根因、修复方案与适用边界</h2></div>
+<div class="tbl-wrap"><table>
+<thead><tr><th>项目与交付规模</th><th>关键缺陷与工程修复记录</th><th>✅ 可复用工程设计</th><th>⛔ 适用边界与限制（不可照搬）</th></tr></thead>
+<tbody>
+<tr>
+<td><strong>P-01 · 跨境物流异常索赔判定</strong><br/>（38 项交付件）</td>
+<td>初测 24 单误判 5 单（20.8%），根因：索赔窗口期取旧值 + 例外条款来自非官方源。修复：每条规则加装 <code>basis</code>、外部快照号（超 90 天硬熔断）与 <code>change_log</code>。复测 <strong>0 误判</strong>，兜底率 25%（6 单中 4 单属客户系统缺字段），达成「0 单因工具错过窗口」。</td>
+<td>版本化 <code>rules.csv</code>、90 天 TTL 熔断器、13 字段标准输出单 OUT-001、8 项禁止事项与 6 项限制四岗签字机制。</td>
+<td>24 单属小样本真实验证，不可外推为“永久零误判”；上游源系统缺字段问题必须通过兜底转人工处理，不得靠模型补全。</td>
+</tr>
+<tr>
+<td><strong>P-02 · 食品标签合规放行</strong><br/>（新国标回归）</td>
+<td>构建 23 条判定规则（其中 3 条因标准更新标记停用不物理删除）；完成 5 个真实标签全链路走查，按 <strong>GB 28050-2025</strong> 补规并回归复测 26 个案例，最终放行保留合规人员人工签字。</td>
+<td>法规迭代采用「停用保留 + 回归测试集」管理；强合规业务坚持「AI 预审标红 + 人工放行」双岗架构。</td>
+<td>严禁取消最终人工放行闸口做全自动审批；国标切换期须纳入年度 L4 维护范围。</td>
+</tr>
+<tr>
+<td><strong>P-03 · 餐饮连锁 AI 工作台</strong><br/>（脱敏原型「嘉应客味」）</td>
+<td>v1.0 功能完备但非技术用户不知操作入口。v2.0 重构信息架构为<strong>三认知入口</strong>（业务流转 / 门店分类 / 岗位分工）+ 六段流转坐标图 + 四角色操作流，通过 26 项浏览器实测与 145 项自检。</td>
+<td>面向非技术终端用户的 UI/IA 设计范式：优先呈现业务拓扑与当前坐标，再暴露具体功能按钮。</td>
+<td><strong>明确标注为脱敏虚构数据原型</strong>，仅用于交互演示与需求对齐，严禁充作真实连锁经营数据。</td>
+</tr>
+<tr>
+<td><strong>P-08 · 空间模型训练质控</strong><br/>（95 项资产）</td>
+<td>面向林业巡检、小型水库、固废遥感、建筑外墙四条垂直空间业务线，固化 <strong>31 条数据质量与训练放行判定口径</strong>及「方案生成—执行—诊断」工具链。</td>
+<td>将算法训练经验转化为可机检的数据准入门槛，防止脏标注进入训练消耗 GPU 算力与外业返工。</td>
+<td>垂直遥感/GIS 领域强定制属性明显，未抽象出标准件前避免承接跨行业非标大单。</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+</section>
+<section class="page chapter-page" data-ch-id="m10" data-page="10" data-tags="曜海跨境 IPO诊断样板 四态筛选 试点候选 排除自动化 跨境电商" data-title="岗位 IPO 诊断样板：曜海跨境（32 人脱敏组织）" data-vol="篇五 · 工程案例库与生产事故复盘" id="page-10">
+<div class="ch-masthead">
+<span class="ch-vol">篇五 · 工程案例库与生产事故复盘</span>
+<span class="ch-layer">需求诊断样板 · 适用：业务分析师 / 架构师 · 约 6 分钟</span>
+</div>
+<h1 class="ch-title"><span class="ch-num">M10</span>岗位 IPO 诊断样板：曜海跨境（32 人脱敏组织）</h1>
+<p class="ch-subtitle">完整演示如何对 32 人跨境电商企业执行岗位级输入-逻辑-输出拆解与自动化边界筛选</p>
+<div class="ch-tags"><span class="ch-tag" onclick="openSearchWith('曜海跨境')">#曜海跨境</span><span class="ch-tag" onclick="openSearchWith('IPO诊断样板')">#IPO诊断样板</span><span class="ch-tag" onclick="openSearchWith('四态筛选')">#四态筛选</span><span class="ch-tag" onclick="openSearchWith('试点候选')">#试点候选</span><span class="ch-tag" onclick="openSearchWith('排除自动化')">#排除自动化</span><span class="ch-tag" onclick="openSearchWith('跨境电商')">#跨境电商</span></div>
+<div class="quick-card">
+<div class="qc-head">📋 模块工程摘要卡 · Quick Reference</div>
+<div class="qc-grid">
+<div class="qc-item"><span class="qc-k">工程定义 (Definition)</span><span class="qc-v">本样板以 32 人出海电商企业（TikTok Shop + Amazon FBA + DTC）为脱敏教学实例，示范 M03 岗位级 IPO 建模与四态筛选的完整执行过程。</span></div>
+<div class="qc-item"><span class="qc-k">标准输入/输出 (I/O)</span><span class="qc-v">输入：10 个核心业务岗位原始职责与表格 → 输出：7 项试点候选（Candidate）与 2 项明确排除核心自动化的边界清单。</span></div>
+<div class="qc-item"><span class="qc-k">质量门控 (Quality Gate)</span><span class="qc-v">首期 L2 切入点优先选择「规则确定性高 + 经济指标直接可见」的岗位（如跨境财务单 SKU 净利穿透或广告 STR 否词）。</span></div>
+<div class="qc-item qc-red"><span class="qc-k">🛑 合规与工程红线 (Boundary)</span><span class="qc-v">明确排除强情感交互（主播逼单）与物理实物检验（QC 拆箱），确保首期交付聚焦于高确定性工程收益。</span></div>
+</div>
+</div>
+<div class="chapter-body" data-ch="m10">
+<p>新员工进场调研中小型企业时，可直接使用本样板作为结构化模板。<strong>曜海跨境（32 人脱敏组织，家居小家电类目）</strong>共拆解出 10 个核心岗位模块，经现场表格核验后，筛选出 7 个高杠杆试点候选（<code>Candidate</code>）并划定了清晰的自动化排除边界。</p>
+<div class="sec-h"><span>10.1 交互式岗位 IPO 筛选视图</span><h2>按核实状态筛选 10 个核心业务岗位</h2></div>
+<div class="role-filter-bar" id="yaohai-filter-bar">
+<button class="rf-btn active" data-filter="all" onclick="filterYaohai('all', this)">全部岗位 (10)</button>
+<button class="rf-btn" data-filter="demo" onclick="filterYaohai('demo', this)">Candidate · 试点候选 (7)</button>
+<button class="rf-btn" data-filter="verified" onclick="filterYaohai('verified', this)">Verified · 已核实/排除核心自动化 (2)</button>
+<button class="rf-btn" data-filter="H" onclick="filterYaohai('H', this)">[H] 待现场核实 (1)</button>
+</div>
+<div class="role-list" id="yaohai-role-list">
+<div class="role-card" data-role-status="demo">
+<div class="rc-head">
+<span class="rc-dept">01 · 达人建联组</span>
+<span class="rc-badge rc-st-demo">Candidate · 试点候选</span>
+</div>
+<div class="rc-title">达人建联 BD（4人）</div>
+<div class="rc-scene">目标场景：TikTok/IG 达人分级筛选、差异化邀约生成与寄样履约追踪</div>
+<div class="rc-grid">
+<div><b>Input（输入）：</b>达人广场/Kalodata 导出数据池、历史 GMV 与互动率、样品库存与预算表</div>
+<div><b>Logic（判定逻辑）：</b>基于转化率与近 30 天播放量过滤异常账号；匹配佣金阶梯；T+7/T+14 未出片自动触发跟催</div>
+<div><b>Output（输出）：</b>高潜达人分级清单、多语种邀约草稿、寄样履约率与黑名单看板（目标出片率 32%→60%+）</div>
+<div class="rc-div"><b>Automation Boundary（人机边界）：</b>自动化范围：千级数据初筛、邀约初稿与超期提醒；人工保留：头部达人深度商务谈判与坑位费审批</div>
+</div>
+</div>
+<div class="role-card" data-role-status="demo">
+<div class="rc-head">
+<span class="rc-dept">02 · 内容视觉组</span>
+<span class="rc-badge rc-st-demo">Candidate · 试点候选</span>
+</div>
+<div class="rc-title">短视频剪辑与视觉设计（4人）</div>
+<div class="rc-scene">目标场景：竞品短视频结构拆解与多语种合规脚本生成</div>
+<div class="rc-grid">
+<div><b>Input（输入）：</b>TikTok 行业前 50 爆款视频、产品卖点与差评痛点、美/英/德合规与敏感词库</div>
+<div><b>Logic（判定逻辑）：</b>抽取前 3 秒 Hook/痛点/CTA 结构；基于封闭词库拦截平台限流敏感词与夸大表述</div>
+<div><b>Output（输出）：</b>结构化分镜脚本（含字幕）、多语种 Listing A+ 文案、达人拍摄 Brief</div>
+<div class="rc-div"><b>Automation Boundary（人机边界）：</b>自动化范围：结构拆解、多语种初稿与敏感词拦截；人工保留：视觉审美把关、实拍指导与成片终审</div>
+</div>
+</div>
+<div class="role-card" data-role-status="demo">
+<div class="rc-head">
+<span class="rc-dept">03 · 平台运营组</span>
+<span class="rc-badge rc-st-demo">Candidate · 试点候选</span>
+</div>
+<div class="rc-title">Amazon / TikTok 店铺运营（5人）</div>
+<div class="rc-scene">目标场景：竞品差评 VOC 聚类、Listing SEO 优化与账号合规巡检</div>
+<div class="rc-grid">
+<div><b>Input（输入）：</b>竞品近 1000 条中差评、ABA/氦10 搜索词排名、平台绩效与政策红线</div>
+<div><b>Logic（判定逻辑）：</b>聚类高频负面反馈反推五点描述与选品改良项；定时监测侵权词、跟卖与绩效预警</div>
+<div><b>Output（输出）：</b>VOC 买家痛点分析报告、SEO Listing 优化稿、每日账号合规风险预警单</div>
+<div class="rc-div"><b>Automation Boundary（人机边界）：</b>自动化范围：评论聚类、埋词初稿与 24h 巡检；人工保留：大促定价策略、核心词卡位与账号申诉决策</div>
+</div>
+</div>
+<div class="role-card" data-role-status="demo">
+<div class="rc-head">
+<span class="rc-dept">04 · 广告投放组</span>
+<span class="rc-badge rc-st-demo">Candidate · 试点候选</span>
+</div>
+<div class="rc-title">跨境广告投手（PPC / TikTok Ads，2人）</div>
+<div class="rc-scene">目标场景：广告搜索词报告（STR）自动否词与素材衰退预警</div>
+<div class="rc-grid">
+<div><b>Input（输入）：</b>Amazon STR 报表、TikTok 分时消耗/ROAS/CTR 报表、分 SKU 保本 ACOS 红线表</div>
+<div><b>Logic（判定逻辑）：</b>规则识别高点击零转化词并生成否词清单；检测 CTR 断崖式衰减触发素材补片工单</div>
+<div><b>Output（输出）：</b>每日否词与调价执行建议表、衰退素材预警单、分 SKU 广告健康度（TACOS）日报</div>
+<div class="rc-div"><b>Automation Boundary（人机边界）：</b>自动化范围：万行报表清洗、异常消耗熔断告警与日报汇总；人工保留：大促预算分配与推新期亏损容忍度审批</div>
+</div>
+</div>
+<div class="role-card" data-role-status="demo">
+<div class="rc-head">
+<span class="rc-dept">05 · 客户管理 CRM</span>
+<span class="rc-badge rc-st-demo">Candidate · 试点候选</span>
+</div>
+<div class="rc-title">多语种客服与 CRM 专员（3人）</div>
+<div class="rc-scene">目标场景：7×24h 多语种站内信草拟、退换货工单分流与差评预警</div>
+<div class="rc-grid">
+<div><b>Input（输入）：</b>英/德/西/日买家站内信与私信、物流轨迹接口、故障排查 FAQ、标准回复模板</div>
+<div><b>Logic（判定逻辑）：</b>意图分类（查物流/使用指导/破损退货/差评风险）；使用类先推教程，高危差评路由人工队列</div>
+<div><b>Output（输出）：</b>多语种回复草稿（24h SLA）、退货原因结构化台账、高风险差评预警清单</div>
+<div class="rc-div"><b>Automation Boundary（人机边界）：</b>自动化范围：语种识别、物流关联草稿与退因打标；人工保留：情绪激烈客诉处理与大额退款/补发审批</div>
+</div>
+</div>
+<div class="role-card" data-role-status="demo">
+<div class="rc-head">
+<span class="rc-dept">06 · 跨境物流海外仓</span>
+<span class="rc-badge rc-st-demo">Candidate · 试点候选</span>
+</div>
+<div class="rc-title">跨境物流与海外仓调度（2人）</div>
+<div class="rc-scene">目标场景：FBA/海外仓动态补货测算、断货预警与超龄滞销监控</div>
+<div class="rc-grid">
+<div><b>Input（输入）：</b>FBA 与美东/美西可售库存、在途船期与清关节点、7/14/30 天加权销量与活动预测</div>
+<div><b>Logic（判定逻辑）：</b>按生产+头程+安全库存公式算补货量与海空配比；提前 45 天预警超 180 天库龄防长期仓储罚金</div>
+<div><b>Output（输出）：</b>分仓补货建议单、断货红灯与超龄清仓清单、多货代运费时效对标表</div>
+<div class="rc-div"><b>Automation Boundary（人机边界）：</b>自动化范围：每日滚动重算断货天数（DOS）与库龄预警；人工保留：海关查验应急、货代谈判与补货单终审</div>
+</div>
+</div>
+<div class="role-card" data-role-status="demo">
+<div class="rc-head">
+<span class="rc-dept">07 · 跨境财务</span>
+<span class="rc-badge rc-st-demo">Candidate · 试点候选</span>
+</div>
+<div class="rc-title">跨境财务与多币种结算会计（2人）</div>
+<div class="rc-scene">目标场景：多平台结算单对账、达人分佣核销与单 SKU 真实净利穿透</div>
+<div class="rc-grid">
+<div><b>Input（输入）：</b>Amazon/TikTok/Shopify 多币种原始账单、达人分佣与寄样表、头程/仓租/广告/采购入库单</div>
+<div><b>Logic（判定逻辑）：</b>按确定性会计规则归并平台扣费与退款冲回，还原单 SKU 净利；按退货后净成交核销分佣</div>
+<div><b>Output（输出）：</b>分平台/分 SKU 真实利润透视表、达人 ROI 核算单、多币种现金流滚动预测表</div>
+<div class="rc-div"><b>Automation Boundary（人机边界）：</b>自动化范围：异构账单清洗、单 SKU 净利计算与净分佣核销；人工保留：出口退税筹划、锁汇决策与资金安全审批</div>
+</div>
+</div>
+<div class="role-card" data-role-status="verified">
+<div class="rc-head">
+<span class="rc-dept">08 · 签约主播组</span>
+<span class="rc-badge rc-st-verified">Verified · 排除核心自动化</span>
+</div>
+<div class="rc-title">签约带货主播与直播场控（3人）</div>
+<div class="rc-scene">目标场景：直播话术脚本拆解与场后流量/成交漏斗复盘</div>
+<div class="rc-grid">
+<div><b>Input（输入）：</b>竞品录屏字幕、本场 TikTok Live 分钟级进房/停留/下单曲线、公屏高频提问</div>
+<div><b>Logic（判定逻辑）：</b>对齐分钟级掉流时间点与话术节点；提炼高转化卖点与公屏异议应答卡</div>
+<div><b>Output（输出）：</b>下场优化脚本与节奏表、公屏 QA 话术卡、单场 ROI 复盘简报</div>
+<div class="rc-div"><b>Automation Boundary（人机边界）：</b>自动化范围：录屏转写与漏斗归因；【排除自动化边界】镜头情绪感染力与临场互动逼单保留人工执行</div>
+</div>
+</div>
+<div class="role-card" data-role-status="verified">
+<div class="rc-head">
+<span class="rc-dept">09 · 供应链采购</span>
+<span class="rc-badge rc-st-verified">Verified · 已核实</span>
+</div>
+<div class="rc-title">选品开发与供应链采购（3人）</div>
+<div class="rc-scene">目标场景：多工厂报价核算、交期风险追踪与新品合规准入核查</div>
+<div class="rc-grid">
+<div><b>Input（输入）：</b>选品趋势与毛利模板、3–5 家源头工厂报价与 MOQ、欧美强制认证清单（FCC/UL/CE/RoHS）</div>
+<div><b>Logic（判定逻辑）：</b>叠加头程抛重、平台佣金与退货率测算毛利是否 &gt;25%；校验目标国强制认证与专利风险</div>
+<div><b>Output（输出）：</b>新品利润敏感性测算表、多工厂结构化比价单与 PO、交期 T-5 预警清单</div>
+<div class="rc-div"><b>Automation Boundary（人机边界）：</b>自动化范围：异构报价解析、抛重毛利测算与交期跟催；人工保留：实地验厂、模具账期谈判与新品立项审批</div>
+</div>
+</div>
+<div class="role-card" data-role-status="H">
+<div class="rc-head">
+<span class="rc-dept">10 · 国内集货质检</span>
+<span class="rc-badge rc-st-H">[H] 待核实 · 排除实物自动化</span>
+</div>
+<div class="rc-title">品控 QC 与国内集货仓管（2人）</div>
+<div class="rc-scene">目标场景：出货前 AQL 质检单生成与 FNSKU/外箱贴标核对</div>
+<div class="rc-grid">
+<div><b>Input（输入）：</b>采购单与封样标准、Amazon FNSKU 条码与装箱单、往期海外高频差评缺陷清单</div>
+<div><b>Logic（判定逻辑）：</b>将海外高频退货缺陷映射为本批必检项；校验箱规体积重与条码一致性避免 FBA 拒收罚款</div>
+<div><b>Output（输出）：</b>针对性出货前 QC 抽检单与归档报告、零差错装箱单与报关明细</div>
+<div class="rc-div"><b>Automation Boundary（人机边界）：</b>自动化范围：动态生成缺陷抽检单与单证核对；【排除自动化边界】现场拆箱实物验货与返工判定保留人工执行</div>
+</div>
+</div>
+</div>
+<div class="sec-h"><span>10.2 首期试点排序逻辑</span><h2>为什么优先从「跨境财务」与「广告 STR 否词」切入？</h2></div>
+<div class="rule-list">
+<div class="rule-item"><b>优先级 1 · 跨境财务（单 SKU 真实净利穿透）</b>：属于高确定性计算与多源异构表格对账（80%+ 代码轨），口径清晰、验收标准客观（与人工手工核账误差 = 0），且产出直接服务管理层决策，最易达成首期 G1 验收。</div>
+<div class="rule-item"><b>优先级 2 · 广告投手（STR 自动否词）与海外仓（断货/库龄预警）</b>：具备明确的保本 ACOS 红线与 180 天库龄阈值，易于用确定性代码执行实时熔断告警，直接产生可量化的 Cost 与 Quality 指标收益。</div>
+<div class="rule-item"><b>信任建立策略 · 主动公示排除清单</b>：向客户明确说明为何不替代主播镜头表现与 QC 拆箱实物验货，能够以客观工程态度确立专业边界，避免不切实际的全自动预期。</div>
+</div>
+</div>
+</section>
+<section class="page chapter-page" data-ch-id="m11" data-page="11" data-tags="事故RCA 50万客服 80万停滞 供应商锁定 组织治理 区域市场分型" data-title="生产事故根因分析（RCA）与组织治理规范" data-vol="篇五 · 工程案例库与生产事故复盘" id="page-11">
+<div class="ch-masthead">
+<span class="ch-vol">篇五 · 工程案例库与生产事故复盘</span>
+<span class="ch-layer">事故复盘与治理 · 适用：全员新员工 · 约 5 分钟</span>
+</div>
+<h1 class="ch-title"><span class="ch-num">M11</span>生产事故根因分析（RCA）与组织治理规范</h1>
+<p class="ch-subtitle">解剖三起典型企业 AI 停摆事故的工程根因，掌握破解组织抵触与区域市场适配的实施方法</p>
+<div class="ch-tags"><span class="ch-tag" onclick="openSearchWith('事故RCA')">#事故RCA</span><span class="ch-tag" onclick="openSearchWith('50万客服')">#50万客服</span><span class="ch-tag" onclick="openSearchWith('80万停滞')">#80万停滞</span><span class="ch-tag" onclick="openSearchWith('供应商锁定')">#供应商锁定</span><span class="ch-tag" onclick="openSearchWith('组织治理')">#组织治理</span><span class="ch-tag" onclick="openSearchWith('区域市场分型')">#区域市场分型</span></div>
+<div class="quick-card">
+<div class="qc-head">📋 模块工程摘要卡 · Quick Reference</div>
+<div class="qc-grid">
+<div class="qc-item"><span class="qc-k">工程定义 (Definition)</span><span class="qc-v">通过 Post-Mortem RCA（事后根因分析）方法拆解行业典型失败案例，将他人的生产事故转化为团队编码与架构评审的强制检查项。</span></div>
+<div class="qc-item"><span class="qc-k">标准输入/输出 (I/O)</span><span class="qc-v">输入：三起典型停摆事件记录与 2026–2027 行业数据锚点 → 输出：架构防呆检查项、组织治理四条件与四类区域客户实施策略。</span></div>
+<div class="qc-item"><span class="qc-k">质量门控 (Quality Gate)</span><span class="qc-v">所有项目在设计评审（Design Review）阶段必须对照 RCA-01/02/03 逐项确认防线已落位。</span></div>
+<div class="qc-item qc-red"><span class="qc-k">🛑 合规与工程红线 (Boundary)</span><span class="qc-v">严禁将确定性异常处理交给大模型；严禁未做版本隔离直接构建 RAG；严禁将核心业务规则锁定在闭源第三方插件平台。</span></div>
+</div>
+</div>
+<div class="chapter-body" data-ch="m11">
+<p>2026 年底行业数据显示，智能体已占企业级输出 Token 的 <strong>76%</strong>（制造业达 <strong>82%</strong>），预计 2027 年将有 <strong>20%–30%</strong> 的企业 AI 预算投向沙箱、评测与权限审计等「信任基础设施」。与此同时，大量缺乏工程约束的早期项目发生线上停摆。新员工必须熟记以下三起典型生产事故的根因分析（RCA）。</p>
+<div class="fig-box">
+<svg aria-label="三起典型生产停摆事故根因分析与组织防线图" role="img" viewbox="0 0 780 260">
+<rect fill="#f8fafc" height="248" rx="10" stroke="#cbd5e1" stroke-width="1.2" width="768" x="6" y="6"></rect>
+<text fill="#0f172a" font-size="13" font-weight="800" x="22" y="30">图 6 · 生产事故根因分析（Post-Mortem RCA）与工程/治理双层防线</text>
+<rect fill="#fef2f2" height="102" rx="7" stroke="#fca5a5" stroke-width="1.2" width="236" x="20" y="46"></rect>
+<text fill="#b91c1c" font-size="11.2" font-weight="800" x="32" y="67">RCA-01 · 50万客服 7 日下线</text>
+<text fill="#334155" font-size="10" x="32" y="86">• 故障现象：接口返回空值，模型虚构退款单号</text>
+<text fill="#334155" font-size="10" x="32" y="103">• 业务影响：周复现 17 次，日处理 2000→&lt;50</text>
+<text fill="#b91c1c" font-size="10" font-weight="700" x="32" y="121">根因：异常处理未下沉至确定性代码轨</text>
+<text fill="#475569" font-size="9.8" x="32" y="138">修复：Null 校验硬编码拦截并转人工队列</text>
+<rect fill="#fef2f2" height="102" rx="7" stroke="#fca5a5" stroke-width="1.2" width="236" x="272" y="46"></rect>
+<text fill="#b91c1c" font-size="11.2" font-weight="800" x="284" y="67">RCA-02 · 80万项目 6 个月停滞</text>
+<text fill="#334155" font-size="10" x="284" y="86">• 投入构成：40万 RAG + 30万调优 + 10万算力</text>
+<text fill="#334155" font-size="10" x="284" y="103">• 故障现象：新旧型号、两年制度与三部门口径混杂</text>
+<text fill="#b91c1c" font-size="10" font-weight="700" x="284" y="121">根因：数据版本漂移，缺乏语义治理与 TTL</text>
+<text fill="#475569" font-size="9.8" x="284" y="138">修复：强制版本标注、生效期核验与停用隔离</text>
+<rect fill="#fef2f2" height="102" rx="7" stroke="#fca5a5" stroke-width="1.2" width="236" x="524" y="46"></rect>
+<text fill="#b91c1c" font-size="11.2" font-weight="800" x="536" y="67">RCA-03 · 3万小微应用资产归零</text>
+<text fill="#334155" font-size="10" x="536" y="86">• 故障现象：业务逻辑深度绑定单一闭源平台插件</text>
+<text fill="#334155" font-size="10" x="536" y="103">• 业务影响：第三方平台下线功能后全量不可用</text>
+<text fill="#b91c1c" font-size="10" font-weight="700" x="536" y="121">根因：供应商锁定（Vendor Lock-in）</text>
+<text fill="#475569" font-size="9.8" x="536" y="138">修复：规则表、代码与评测集明文本地/私有库托管</text>
+<rect fill="#f0fdfa" height="80" rx="8" stroke="#0f766e" stroke-width="1.2" width="740" x="20" y="162"></rect>
+<text fill="#0f766e" font-size="11.5" font-weight="800" x="34" y="183">组织级治理四项制度条件（保障试点向规模化演进）</text>
+<text fill="#0f172a" font-size="10.4" x="34" y="203">① 权责明确（Rule A：原岗位继续担责；Rule B：岗位取消由批准投产方担责；签字人须具备相应审核能力）</text>
+<text fill="#0f172a" font-size="10.4" x="34" y="220">② 资产入库考核（将规则、语料与评测集沉淀纳入验收与绩效指标，以「同类次单成本降幅」度量复用健康度）</text>
+<text fill="#0f172a" font-size="10.4" x="34" y="236">③ 立项准入审查（Q0 四项表强制化）   ④ 三角色协同编组（按「问题定义 / 工程接入 / 质量验收」能力面配置小组）</text>
+</svg>
+<div class="fig-cap"><span>图 6 · 三起典型生产停摆事故 RCA 与组织级四项治理防线</span><span>设计评审必查反例清单</span></div></div>
+<div class="sec-h"><span>11.1 组织采纳障碍分析</span><h2>解决一线员工「隐性使用、拒绝共建」的制度设计</h2></div>
+<p>在企业实施中，常见现象是一线骨干私下使用 AI 工具提效，却拒绝将核心业务规则沉淀为公共 Skill。其深层原因是<strong>激励结构错配</strong>（员工担忧经验固化后导致岗位替代）。单纯依靠技术宣导无法解决该问题，需协助客户管理层引入两项制度抓手：</p>
+<div class="rule-list">
+<div class="rule-item"><b>抓手 01 · 资产沉淀纳入绩效与验收</b>：将业务规则库、脏数据评测集与异常处理 SOP 的贡献度纳入项目验收与岗位绩效考核，并将「同类次场景实施成本降幅」作为部门数字化健康度指标，使经验沉淀者转化为内部数字资产维护者。</div>
+<div class="rule-item"><b>抓手 02 · 按三类能力面重构项目小组</b>：避免在传统岗位上机械叠加 AI 工具，而是按「<strong>问题定义（业务确权）/ 工程接入（代码与系统集成）/ 质量验收（回归测试与复核）</strong>」三类能力面组建跨职能小组。</div>
+</div>
+<div class="sec-h"><span>11.2 区域与行业市场实施模式分型</span><h2>按客户体量与预算结构匹配差异化交付载体</h2></div>
+<div class="tbl-wrap"><table>
+<thead><tr><th>客户分型</th><th>典型架构与预算来源</th><th>公开参考样本（原始报道口径）</th><th>团队工程切入策略</th></tr></thead>
+<tbody>
+<tr><td><strong>大型链主企业</strong></td><td>行业专有模型 + 自建中台</td><td>滨州魏桥：272 台电解槽、万锭用工 10 人、质检不良率 −33%</td><td>不承接总包，可切入细分语义建模或独立第三方 G1 评测服务</td></tr>
+<tr><td><strong>县域中小制造</strong></td><td>政企共建工业集群平台，标准件接入（产业政策预算）</td><td>山东安丘：县域工业智能体集群，齐套率 50%→90%、效率预估 +20%–30%</td><td><strong>主力方向 ①</strong>：输出可复用的 Tier 2 轻量契约标准件与集群运维</td></tr>
+<tr><td><strong>县域商贸小微</strong></td><td>轻量化智能体工具包 + 内部人员赋能（经营刚性支出）</td><td>广东龙川 / 江苏高邮：小微创客与单人团队工具包模式</td><td><strong>主力方向 ②</strong>：交付 L2 轻量工具 + L3 标准化操作手册与知识转移</td></tr>
+<tr><td><strong>农业与空间基座</strong></td><td>区域 AI 基座 + 遥感/GIS 专有模型</td><td>广西江州：40 万亩数字化，核算周期由「千人 5 月」压至「20 人 1 月」</td><td><strong>技术壁垒方向</strong>：结合 GIS/遥感与低空无人机四条垂直管线深化交付</td></tr>
+</tbody>
+</table></div>
+</div>
+</section>
+<section class="page chapter-page" data-ch-id="m12" data-page="12" data-tags="新员工上岗 速查清单 场景决策器 现场应答 异常处理" data-title="新员工上岗速查清单与场景架构决策器" data-vol="篇五 · 工程案例库与生产事故复盘" id="page-12">
+<div class="ch-masthead">
+<span class="ch-vol">篇五 · 工程案例库与生产事故复盘</span>
+<span class="ch-layer">上岗速查 · 适用：新员工首周 · 约 5 分钟</span>
+</div>
+<h1 class="ch-title"><span class="ch-num">M12</span>新员工上岗速查清单与场景架构决策器</h1>
+<p class="ch-subtitle">新入职人员首周实操演练路径、常见现场问题标准应答及 4 类典型场景架构路由模拟</p>
+<div class="ch-tags"><span class="ch-tag" onclick="openSearchWith('新员工上岗')">#新员工上岗</span><span class="ch-tag" onclick="openSearchWith('速查清单')">#速查清单</span><span class="ch-tag" onclick="openSearchWith('场景决策器')">#场景决策器</span><span class="ch-tag" onclick="openSearchWith('现场应答')">#现场应答</span><span class="ch-tag" onclick="openSearchWith('异常处理')">#异常处理</span></div>
+<div class="quick-card">
+<div class="qc-head">📋 模块工程摘要卡 · Quick Reference</div>
+<div class="qc-grid">
+<div class="qc-item"><span class="qc-k">工程定义 (Definition)</span><span class="qc-v">将全手册 11 个模块的工程原则浓缩为新员工首周上岗必做清单与高频现场决策路由，支持开会或评审前 30 秒快速查阅。</span></div>
+<div class="qc-item"><span class="qc-k">标准输入/输出 (I/O)</span><span class="qc-v">输入：具体客户诉求或现场突发问题 → 输出：标准工程评估步骤、架构路由与风险阻断动作。</span></div>
+<div class="qc-item"><span class="qc-k">质量门控 (Quality Gate)</span><span class="qc-v">新员工独立进场前，须基于脱敏沙箱独立跑通 1 次「IPO 拆解 → rules.csv → 90 天校验器 → 20 题判卷」全流程演练。</span></div>
+<div class="qc-item qc-red"><span class="qc-k">🛑 合规与工程红线 (Boundary)</span><span class="qc-v">现场遇到超出当前技术验证边界或未授权的商务承诺请求时，一律遵循「记录需求 → 会后评估 → 书面回复」规程，严禁当场口头承诺。</span></div>
+</div>
+</div>
+<div class="chapter-body" data-ch="m12">
+<p>新入职的 FDE、架构师与交付工程师在正式参与客户项目前，请按本模块完成首周实操通关，并在日常项目中随时调用下方的场景架构决策器与现场应答表。</p>
+<div class="sec-h"><span>12.1 新员工首周上岗 5 项实操清单</span><h2>从阅读规范到动手复现的最小闭环</h2></div>
+<div class="rule-list">
+<div class="rule-item"><b>Day 1 · 熟悉质量门控与红线</b>：精读 M01、M02 与 M07，熟练使用 M01 中的「立项 Go/No-Go 准入评估器」，能准确识别触发前置否决门的项目特征。</div>
+<div class="rule-item"><b>Day 2 · 演练岗位 IPO 建模</b>：对照 M10 曜海跨境样板，任选一个熟悉业务流程，完成 5 个岗位的 Input / Logic / Output 拆解与四态标定，写出至少 2 项排除自动化的合理边界。</div>
+<div class="rule-item"><b>Day 3 · 编写规范 `rules.csv` 与输出 Schema</b>：对照 M04 与 P-01 样本，编写含 10 条生效规则与 2 条停用规则（<code>retired</code>）的 CSV 文件，确保每条规则具备 <code>basis</code> 与抓取日期。</div>
+<div class="rule-item"><b>Day 4 · 实现 90 天 TTL 熔断与空值兜底</b>：对照 M05 与 M06，编写 Python 校验器，注入过期快照、缺字段与 <code>null</code> 返回值测试用例，验证 100% 阻断或兜底拦截。</div>
+<div class="rule-item"><b>Day 5 · 模拟 G3 异组盲测</b>：将代码、规则表与 1 页纸 Runbook 交给另一名同事，在零口头协助下观察对方能否在 30 分钟内独立运行并跑通 20 题测试集。</div>
+</div>
+<div class="sec-h"><span>12.2 交互式场景架构决策器</span><h2>点选 4 类常见项目场景，查看标准工程路由与阻断策略</h2></div>
+<div class="sim-box">
+<div class="sim-tabs" role="tablist">
+<button class="sim-tab active" data-sim="s1" onclick="switchSim('s1')">场景 1 · 要求建设大而全 AI 平台</button>
+<button class="sim-tab" data-sim="s2" onclick="switchSim('s2')">场景 2 · 单场景客户询问团队培训</button>
+<button class="sim-tab" data-sim="s3" onclick="switchSim('s3')">场景 3 · 客户压缩预算与单价</button>
+<button class="sim-tab" data-sim="s4" onclick="switchSim('s4')">场景 4 · 源系统数据缺失严重</button>
+</div>
+<div class="sim-panel active" id="sim-s1">
+<div class="sim-meta"><b>决策路由</b>：需求收敛（M03）+ 架构三档定级（M02）</div>
+<p><strong>标准动作</strong>：① 剥离“平台/大屏”方案外壳，下沉至具体岗位执行 IPO 拆解；② 依据本体税不等式评估投入产出比，收敛为 1 个高确定性 Tier 2 单点试点；③ 要求客户提供 30 条真实历史错例，并签署 1 页纸《首期语义规格冻结书》后再报价。</p>
+<p class="sim-brake">🛑 <strong>工程阻断</strong>：严禁在未核验真实脏数据与未明确签字验收人前，签署固定总价的跨部门大平台合同。</p>
+</div>
+<div class="sim-panel" id="sim-s2">
+<div class="sim-meta"><b>决策路由</b>：客户 A/B 分层（M07）+ 知识转移条件（M08）</div>
+<p><strong>标准动作</strong>：① 核实客户是否存在 2 个以上待开发业务场景及具体接管人员姓名/职务；② 若为 A 类单场景客户，建议仅采购 L2 项目制交付 + 基础维护包；③ 若为 B 类客户且首期两周内有人提出 ≥3 条有效 Bad Case，再按标准报价启动 L3 知识转移包或 0 号 ITBP 驻场。</p>
+<p class="sim-brake">🛑 <strong>工程阻断</strong>：不向缺乏第二应用场景的 A 类客户推销 L3 移交包；不承接脱离真实项目的纯理论扫盲培训。</p>
+</div>
+<div class="sim-panel" id="sim-s3">
+<div class="sim-meta"><b>决策路由</b>：范围与工时边界管理（M07）</div>
+<p><strong>标准动作</strong>：① 公开标准工时基准（单点工具 50–58h，顾问档 8–12h/月）；② 当客户预算受限时，通过<strong>缩减首期交付范围或减少月度工时配额</strong>对齐预算，保持单位小时费率与质量门控标准不变。</p>
+<p class="sim-brake">🛑 <strong>工程阻断</strong>：绝不通过降低单价或省去 G1 回归测试、90 天校验器等核心 QA 环节来换取签约。</p>
+</div>
+<div class="sim-panel" id="sim-s4">
+<div class="sim-meta"><b>决策路由</b>：封闭世界校验与兜底架构（M06 / M09 P-01）</div>
+<p><strong>标准动作</strong>：① 将数据完整性检查下沉至确定性代码轨前置执行；② 对缺失关键判定字段的单据，直接输出 <code>FALLBACK_MISSING_FIELD</code> 状态码与缺项清单交由人工补录；③ 在《已知限制清单》中书面载明源数据治理责任归属，并统计兜底率向客户反馈源系统改造优先级。</p>
+<p class="sim-brake">🛑 <strong>工程阻断</strong>：严禁让大模型在缺失关键字段时自行推断补全，防止引发 RCA-01 同类生产事故。</p>
+</div>
+</div>
+<div class="sec-h"><span>12.3 高频现场问题标准应答表</span><h2>团队统一对外工程口径</h2></div>
+<div class="tbl-wrap"><table>
+<thead><tr><th>客户/现场提问</th><th>标准工程应答口径</th></tr></thead>
+<tbody>
+<tr><td>“能否直接承诺上线后达到 99% 准确率或替代 N 名员工？”</td><td>“系统精度强依赖源数据质量与规则完备度。我们在获得脱敏历史脏数据并跑完 20 题 G1 基准评测后，会给出实测通过率与人工复核率，不签署未经实测的保底承诺。”</td></tr>
+<tr><td>“如果负责对接的员工离职，系统是不是就废了？”</td><td>“我们的交付物包含 D1–D5 全套明文资产（规则表、代码、评测集与 Runbook），且 L3 移交尾款绑定 G3 换人盲测验收，确保运维能力沉淀在组织文档与代码中而非个人身上。”</td></tr>
+<tr><td>“能否帮我们顺便招一个全职 AI 负责人 / ITBP？”</td><td>“我们可基于实际业务场景为您输出岗位能力画像、笔面试题库并协助技术面把关，但不承接招聘渠道与到岗承诺。”</td></tr>
+</tbody>
+</table></div>
+</div>
+</section>
+</main>
+<nav class="bottom-bar">
+<button class="nav-btn" id="btn-prev" onclick="stepPage(-1)">◀ 上一模块</button>
+<div class="prog-wrap">
+<div class="prog-text" id="prog-text">首页 · 培训手册总览</div>
+<div class="prog-track"><div class="prog-fill" id="prog-fill"></div></div>
+</div>
+<button class="nav-btn" id="btn-next" onclick="stepPage(1)">下一模块 ▶</button>
+</nav>
+<div class="backdrop" id="backdrop" onclick="closeAllDrawers()"></div>
+<aside class="drawer drawer-left" id="drawer-toc">
+<div class="drawer-head">
+<h3>📚 培训手册目录（5 篇 · 12 模块）</h3>
+<button class="drawer-close" onclick="closeDrawer('toc')">✕</button>
+</div>
+<div class="drawer-body">
+<button class="toc-item active" data-page="0" onclick="goPage(0);closeDrawer('toc')">
+<span class="toc-num">HOME</span>
+<span class="toc-main"><span class="toc-t">首页 · 工程培训手册总览</span><span class="toc-sub">全局检索 · 快捷场景入口</span></span>
+</button>
+<div class="toc-vol">篇一 · 项目治理与立项准入</div>
+<button class="toc-item" data-page="1" onclick="goPage(1);closeDrawer('toc')"><span class="toc-num">M01</span><span class="toc-main"><span class="toc-t">FDE 工程角色定义与项目全生命周期（SDLC）</span><span class="toc-sub">角色与生命周期 · 适用：全员新员工 · 6 分钟</span></span></button>
+<button class="toc-item" data-page="2" onclick="goPage(2);closeDrawer('toc')"><span class="toc-num">M02</span><span class="toc-main"><span class="toc-t">架构三档选型矩阵与「本体税」量化评估</span><span class="toc-sub">架构定级 · 适用：架构师 / 项目经理 · 5 分钟</span></span></button>
+<div class="toc-vol">篇二 · 需求分析与语义建模</div>
+<button class="toc-item" data-page="3" onclick="goPage(3);closeDrawer('toc')"><span class="toc-num">M03</span><span class="toc-main"><span class="toc-t">需求工程：岗位级 IPO 建模与双路径收敛</span><span class="toc-sub">需求工程 · 适用：架构师 / 业务分析师 · 5 分钟</span></span></button>
+<button class="toc-item" data-page="4" onclick="goPage(4);closeDrawer('toc')"><span class="toc-num">M04</span><span class="toc-main"><span class="toc-t">业务语义工程：六要素本体与轻量契约四件套</span><span class="toc-sub">语义建模 · 适用：架构师 / 后端工程师 · 6 分钟</span></span></button>
+<div class="toc-vol">篇三 · 系统架构与工程实现</div>
+<button class="toc-item" data-page="5" onclick="goPage(5);closeDrawer('toc')"><span class="toc-num">M05</span><span class="toc-main"><span class="toc-t">混合系统架构：80/20 双轨设计与规则固化机制</span><span class="toc-sub">系统架构 · 适用：架构师 / 开发工程师 · 6 分钟</span></span></button>
+<button class="toc-item" data-page="6" onclick="goPage(6);closeDrawer('toc')"><span class="toc-num">M06</span><span class="toc-main"><span class="toc-t">质量保障（QA）：90 天快照熔断与 G1 自动化验收</span><span class="toc-sub">测试与质量保障 · 适用：QA / 交付工程师 · 6 分钟</span></span></button>
+<div class="toc-vol">篇四 · 交付管理、运维移交与商业规范</div>
+<button class="toc-item" data-page="7" onclick="goPage(7);closeDrawer('toc')"><span class="toc-num">M07</span><span class="toc-main"><span class="toc-t">客户分层、效能度量、分级定价与合同风险条款</span><span class="toc-sub">项目管理与商务 · 适用：项目经理 / 架构师 · 6 分钟</span></span></button>
+<button class="toc-item" data-page="8" onclick="goPage(8);closeDrawer('toc')"><span class="toc-num">M08</span><span class="toc-main"><span class="toc-t">八步实施 SOP、知识转移（KT）与 G3 盲测移交</span><span class="toc-sub">实施 SOP 与移交 · 适用：交付工程师 / 项目经理 · 5 分钟</span></span></button>
+<div class="toc-vol">篇五 · 工程案例库与生产事故复盘</div>
+<button class="toc-item" data-page="9" onclick="goPage(9);closeDrawer('toc')"><span class="toc-num">M09</span><span class="toc-main"><span class="toc-t">一线交付实证台账（P-01 / P-02 / P-03 / P-08）</span><span class="toc-sub">工程实证 · 适用：全员新员工 · 6 分钟</span></span></button>
+<button class="toc-item" data-page="10" onclick="goPage(10);closeDrawer('toc')"><span class="toc-num">M10</span><span class="toc-main"><span class="toc-t">岗位 IPO 诊断样板：曜海跨境（32 人脱敏组织）</span><span class="toc-sub">需求诊断样板 · 适用：业务分析师 / 架构师 · 6 分钟</span></span></button>
+<button class="toc-item" data-page="11" onclick="goPage(11);closeDrawer('toc')"><span class="toc-num">M11</span><span class="toc-main"><span class="toc-t">生产事故根因分析（RCA）与组织治理规范</span><span class="toc-sub">事故复盘与治理 · 适用：全员新员工 · 5 分钟</span></span></button>
+<button class="toc-item" data-page="12" onclick="goPage(12);closeDrawer('toc')"><span class="toc-num">M12</span><span class="toc-main"><span class="toc-t">新员工上岗速查清单与场景架构决策器</span><span class="toc-sub">上岗速查 · 适用：新员工首周 · 5 分钟</span></span></button>
+</div>
+</aside>
+<aside class="drawer drawer-right" id="drawer-notes">
+<div class="drawer-head">
+<h3>📑 个人学习笔记与批注</h3>
+<button class="drawer-close" onclick="closeDrawer('notes')">✕</button>
+</div>
+<div class="drawer-body" id="notes-list"></div>
+<div class="drawer-foot">
+<button class="tb-btn active" onclick="copyNotesMd()" style="flex:1;justify-content:center">📋 复制 MD</button>
+<button class="tb-btn" onclick="downloadNotesMd()" style="flex:1;justify-content:center">📥 导出 .md</button>
+<button class="tb-btn" onclick="openConfirmClear()" title="清空全部批注">🗑️</button>
+</div>
+</aside>
+<div class="modal-wrap" id="search-modal" onclick="if(event.target===this) closeSearch()">
+<div class="search-modal">
+<div class="sm-top">
+<input id="sm-input" oninput="doSearch(this.value)" placeholder="支持空格分词与术语同义词检索（如：TTL、G1、IPO、RCA、报价…）" type="search"/>
+<button class="drawer-close" onclick="closeSearch()">✕</button>
+</div>
+<div class="sm-chips"><button class="q-chip" onclick="runQuickSearch('准入 Q0 否决门')">🧭 立项准入与否决门</button><button class="q-chip" onclick="runQuickSearch('三档 本体税 轻量契约')">📐 架构三档与本体税</button><button class="q-chip" onclick="runQuickSearch('IPO 四态 曜海跨境')">📋 岗位 IPO 建模</button><button class="q-chip" onclick="runQuickSearch('确定性 代码轨 推理轨')">⚖️ 80/20 混合架构</button><button class="q-chip" onclick="runQuickSearch('90天 TTL G1 20题')">⏱️ 90天 TTL 与 G1</button><button class="q-chip" onclick="runQuickSearch('D1-D5 盲测 知识转移')">📦 D1–D5 与 G3 盲测</button><button class="q-chip" onclick="runQuickSearch('计费 报价 合同')">💰 计费模型与合同条款</button><button class="q-chip" onclick="runQuickSearch('红线 阻断 禁止')">🛑 十二条工程红线</button><button class="q-chip" onclick="runQuickSearch('P-01 P-02 54.0')">🔍 实证台账 P-01/02</button><button class="q-chip" onclick="runQuickSearch('RCA 50万 80万')">💥 生产事故 RCA</button></div>
+<div class="sm-meta"><span id="sm-count">输入关键词或点击上方高频模块标签</span><span>快捷键：/ 打开 · Esc 关闭</span></div>
+<div class="sm-results" id="sm-results">
+<div class="sr-empty">可输入任意软件工程术语或点击上方标签快速定位条款与实证</div>
+</div>
+</div>
+</div>
+<div id="anno-dock">
+<button class="swatch" onclick="applyHighlight('hl-yellow')" onmousedown="event.preventDefault()" style="background:#fde047" title="荧光黄"></button>
+<button class="swatch" onclick="applyHighlight('hl-green')" onmousedown="event.preventDefault()" style="background:#86efac" title="薄荷绿"></button>
+<button class="swatch" onclick="applyHighlight('hl-blue')" onmousedown="event.preventDefault()" style="background:#93c5fd" title="天空蓝"></button>
+<button class="swatch" onclick="applyHighlight('hl-pink')" onmousedown="event.preventDefault()" style="background:#f9a8d4" title="粉红"></button>
+<button class="swatch" onclick="applyHighlight('hl-wave')" onmousedown="event.preventDefault()" style="background:#fff;color:#dc2626;font-weight:900" title="重点波浪线">〜</button>
+<button class="dock-btn primary" onclick="openNoteDialog()" onmousedown="event.preventDefault()">✍️ 添加批注</button>
+<button class="dock-btn" onclick="hideDock()" onmousedown="event.preventDefault()">取消</button>
+</div>
+<div class="modal-wrap" id="note-modal" onclick="if(event.target===this) closeNoteDialog()">
+<div class="dialog-box">
+<h4>✍️ 记录培训笔记 / 项目实操批注</h4>
+<div class="dialog-quote" id="note-quote-preview"></div>
+<textarea id="note-textarea" placeholder="记录项目疑问、代码实现要点或评审待办事项…"></textarea>
+<div class="dialog-actions">
+<button class="tb-btn" onclick="closeNoteDialog()">取消</button>
+<button class="tb-btn active" onclick="saveNoteFromDialog()">保存</button>
+</div>
+</div>
+</div>
+<div class="modal-wrap" id="confirm-modal" onclick="if(event.target===this) closeConfirmClear()">
+<div class="dialog-box">
+<h4>⚠️ 确认清空全部划线与笔记？</h4>
+<p style="font-size:13px;color:var(--ink-2);margin-bottom:13px;">清空后将还原正文排版并删除当前浏览器本地存储的所有批注，建议先导出 Markdown 备份。</p>
+<div class="dialog-actions">
+<button class="tb-btn" onclick="closeConfirmClear()">取消</button>
+<button class="tb-btn active" onclick="clearAllNotes()">确认清空</button>
+</div>
+</div>
+</div>
+<div id="toast"></div>
+<script>
+(function() {
+  const STORAGE_KEY = 'fde_training_manual_v4_state';
+  const CHAPTER_META = [{"page": 1, "id": "m01", "num": "M01", "title": "FDE 工程角色定义与项目全生命周期（SDLC）", "vol": "篇一 · 项目治理与立项准入", "layer": "角色与生命周期 · 适用：全员新员工", "tags": ["SDLC", "角色定义", "G1-G3门控", "责任规则", "立项评估器", "30/60/90天"]}, {"page": 2, "id": "m02", "num": "M02", "title": "架构三档选型矩阵与「本体税」量化评估", "vol": "篇一 · 项目治理与立项准入", "layer": "架构定级 · 适用：架构师 / 项目经理", "tags": ["三档选型", "轻量契约", "重本体", "本体税", "前置否决门", "Q0自检"]}, {"page": 3, "id": "m03", "num": "M03", "title": "需求工程：岗位级 IPO 建模与双路径收敛", "vol": "篇二 · 需求分析与语义建模", "layer": "需求工程 · 适用：架构师 / 业务分析师", "tags": ["需求工程", "IPO建模", "四态状态机", "双路径收敛", "减法剔除", "规格冻结"]}, {"page": 4, "id": "m04", "num": "M04", "title": "业务语义工程：六要素本体与轻量契约四件套", "vol": "篇二 · 需求分析与语义建模", "layer": "语义建模 · 适用：架构师 / 后端工程师", "tags": ["六要素本体", "轻量契约四件套", "rules.csv", "OUT-001", "数据契约", "资产所有权"]}, {"page": 5, "id": "m05", "num": "M05", "title": "混合系统架构：80/20 双轨设计与规则固化机制", "vol": "篇三 · 系统架构与工程实现", "layer": "系统架构 · 适用：架构师 / 开发工程师", "tags": ["80/20双轨", "确定性代码轨", "概率推理轨", "固化单向阀", "隔离沙箱", "15-30分钟切片"]}, {"page": 6, "id": "m06", "num": "M06", "title": "质量保障（QA）：90 天快照熔断与 G1 自动化验收", "vol": "篇三 · 系统架构与工程实现", "layer": "测试与质量保障 · 适用：QA / 交付工程师", "tags": ["QA测试", "90天TTL熔断", "封闭世界校验", "G1验收", "20题基准集", "兜底率"]}, {"page": 7, "id": "m07", "num": "M07", "title": "客户分层、效能度量、分级定价与合同风险条款", "vol": "篇四 · 交付管理、运维移交与商业规范", "layer": "项目管理与商务 · 适用：项目经理 / 架构师", "tags": ["客户分层", "四维效能度量", "三套计费模型", "十二条红线", "合同五条款", "报价"]}, {"page": 8, "id": "m08", "num": "M08", "title": "八步实施 SOP、知识转移（KT）与 G3 盲测移交", "vol": "篇四 · 交付管理、运维移交与商业规范", "layer": "实施 SOP 与移交 · 适用：交付工程师 / 项目经理", "tags": ["八步SOP", "D1-D5交付包", "知识转移KT", "G3盲测", "0号ITBP退出", "种子识别"]}, {"page": 9, "id": "m09", "num": "M09", "title": "一线交付实证台账（P-01 / P-02 / P-03 / P-08）", "vol": "篇五 · 工程案例库与生产事故复盘", "layer": "工程实证 · 适用：全员新员工", "tags": ["P-01跨境索赔", "P-02食品标签", "P-03餐饮工作台", "P-08模型训练", "工时基准", "双栏评审"]}, {"page": 10, "id": "m10", "num": "M10", "title": "岗位 IPO 诊断样板：曜海跨境（32 人脱敏组织）", "vol": "篇五 · 工程案例库与生产事故复盘", "layer": "需求诊断样板 · 适用：业务分析师 / 架构师", "tags": ["曜海跨境", "IPO诊断样板", "四态筛选", "试点候选", "排除自动化", "跨境电商"]}, {"page": 11, "id": "m11", "num": "M11", "title": "生产事故根因分析（RCA）与组织治理规范", "vol": "篇五 · 工程案例库与生产事故复盘", "layer": "事故复盘与治理 · 适用：全员新员工", "tags": ["事故RCA", "50万客服", "80万停滞", "供应商锁定", "组织治理", "区域市场分型"]}, {"page": 12, "id": "m12", "num": "M12", "title": "新员工上岗速查清单与场景架构决策器", "vol": "篇五 · 工程案例库与生产事故复盘", "layer": "上岗速查 · 适用：新员工首周", "tags": ["新员工上岗", "速查清单", "场景决策器", "现场应答", "异常处理"]}];
+  const SYNONYMS = {"立项": ["准入", "Q0", "否决门", "Go", "规格冻结"], "报价": ["计费", "价签", "月费", "年费", "首付", "预算"], "架构": ["三档", "双轨", "代码轨", "推理轨", "混合架构", "沙箱"], "契约": ["rules.csv", "校验器", "OUT-001", "轻量契约", "Schema"], "测试": ["QA", "G1", "20题", "回归", "脏数据", "基准集", "TTL"], "熔断": ["90天", "TTL", "快照", "BLOCKED_STALE", "过期"], "幻觉": ["编造", "空值", "null", "兜底", "校验器", "RCA-01"], "移交": ["KT", "知识转移", "D1-D5", "G3", "盲测", "Runbook", "ITBP"], "诊断": ["IPO", "四态", "曜海跨境", "Candidate", "Excluded", "减法"], "案例": ["P-01", "P-02", "P-03", "P-08", "曜海跨境", "恒声", "RCA"], "事故": ["RCA", "停摆", "下线", "50万", "80万", "3万", "供应商锁定"], "责任": ["Rule A", "Rule B", "权责", "审批", "签字", "RACI"], "红线": ["阻断", "禁止", "合同", "否决", "0容忍"], "指标": ["效能", "四维", "Cost", "Latency", "Quality", "Adoption", "复核率", "兜底率"]};
+  const TOTAL_PAGES = CHAPTER_META.length + 1;
+
+  const memStore = {};
+  function safeGet(k) { try { return localStorage.getItem(k); } catch (e) { return memStore[k] || null; } }
+  function safeSet(k, v) { try { localStorage.setItem(k, v); } catch (e) { memStore[k] = v; } }
+
+  let state = { page: 0, theme: 'white', fontSize: 15.5, notes: [], chapterHtml: {} };
+  const originalChapterHtml = {};
+  document.querySelectorAll('.chapter-body').forEach(el => { originalChapterHtml[el.dataset.ch] = el.innerHTML; });
+
+  try {
+    const raw = safeGet(STORAGE_KEY);
+    if (raw) state = Object.assign(state, JSON.parse(raw));
+  } catch (e) {}
+  function persist() { safeSet(STORAGE_KEY, JSON.stringify(state)); }
+
+  let toastTimer = null;
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove('show'), 2100);
+  }
+  window.showToast = showToast;
+
+  if (/MicroMessenger/i.test(navigator.userAgent) && location.protocol === 'file:') {
+    document.getElementById('wx-banner').style.display = 'flex';
+  }
+
+  window.setTheme = function(t) {
+    state.theme = t;
+    document.documentElement.setAttribute('data-theme', t);
+    document.querySelectorAll('.seg-btn').forEach(b => b.classList.toggle('active', b.dataset.t === t));
+    persist();
+  };
+
+  window.adjFont = function(delta) {
+    state.fontSize = Math.max(13, Math.min(20, state.fontSize + delta));
+    document.documentElement.style.setProperty('--font-size', state.fontSize + 'px');
+    persist();
+    showToast('当前字号：' + state.fontSize + 'px');
+  };
+
+  window.goPage = function(idx) {
+    idx = Math.max(0, Math.min(TOTAL_PAGES - 1, idx));
+    state.page = idx;
+    document.querySelectorAll('.page').forEach(p => p.classList.toggle('active', Number(p.dataset.page) === idx));
+    document.querySelectorAll('.toc-item').forEach(b => b.classList.toggle('active', Number(b.dataset.page) === idx));
+    document.getElementById('btn-prev').disabled = (idx === 0);
+    document.getElementById('btn-next').disabled = (idx === TOTAL_PAGES - 1);
+    const pct = Math.round((idx / (TOTAL_PAGES - 1)) * 100);
+    document.getElementById('prog-fill').style.width = pct + '%';
+    if (idx === 0) {
+      document.getElementById('prog-text').textContent = '首页 · 培训手册总览';
+    } else {
+      const m = CHAPTER_META[idx - 1];
+      document.getElementById('prog-text').textContent = m.num + ' · ' + m.title + ' (' + idx + '/' + (TOTAL_PAGES - 1) + ')';
+    }
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    hideDock();
+    persist();
+  };
+  window.stepPage = function(delta) { goPage(state.page + delta); };
+
+  window.openDrawer = function(which) {
+    closeAllDrawers();
+    document.getElementById('backdrop').classList.add('open');
+    document.getElementById('drawer-' + which).classList.add('open');
+    if (which === 'notes') renderNotesList();
+  };
+  window.closeDrawer = function(which) {
+    document.getElementById('drawer-' + which).classList.remove('open');
+    document.getElementById('backdrop').classList.remove('open');
+  };
+  window.closeAllDrawers = function() {
+    document.getElementById('drawer-toc').classList.remove('open');
+    document.getElementById('drawer-notes').classList.remove('open');
+    document.getElementById('backdrop').classList.remove('open');
+  };
+
+  window.switchSim = function(id) {
+    document.querySelectorAll('.sim-tab').forEach(b => b.classList.toggle('active', b.dataset.sim === id));
+    document.querySelectorAll('.sim-panel').forEach(p => p.classList.toggle('active', p.id === 'sim-' + id));
+  };
+
+  window.evalVetoGate = function() {
+    const cbs = Array.from(document.querySelectorAll('#veto-tool .veto-cb'));
+    const map = {};
+    let count = 0;
+    cbs.forEach(cb => { map[cb.dataset.key] = cb.checked; if (cb.checked) count++; });
+    const out = document.getElementById('veto-result');
+    if (!out) return;
+    out.className = 'veto-result';
+    if (count === 0) {
+      out.textContent = '请勾选当前已核实的立项条件，查看工程准入判定结论。';
+      return;
+    }
+    if (!map.owner || !map.site) {
+      out.classList.add('res-stop');
+      out.innerHTML = '🛑 No-Go（触发前置否决门）：缺失「甲方签字验收责任人」或「真实工位与脏数据开放」。禁止进入工程开发阶段，请降级为前期调研或 L1 半日基线评估。';
+    } else if (count === 5) {
+      out.classList.add('res-go');
+      out.innerHTML = '✅ Go（5/5 准入通过）：可启动 Tier 2 轻量语义契约首期项目。请先签署《1 页纸首期语义规格冻结书》，明确 G1 20 题验收标准并安排对接骨干参与后续 KT。';
+    } else {
+      out.classList.add('res-warn');
+      const missing = [];
+      if (!map.semantic) missing.push('补签首期语义规格冻结书与 20 题评测基准');
+      if (!map.roi) missing.push('完成四维效能基线与本体税成本核算');
+      if (!map.handover) missing.push('确认客户侧对接人员（未明确前慎签 L3 移交包）');
+      out.innerHTML = '⚠️ Conditional Go（通过 ' + count + '/5 项）：建议限定为 1–2 周单点试点，开工前须补齐：' + missing.join('；') + '。';
+    }
+  };
+
+  window.filterYaohai = function(status, btn) {
+    document.querySelectorAll('#yaohai-filter-bar .rf-btn').forEach(b => b.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+    document.querySelectorAll('#yaohai-role-list .role-card').forEach(card => {
+      if (status === 'all' || card.dataset.roleStatus === status) card.classList.remove('hidden-rc');
+      else card.classList.add('hidden-rc');
+    });
+  };
+
+  // Search Engine
+  const SEARCH_INDEX = [];
+  function buildSearchIndex() {
+    SEARCH_INDEX.length = 0;
+    document.querySelectorAll('.chapter-page').forEach(sec => {
+      const pageNum = Number(sec.dataset.page);
+      const chTitle = sec.dataset.title;
+      const chNum = CHAPTER_META[pageNum - 1].num;
+      const tags = sec.dataset.tags || '';
+      SEARCH_INDEX.push({ page: pageNum, chNum, chTitle, kind: '模块与标签', text: chTitle + ' ' + tags, el: sec.querySelector('.ch-title') });
+      sec.querySelectorAll('.qc-item').forEach(el => {
+        const txt = el.textContent.replace(/\s+/g, ' ').trim();
+        if (txt) SEARCH_INDEX.push({ page: pageNum, chNum, chTitle, kind: '工程摘要卡', text: txt, el });
+      });
+      sec.querySelectorAll('.chapter-body h2, .chapter-body p, .chapter-body .rule-item, .chapter-body tr, .chapter-body .role-card, .chapter-body .sim-panel').forEach(el => {
+        if (el.tagName === 'P' && (el.closest('.role-card') || el.closest('.sim-panel'))) return;
+        const txt = el.textContent.replace(/\s+/g, ' ').trim();
+        if (txt.length < 4) return;
+        let kind = '正文规范';
+        if (el.tagName === 'H2') kind = '小节标题';
+        else if (el.classList.contains('rule-item')) kind = '工程规范 / 红线';
+        else if (el.tagName === 'TR') kind = '标准对照表';
+        else if (el.classList.contains('role-card')) kind = '岗位 IPO 卡片';
+        else if (el.classList.contains('sim-panel')) kind = '场景决策路由';
+        SEARCH_INDEX.push({ page: pageNum, chNum, chTitle, kind, text: txt, el });
+      });
+    });
+  }
+  buildSearchIndex();
+
+  function expandTerm(term) {
+    const lower = term.toLowerCase();
+    const out = [lower];
+    Object.keys(SYNONYMS).forEach(k => {
+      if (lower.includes(k.toLowerCase()) || k.toLowerCase().includes(lower)) {
+        SYNONYMS[k].forEach(s => out.push(s.toLowerCase()));
+      }
+    });
+    return Array.from(new Set(out));
+  }
+  function escapeReg(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+  function escapeHtml(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+
+  window.openSearch = function() {
+    closeAllDrawers();
+    document.getElementById('search-modal').classList.add('open');
+    setTimeout(() => { const inp = document.getElementById('sm-input'); inp.focus(); inp.select(); }, 40);
+  };
+  window.closeSearch = function() { document.getElementById('search-modal').classList.remove('open'); };
+  window.openSearchWith = function(q) {
+    openSearch();
+    const inp = document.getElementById('sm-input');
+    inp.value = (q || '').trim();
+    doSearch(inp.value);
+  };
+  window.runQuickSearch = function(q) {
+    const inp = document.getElementById('sm-input');
+    inp.value = q;
+    doSearch(q);
+  };
+
+  window.doSearch = function(rawQuery) {
+    const q = (rawQuery || '').trim();
+    const box = document.getElementById('sm-results');
+    const cnt = document.getElementById('sm-count');
+    if (!q) {
+      cnt.textContent = '输入关键词或点击上方高频模块标签';
+      box.innerHTML = '<div class="sr-empty">可输入任意软件工程术语或点击上方标签快速定位条款与实证</div>';
+      return;
+    }
+    const terms = q.split(/\s+/).filter(Boolean);
+    const expandedGroups = terms.map(t => expandTerm(t));
+    const hits = [];
+    for (let i = 0; i < SEARCH_INDEX.length; i++) {
+      const item = SEARCH_INDEX[i];
+      const low = item.text.toLowerCase();
+      let score = 0, ok = true;
+      for (const grp of expandedGroups) {
+        let grpHit = false;
+        for (let g = 0; g < grp.length; g++) {
+          if (low.includes(grp[g])) { grpHit = true; score += (g === 0 ? 10 : 4); break; }
+        }
+        if (!grpHit) { ok = false; break; }
+      }
+      if (ok) {
+        if (item.kind === '工程摘要卡' || item.kind === '模块与标签') score += 5;
+        if (item.kind === '工程规范 / 红线' || item.kind === '标准对照表') score += 3;
+        hits.push({ item, score, idx: i });
+      }
+    }
+    hits.sort((a, b) => b.score - a.score);
+    const topHits = hits.slice(0, 40);
+    cnt.textContent = '找到 ' + hits.length + ' 处匹配' + (hits.length > 40 ? '（展示前 40 条）' : '');
+    if (!topHits.length) {
+      box.innerHTML = '<div class="sr-empty">未找到与「' + escapeHtml(q) + '」匹配的内容，请换用简短工程词（如：TTL、G1、IPO、RCA、计费）</div>';
+      return;
+    }
+    const hlTokens = Array.from(new Set(expandedGroups.flat())).sort((a, b) => b.length - a.length).slice(0, 12);
+    const hlRe = new RegExp('(' + hlTokens.map(escapeReg).join('|') + ')', 'gi');
+    box.innerHTML = topHits.map(h => {
+      const it = h.item;
+      let snippet = it.text;
+      if (snippet.length > 150) {
+        const mPos = snippet.toLowerCase().search(hlRe);
+        const start = Math.max(0, mPos > 30 ? mPos - 30 : 0);
+        snippet = (start > 0 ? '…' : '') + snippet.slice(start, start + 150) + (start + 150 < it.text.length ? '…' : '');
+      }
+      const safeSnip = escapeHtml(snippet).replace(hlRe, '<mark>$1</mark>');
+      return `<div class="sr-card" onclick="jumpToHit(${h.idx})">
+        <div class="sr-head"><span class="sr-ch">${it.chNum} · ${escapeHtml(it.chTitle)}</span><span class="sr-kind">${it.kind}</span></div>
+        <div class="sr-snip">${safeSnip}</div>
+      </div>`;
+    }).join('');
+  };
+
+  window.jumpToHit = function(indexId) {
+    const item = SEARCH_INDEX[indexId];
+    if (!item) return;
+    closeSearch();
+    goPage(item.page);
+    setTimeout(() => {
+      if (item.el) {
+        item.el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        item.el.classList.remove('locate-flash');
+        void item.el.offsetWidth;
+        item.el.classList.add('locate-flash');
+      }
+    }, 80);
+  };
+
+  // Annotation system
+  let pendingRange = null, pendingText = '', paraMode = false, selDebounce = null;
+  function showDock() { document.getElementById('anno-dock').classList.add('open'); }
+  window.hideDock = function() {
+    document.getElementById('anno-dock').classList.remove('open');
+    pendingRange = null; pendingText = '';
+  };
+  function captureSelection() {
+    if (paraMode) return;
+    const sel = window.getSelection();
+    if (!sel || sel.isCollapsed || sel.rangeCount === 0) return;
+    const txt = sel.toString().trim();
+    if (txt.length < 2) return;
+    const range = sel.getRangeAt(0);
+    const body = range.commonAncestorContainer.nodeType === 1
+      ? range.commonAncestorContainer.closest('.chapter-body')
+      : range.commonAncestorContainer.parentElement?.closest('.chapter-body');
+    if (!body) return;
+    pendingRange = range.cloneRange();
+    pendingText = txt;
+    showDock();
+  }
+  document.addEventListener('selectionchange', () => { clearTimeout(selDebounce); selDebounce = setTimeout(captureSelection, 250); });
+  document.getElementById('reader-shell').addEventListener('mouseup', () => setTimeout(captureSelection, 40));
+  document.getElementById('reader-shell').addEventListener('touchend', () => setTimeout(captureSelection, 120));
+
+  window.toggleParaMode = function() {
+    paraMode = !paraMode;
+    document.body.classList.toggle('para-mode-on', paraMode);
+    document.getElementById('btn-para').classList.toggle('active', paraMode);
+    showToast(paraMode ? '已开启段落批注模式：轻点任意段落添加标记' : '已关闭段落批注模式');
+    if (!paraMode) hideDock();
+  };
+  document.getElementById('reader-shell').addEventListener('click', e => {
+    if (!paraMode) return;
+    const target = e.target.closest('.chapter-body p, .chapter-body .rule-item');
+    if (!target) return;
+    const r = document.createRange();
+    r.selectNodeContents(target);
+    pendingRange = r;
+    pendingText = target.textContent.trim();
+    showDock();
+  });
+
+  function wrapRangeSafe(range, className, noteId, hasNote) {
+    const root = range.commonAncestorContainer.nodeType === 1 ? range.commonAncestorContainer : range.commonAncestorContainer.parentNode;
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+    const nodes = [];
+    let cur;
+    while ((cur = walker.nextNode())) {
+      if (!cur.nodeValue.trim()) continue;
+      if (range.intersectsNode(cur)) nodes.push(cur);
+    }
+    if (!nodes.length) return false;
+    nodes.forEach((node, idx) => {
+      let targetNode = node;
+      if (idx === 0 && node === range.startContainer && range.startOffset > 0) targetNode = node.splitText(range.startOffset);
+      if (idx === nodes.length - 1 && node === range.endContainer) {
+        const endOff = (idx === 0 && node === range.startContainer) ? range.endOffset - range.startOffset : range.endOffset;
+        if (endOff > 0 && endOff < targetNode.nodeValue.length) targetNode.splitText(endOff);
+      }
+      const mark = document.createElement('mark');
+      mark.className = 'ebook-mark ' + className + (hasNote && idx === nodes.length - 1 ? ' has-note' : '');
+      mark.dataset.noteId = noteId;
+      targetNode.parentNode.insertBefore(mark, targetNode);
+      mark.appendChild(targetNode);
+    });
+    return true;
+  }
+  function saveCurrentChapterSnapshot(chId) {
+    const body = document.querySelector(`.chapter-body[data-ch="${chId}"]`);
+    if (body) state.chapterHtml[chId] = body.innerHTML;
+  }
+  window.applyHighlight = function(cls, noteText) {
+    if (!pendingRange || !pendingText) return;
+    const activeSec = document.querySelector('.page.active');
+    if (!activeSec || !activeSec.dataset.chId) return;
+    const chId = activeSec.dataset.chId, chTitle = activeSec.dataset.title, pageNum = Number(activeSec.dataset.page);
+    const noteId = 'n_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
+    if (wrapRangeSafe(pendingRange, cls, noteId, Boolean(noteText))) {
+      state.notes.unshift({ id: noteId, page: pageNum, chId, chTitle, quote: pendingText.slice(0, 180), note: noteText || '', style: cls, time: new Date().toLocaleString('zh-CN', { hour12: false }) });
+      saveCurrentChapterSnapshot(chId);
+      persist();
+      updateNoteCount();
+      try { window.getSelection().removeAllRanges(); } catch (e) {}
+      showToast(noteText ? '已保存批注' : '已添加高亮标记');
+    }
+    hideDock();
+  };
+  window.openNoteDialog = function() {
+    if (!pendingRange || !pendingText) return;
+    document.getElementById('note-quote-preview').textContent = pendingText.slice(0, 200);
+    document.getElementById('note-textarea').value = '';
+    document.getElementById('note-modal').classList.add('open');
+    setTimeout(() => document.getElementById('note-textarea').focus(), 40);
+  };
+  window.closeNoteDialog = function() { document.getElementById('note-modal').classList.remove('open'); };
+  window.saveNoteFromDialog = function() {
+    const txt = document.getElementById('note-textarea').value.trim();
+    closeNoteDialog();
+    applyHighlight('hl-yellow', txt || '重点标记');
+  };
+  function updateNoteCount() { document.getElementById('note-count').textContent = state.notes.length; }
+  function renderNotesList() {
+    const box = document.getElementById('notes-list');
+    if (!state.notes.length) {
+      box.innerHTML = '<div class="sr-empty">暂无笔记。在正文中划选文字，或开启顶部「✏️ 批注」轻点段落即可添加。</div>';
+      return;
+    }
+    box.innerHTML = state.notes.map(n => `
+      <div class="note-card">
+        <div class="nc-quote">${escapeHtml(n.quote)}</div>
+        ${n.note ? `<div class="nc-text">📝 ${escapeHtml(n.note)}</div>` : ''}
+        <div class="nc-foot">
+          <span>${escapeHtml(n.chTitle.slice(0, 14))}…</span>
+          <div class="nc-ops">
+            <button onclick="locateNote('${n.id}', ${n.page})">定位</button>
+            <button onclick="deleteNote('${n.id}')">删除</button>
+          </div>
+        </div>
+      </div>`).join('');
+  }
+  window.locateNote = function(noteId, pageNum) {
+    closeDrawer('notes'); goPage(pageNum);
+    setTimeout(() => {
+      const mk = document.querySelector(`mark[data-note-id="${noteId}"]`);
+      if (mk) { mk.scrollIntoView({ behavior: 'smooth', block: 'center' }); mk.classList.add('locate-flash'); }
+    }, 80);
+  };
+  window.deleteNote = function(noteId) {
+    const target = state.notes.find(n => n.id === noteId);
+    state.notes = state.notes.filter(n => n.id !== noteId);
+    document.querySelectorAll(`mark[data-note-id="${noteId}"]`).forEach(mk => {
+      const p = mk.parentNode;
+      while (mk.firstChild) p.insertBefore(mk.firstChild, mk);
+      p.removeChild(mk); p.normalize();
+    });
+    if (target) saveCurrentChapterSnapshot(target.chId);
+    persist(); updateNoteCount(); renderNotesList(); showToast('已删除记录');
+  };
+  window.openConfirmClear = function() {
+    if (!state.notes.length) { showToast('当前无批注记录'); return; }
+    document.getElementById('confirm-modal').classList.add('open');
+  };
+  window.closeConfirmClear = function() { document.getElementById('confirm-modal').classList.remove('open'); };
+  window.clearAllNotes = function() {
+    state.notes = []; state.chapterHtml = {};
+    Object.keys(originalChapterHtml).forEach(chId => {
+      const el = document.querySelector(`.chapter-body[data-ch="${chId}"]`);
+      if (el) el.innerHTML = originalChapterHtml[chId];
+    });
+    persist(); updateNoteCount(); renderNotesList(); closeConfirmClear(); buildSearchIndex();
+    showToast('已清空全部批注');
+  };
+  function buildNotesMarkdown() {
+    if (!state.notes.length) return '# FDE 工程交付培训手册 v4.0 · 笔记导出\n\n（暂无记录）';
+    const lines = ['# FDE 工程交付培训手册 v4.0 · 学习笔记', '', '> 导出时间：' + new Date().toLocaleString('zh-CN', { hour12: false }), ''];
+    const grouped = {};
+    state.notes.forEach(n => { (grouped[n.chTitle] = grouped[n.chTitle] || []).push(n); });
+    Object.keys(grouped).forEach(title => {
+      lines.push('## ' + title, '');
+      grouped[title].forEach(n => {
+        lines.push('> ' + n.quote);
+        if (n.note) lines.push('- **批注**：' + n.note + '（' + n.time + '）');
+        lines.push('');
+      });
+    });
+    return lines.join('\n');
+  }
+  window.copyNotesMd = function() {
+    const md = buildNotesMarkdown();
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(md).then(() => showToast('📋 已复制 Markdown 笔记'));
+  };
+  window.downloadNotesMd = function() {
+    const md = buildNotesMarkdown();
+    const blob = new Blob([md], { type: 'text/markdown;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a'); a.href = url; a.download = 'FDE工程培训手册v4_笔记导出.md';
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    showToast('📥 已触发 .md 文件下载');
+  };
+
+  document.addEventListener('keydown', e => {
+    const tag = (e.target && e.target.tagName) || '';
+    const inField = tag === 'INPUT' || tag === 'TEXTAREA';
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openSearch(); return; }
+    if (e.key === 'Escape') { closeSearch(); closeNoteDialog(); closeConfirmClear(); closeAllDrawers(); hideDock(); return; }
+    if (inField) return;
+    if (e.key === '/') { e.preventDefault(); openSearch(); return; }
+    if (document.querySelector('.modal-wrap.open')) return;
+    if (e.key === 'ArrowLeft') stepPage(-1);
+    if (e.key === 'ArrowRight') stepPage(1);
+  });
+
+  let touchStartX = 0, touchStartY = 0, ignoreSwipe = false;
+  document.addEventListener('touchstart', e => {
+    if (e.touches.length !== 1) return;
+    touchStartX = e.touches[0].clientX; touchStartY = e.touches[0].clientY; ignoreSwipe = (touchStartX < 40);
+  }, { passive: true });
+  document.addEventListener('touchend', e => {
+    if (ignoreSwipe || document.querySelector('.modal-wrap.open') || document.querySelector('.drawer.open')) return;
+    if (!e.changedTouches.length) return;
+    const dx = e.changedTouches[0].clientX - touchStartX, dy = e.changedTouches[0].clientY - touchStartY;
+    if (Math.abs(dx) > 75 && Math.abs(dx) > Math.abs(dy) * 1.8) {
+      if (dx < 0) stepPage(1); else stepPage(-1);
+    }
+  }, { passive: true });
+
+  Object.keys(state.chapterHtml || {}).forEach(chId => {
+    const el = document.querySelector(`.chapter-body[data-ch="${chId}"]`);
+    if (el && state.chapterHtml[chId]) el.innerHTML = state.chapterHtml[chId];
+  });
+  buildSearchIndex();
+  setTheme(state.theme || 'white');
+  document.documentElement.style.setProperty('--font-size', (state.fontSize || 15.5) + 'px');
+  updateNoteCount();
+  goPage(state.page || 0);
+})();
+</script>
+
+<!-- essays-and-notes back-nav -->
+<div id="ean-backbar"><a href="../index.html">← 随笔笔记仓</a><a href="../index.html?cat=D" style="color:#0f766e">本篇分类</a><a href="https://mzatun.github.io/fde-business/" target="_blank" rel="noopener" style="color:#475569">FDE 专题库 ↗</a></div>
+<style>
+#ean-backbar{position:fixed;right:16px;bottom:16px;z-index:99999;display:flex;gap:2px;align-items:center;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border:1px solid rgba(15,23,42,.14);border-radius:999px;padding:4px 6px;box-shadow:0 6px 22px rgba(15,23,42,.14);font:12.5px/1.4 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+#ean-backbar a{text-decoration:none;padding:5px 9px;border-radius:999px;font-weight:600}
+#ean-backbar a:hover{background:#f1f5f9}
+@media print{#ean-backbar{display:none}}
+</style>
+</body>
+</html>
